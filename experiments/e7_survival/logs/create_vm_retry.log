@@ -1,0 +1,15 @@
+== 11:44:27 europe-west1-b g2-standard-8 nvidia-l4
+ERROR: (gcloud.compute.instances.create) Could not fetch resource:
+  resources available to fulfill the request.  'NULL:0/NULL:0/NULL:0 (state:STOCKOUT,
+== 11:44:40 europe-west1-c g2-standard-8 nvidia-l4
+ERROR: (gcloud.compute.instances.create) Could not fetch resource:
+  resources available to fulfill the request.  'NULL:0/NULL:0/NULL:0 (state:STOCKOUT,
+== 11:44:54 europe-west2-a g2-standard-8 nvidia-l4
+ERROR: (gcloud.compute.instances.create) Could not fetch resource:
+  resources available to fulfill the request.  'NULL:0/NULL:0/NULL:0 (state:STOCKOUT,
+== 11:45:14 europe-west2-b g2-standard-8 nvidia-l4
+ERROR: (gcloud.compute.instances.create) Could not fetch resource:
+  resources available to fulfill the request.  'NULL:0/NULL:0/NULL:0 (state:STOCKOUT,
+== 11:45:29 europe-west1-b n1-standard-8 nvidia-tesla-t4
+ERROR: gcloud crashed (ConnectionError): ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+OK europe-west1-b n1-standard-8

@@ -1,0 +1,3 @@
+[   0.1m] tenders 2,377,613  train 492,850 val 94,264 test 436,965  feats 165
+[   0.2m] graph on GPU: edges 34,774,194  mem 2.8 GB
+[   5.1m] search 0 {'hidden': 48, 'layers': 3, 'conv': 'gat', 'dropout': 0.1, 'lr': 0.003, 'wd': 0.001, 'pos_weight': 1.0} val AP 0.1763 (4.9 min, peak 23.0 GB)

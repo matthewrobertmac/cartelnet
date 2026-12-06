@@ -1,0 +1,9 @@
+{
+ "arch": "mlp",
+ "variant": "upu:1.0",
+ "pi": 0.011573993859545773,
+ "final_base_rate": 0.011573993859545773,
+ "epochs": 8,
+ "seeds": 5,
+ "minutes": 4.07
+}

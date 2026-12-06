@@ -1,0 +1,11 @@
+population 1,024,079 train 492,850 val 94,264 test 436,965 feats 165
+LR C=0.1 val AP 0.1493
+LR C=1.0 val AP 0.1652
+LR C=10.0 val AP 0.1524
+LGBM 0 {'learning_rate': 0.05, 'num_leaves': 255, 'min_child_samples': 200, 'feature_fraction': 0.7, 'lambda_l2': 0.0, 'best_iter': 254, 'val_ap': 0.21371648563945758}
+LGBM 1 {'learning_rate': 0.05, 'num_leaves': 63, 'min_child_samples': 50, 'feature_fraction': 0.5, 'lambda_l2': 0.0, 'best_iter': 385, 'val_ap': 0.2120399726550654}
+LGBM 2 {'learning_rate': 0.05, 'num_leaves': 31, 'min_child_samples': 500, 'feature_fraction': 0.7, 'lambda_l2': 10.0, 'best_iter': 645, 'val_ap': 0.2169895841684606}
+LGBM 3 {'learning_rate': 0.05, 'num_leaves': 127, 'min_child_samples': 200, 'feature_fraction': 0.9, 'lambda_l2': 10.0, 'best_iter': 293, 'val_ap': 0.22042611956322353}
+LGBM 4 {'learning_rate': 0.05, 'num_leaves': 127, 'min_child_samples': 200, 'feature_fraction': 0.7, 'lambda_l2': 10.0, 'best_iter': 327, 'val_ap': 0.2222310635446492}
+LGBM 5 {'learning_rate': 0.05, 'num_leaves': 63, 'min_child_samples': 500, 'feature_fraction': 0.9, 'lambda_l2': 0.0, 'best_iter': 277, 'val_ap': 0.21841336844336023}
+done 7.0 min

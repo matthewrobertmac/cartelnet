@@ -1,0 +1,5 @@
+== trying us-west1-a g2-standard-8 nvidia-l4
+WARNING: You have selected a disk size of under [200GB]. This may result in poor I/O performance. For more information, see: https://developers.google.com/compute/docs/disks#performance.
+Created [https://www.googleapis.com/compute/v1/projects/zorro-493007/zones/us-west1-a/instances/e4-tender-transformer].
+NAME                   ZONE        MACHINE_TYPE   PREEMPTIBLE  INTERNAL_IP  EXTERNAL_IP    STATUS
+e4-tender-transformer  us-west1-a  g2-standard-8               10.138.0.6   136.86.181.80  RUNNING

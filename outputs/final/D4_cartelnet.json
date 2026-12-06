@@ -1,0 +1,31 @@
+{
+ "arch": "cartelnet",
+ "cfg": {
+  "hidden": 128,
+  "d_seq": 64,
+  "seq_layers": 2,
+  "heads": 4,
+  "gnn_layers": 2,
+  "conv": "rgcn",
+  "dropout": 0.2,
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "batch_size": 2048,
+  "loss": "bce_pw"
+ },
+ "use_ident": true,
+ "n_features": 68,
+ "dev_best_epochs": [
+  1,
+  4,
+  4
+ ],
+ "final_epochs": 4,
+ "dev_val_ap_per_seed": [
+  0.05495869415674877,
+  0.053935105184659195,
+  0.054023683857504834
+ ],
+ "minutes": 22.4,
+ "params": 359682
+}

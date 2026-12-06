@@ -1,0 +1,12 @@
+[   3.1s] OOS lots 628841
+[   4.9s] scorers {'D4_cartelnet': 40798, 'B5_lightgbm': 40798, 'B1_logreg': 40798}
+[  13.9s] D4_cartelnet top1 n lots 8073 {'D4_cartelnet|top1|premium_mlp_nocomp|raw': -0.0041, 'D4_cartelnet|top1|premium_mlp_nocomp|cell': 0.0068, 'D4_cartelnet|top1|premium_mlp_nocomp|buyer': 0.0053, 'D4_cartelnet|top1|premium_mlp_nocomp|both': 0.0118}
+[  18.9s] D4_cartelnet top5 n lots 55601 {'D4_cartelnet|top5|premium_mlp_nocomp|raw': -0.0088, 'D4_cartelnet|top5|premium_mlp_nocomp|cell': -0.0013, 'D4_cartelnet|top5|premium_mlp_nocomp|buyer': -0.0055, 'D4_cartelnet|top5|premium_mlp_nocomp|both': 0.001}
+[  26.1s] D4_cartelnet top10 n lots 121368 {'D4_cartelnet|top10|premium_mlp_nocomp|raw': -0.0049, 'D4_cartelnet|top10|premium_mlp_nocomp|cell': -0.0024, 'D4_cartelnet|top10|premium_mlp_nocomp|buyer': -0.0013, 'D4_cartelnet|top10|premium_mlp_nocomp|both': -0.0008}
+[  50.0s] B5_lightgbm top1 n lots 40519 {'B5_lightgbm|top1|premium_mlp_nocomp|raw': -0.0031, 'B5_lightgbm|top1|premium_mlp_nocomp|cell': 0.0005, 'B5_lightgbm|top1|premium_mlp_nocomp|buyer': -0.0012, 'B5_lightgbm|top1|premium_mlp_nocomp|both': 0.0021}
+[  56.4s] B5_lightgbm top5 n lots 191846 {'B5_lightgbm|top5|premium_mlp_nocomp|raw': -0.0029, 'B5_lightgbm|top5|premium_mlp_nocomp|cell': -0.0075, 'B5_lightgbm|top5|premium_mlp_nocomp|buyer': -0.0006, 'B5_lightgbm|top5|premium_mlp_nocomp|both': -0.0055}
+[  62.8s] B5_lightgbm top10 n lots 271746 {'B5_lightgbm|top10|premium_mlp_nocomp|raw': 0.001, 'B5_lightgbm|top10|premium_mlp_nocomp|cell': -0.0041, 'B5_lightgbm|top10|premium_mlp_nocomp|buyer': 0.0032, 'B5_lightgbm|top10|premium_mlp_nocomp|both': -0.0012}
+[  88.6s] B1_logreg top1 n lots 34895 {'B1_logreg|top1|premium_mlp_nocomp|raw': -0.0012, 'B1_logreg|top1|premium_mlp_nocomp|cell': 0.001, 'B1_logreg|top1|premium_mlp_nocomp|buyer': 0.0049, 'B1_logreg|top1|premium_mlp_nocomp|both': 0.0049}
+[  94.8s] B1_logreg top5 n lots 98983 {'B1_logreg|top5|premium_mlp_nocomp|raw': -0.0061, 'B1_logreg|top5|premium_mlp_nocomp|cell': -0.0043, 'B1_logreg|top5|premium_mlp_nocomp|buyer': -0.0025, 'B1_logreg|top5|premium_mlp_nocomp|both': -0.0023}
+[ 101.6s] B1_logreg top10 n lots 139385 {'B1_logreg|top10|premium_mlp_nocomp|raw': -0.0052, 'B1_logreg|top10|premium_mlp_nocomp|cell': -0.0023, 'B1_logreg|top10|premium_mlp_nocomp|buyer': -0.0011, 'B1_logreg|top10|premium_mlp_nocomp|both': -0.0012}
+[ 126.1s] done

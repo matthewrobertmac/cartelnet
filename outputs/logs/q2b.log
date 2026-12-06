@@ -1,0 +1,22 @@
+[16:15:11] === stage final ['cartelnet_noident', 'tabseq'] ===
+[16:15:14] A1_cartelnet_no_identity: arch=cartelnet ident=False cfg={"hidden": 128, "d_seq": 64, "seq_layers": 2, "heads": 4, "gnn_layers": 2, "conv": "rgcn", "dropout": 0.2, "lr": 0.001, "weight_decay": 0.0001, "batch_size": 2048, "loss": "bce_pw"}
+[16:16:49]   dev seed 0: val AP 0.0441 (best epoch 1)
+[16:18:55]   dev seed 1: val AP 0.0429 (best epoch 3)
+[16:20:27]   dev seed 2: val AP 0.0421 (best epoch 1)
+[16:21:05]   final seed 0 done (1 epochs)
+[16:21:37]   final seed 1 done (1 epochs)
+[16:22:10]   final seed 2 done (1 epochs)
+[16:22:43]   final seed 3 done (1 epochs)
+[16:23:16]   final seed 4 done (1 epochs)
+[16:23:16] A1_cartelnet_no_identity done in 8.0 min
+[16:23:16] A2_cartelnet_no_graph: arch=tabseq ident=True cfg={"hidden": 128, "d_seq": 64, "seq_layers": 2, "heads": 4, "gnn_layers": 2, "conv": "rgcn", "dropout": 0.2, "lr": 0.001, "weight_decay": 0.0001, "batch_size": 2048, "loss": "bce_pw"}
+[16:24:15]   dev seed 0: val AP 0.0480 (best epoch 3)
+[16:25:17]   dev seed 1: val AP 0.0506 (best epoch 3)
+[16:26:13]   dev seed 2: val AP 0.0519 (best epoch 2)
+[16:27:00]   final seed 0 done (3 epochs)
+[16:27:42]   final seed 1 done (3 epochs)
+[16:28:17]   final seed 2 done (3 epochs)
+[16:28:52]   final seed 3 done (3 epochs)
+[16:29:26]   final seed 4 done (3 epochs)
+[16:29:26] A2_cartelnet_no_graph done in 6.2 min
+[16:29:26] === final done in 855s ===

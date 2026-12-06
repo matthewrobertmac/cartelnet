@@ -1,0 +1,10 @@
+/home/taras/work/src/capstone/dl.py:41: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/Context.cpp:848.)
+  A = torch.sparse_coo_tensor(torch.from_numpy(np.stack([dst, src])).long(), torch.from_numpy(vals.astype(np.float32)),
+[17:21:01] [w2] loaded ('cartelnet', 'dev') in 7s
+[17:27:37] [w2] dev_cartelnet_main_lr0.0003_full_p100_s1: val AP 0.0512 best ep 2 (6.6 min)
+[17:37:48] [w2] dev_cartelnet_main_lr0.0003_frz_p100_s0: val AP 0.0549 best ep 5 (10.19 min)
+[17:46:33] [w2] dev_cartelnet_main_lr0.001_full_p100_s0: val AP 0.0520 best ep 3 (8.74 min)
+[17:55:03] [w2] dev_cartelnet_main_lr0.001_frz_p100_s1: val AP 0.0539 best ep 3 (8.5 min)
+[17:55:07] [w2] loaded ('seq', 'dev') in 4s
+[17:58:05] [w2] dev_seq_main_lr0.0003_frz_p100_s1: val AP 0.0431 best ep 4 (2.96 min)
+[18:00:34] [w2] dev_seq_main_lr0.001_frz_p100_s1: val AP 0.0444 best ep 3 (2.49 min)

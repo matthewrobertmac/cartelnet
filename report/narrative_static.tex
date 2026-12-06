@@ -1,0 +1,38 @@
+\newcommand{\EDAtext}{%
+\paragraph{What the EDA shows.}
+\begin{itemize}
+\item \textbf{Class imbalance is severe and shifts over time.} Positives are 0.7\% (2020 origin) to 2.2\% (2024) of the screened firms (Figure~\ref{fig:F04_class_imbalance}).
+  We therefore compare models by lift (PR-AUC divided by the base rate) across origins, never by raw PR-AUC.
+\item \textbf{Size is a confounder.} Later-sanctioned firms place a median of 22–27 bids in the window, against 9–10 for other firms. Bigger
+  bidders are also more exposed to scrutiny, which is why the activity-only benchmark matters.
+\item \textbf{Network position is the strongest single signal.} Co-bidding PageRank, recurring partners and weighted degree reach univariate
+  AUC 0.66–0.70 (Figure~\ref{fig:F06_univariate_auc}).
+\item \textbf{Identity evidence is common but sharp.} Most firms share some file or identifier with someone. Identical files \emph{inside the same tender}, the evidence AMCU itself uses, appear for 47\% of later-sanctioned firms against 25\% of others at the 2024 origin (Figure~\ref{fig:F10_identity_prevalence}).
+\item \textbf{Classic price screens are weak alone.} The Imhof coefficient of variation is only mildly lower in lots involving a sanctioned
+  firm (Figure~\ref{fig:F13_lot_cv_screen}). Bid prices in Prozorro's reverse auctions are compressed by design.
+\item \textbf{Most cases are pairs.} 2,547 of 2,825 decisions name exactly two firms (Figure~\ref{fig:F14_case_sizes}), so a firm's closest
+  partner carries most of the relational signal. This motivated relation-specific GNN weights over deep neighbourhoods.
+\item \textbf{Missingness is structural.} Relative distance needs at least 3 priced bids, and partner screens need a partner seen at least 3 times. Indicator
+  columns carry this information instead of hiding it (Figure~\ref{fig:F09_missingness}).
+\end{itemize}}
+
+\newcommand{\LimitationsText}{%
+\begin{itemize}
+\item \textbf{Labels are positive-unlabelled and enforcement-selected} \citep{bekker2020,lakkaraju2017}. A firm never sanctioned is not
+  innocent, so precision is a lower bound. More importantly, AMCU builds cases partly on the same identity evidence the models use. We predict
+  \emph{being caught}, and part of the signal is detectability rather than collusion as such.
+\item \textbf{Distribution shift.} The training origins (2018–2020) predate the full-scale invasion. Procurement volume, procedures and
+  enforcement intensity changed after 2022. The early validation peaks of every model, deep and tree alike, are a symptom.
+\item \textbf{One test year.} The locked 2024 origin gives one honest estimate; its label window covers 21 months.
+\item \textbf{GNN search budget.} The relational GNN's random search was capped at 6 trials for compute time (the other models had 8–14).
+\item \textbf{Ranking, not causation.} Odds ratios, SHAP values and attention weights describe what predicts sanctions. They do not show what
+  causes collusion.
+\end{itemize}
+\paragraph{Future work.}
+\begin{enumerate}
+\item Classify the evidence each AMCU decision rests on, and test the models on cases that were \emph{not} built on identity evidence.
+\item Pair-level prediction: which firms colluded together.
+\item Add multistage-auction bid revisions \citep{baranek2026} as tokens in the sequence model.
+\item Self-supervised pre-training of the bid Transformer on all 8.2M bids before fine-tuning.
+\item A prospective deployment: freeze today's (2026-09-21) scores, which the web app already shows, and evaluate them against 2027 decisions.
+\end{enumerate}}

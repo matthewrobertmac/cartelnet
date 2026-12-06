@@ -1,0 +1,27 @@
+{
+ "lh_glm": {
+  "cfg": {
+   "hidden": 128,
+   "d_seq": 64,
+   "seq_layers": 2,
+   "heads": 4,
+   "gnn_layers": 2,
+   "conv": "rgcn",
+   "dropout": 0.2,
+   "lr": 0.008082004185162495,
+   "weight_decay": 0.0,
+   "batch_size": 1024,
+   "loss": "nll"
+  },
+  "dev_best_epochs": [
+   7,
+   5,
+   11
+  ],
+  "final_epochs": 7,
+  "n_dev": 3,
+  "n_final": 3,
+  "params": 100,
+  "minutes": 0.8
+ }
+}

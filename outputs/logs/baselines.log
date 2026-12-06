@@ -1,0 +1,10 @@
+[11:02:58] === stage baselines  ===
+[11:03:00] train 163,431 (1945 pos) | val 60,324 (914) | final-fit 288,578 (3340) | test 40,798 (labels not read here)
+[11:03:02]   B0_activity_lr         C=0.001  val AP 0.0408
+[11:03:13]   B1_logreg              C=0.1  val AP 0.0513
+[11:03:15]   B2_naive_bayes          val AP 0.0386
+[11:06:36]   B3_redflag              val AP 0.0314
+[11:11:38]   B4_random_forest        val AP 0.0500
+[11:13:56]   B5_lightgbm            val AP 0.0543 (18 rounds; {'num_leaves': 7, 'min_child_samples': 50, 'learning_rate': 0.02, 'feature_fraction': 0.5, 'bagging_fraction': 0.8, 'bagging_freq': 1, 'lambda_l2': 1.0})
+[11:17:09]   B6_lightgbm_no_identity val AP 0.0459 (90 rounds; {'num_leaves': 63, 'min_child_samples': 200, 'learning_rate': 0.02, 'feature_fraction': 0.5, 'bagging_fraction': 0.8, 'bagging_freq': 1, 'lambda_l2': 10.0})
+[11:17:09] === baselines done in 851s ===

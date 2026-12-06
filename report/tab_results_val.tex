@@ -1,0 +1,19 @@
+\begin{table}[H]\centering\footnotesize
+\caption{All models on the validation origin 2022-12-31 (used for selection).}\label{tab:val}
+\resizebox{\linewidth}{!}{\begin{tabular}{llcccccccc c}\toprule
+Model & Type & PR-AUC & 95\% CI & Lift & ROC & P@100 & P@250 & P@500 & R@1\% & R@5\% \\\midrule
+CartelNet + LightGBM & Ensemble & 0.0625 & [0.052, 0.077] & 4.1$\times$ & 0.784 & 0.17 & 0.160 & 0.146 & 0.090 & 0.244 \\
+\textbf{CartelNet} & Deep learning & 0.0587 & [0.049, 0.072] & 3.9$\times$ & 0.776 & 0.05 & 0.140 & 0.146 & 0.095 & 0.247 \\
+MLP & Deep learning & 0.0546 & [0.046, 0.067] & 3.6$\times$ & 0.768 & 0.13 & 0.120 & 0.108 & 0.078 & 0.237 \\
+LightGBM & Benchmark & 0.0543 & [0.045, 0.067] & 3.6$\times$ & 0.758 & 0.15 & 0.136 & 0.106 & 0.071 & 0.232 \\
+Firm GNN (R-GCN) & Deep learning & 0.0533 & [0.045, 0.064] & 3.5$\times$ & 0.773 & 0.07 & 0.104 & 0.114 & 0.075 & 0.228 \\
+CartelNet $-$ graph & Ablation & 0.0524 & [0.044, 0.063] & 3.5$\times$ & 0.765 & 0.06 & 0.116 & 0.124 & 0.077 & 0.228 \\
+Logistic regression & Benchmark & 0.0513 & [0.043, 0.063] & 3.4$\times$ & 0.760 & 0.11 & 0.108 & 0.094 & 0.060 & 0.208 \\
+Random forest & Benchmark & 0.0500 & [0.043, 0.059] & 3.3$\times$ & 0.765 & 0.12 & 0.112 & 0.096 & 0.065 & 0.216 \\
+LightGBM $-$ identity & Benchmark & 0.0459 & [0.039, 0.055] & 3.0$\times$ & 0.747 & 0.15 & 0.120 & 0.094 & 0.057 & 0.189 \\
+CartelNet $-$ identity & Ablation & 0.0450 & [0.039, 0.053] & 3.0$\times$ & 0.754 & 0.14 & 0.096 & 0.076 & 0.047 & 0.199 \\
+BidSeq Transformer & Deep learning & 0.0417 & [0.036, 0.049] & 2.8$\times$ & 0.750 & 0.01 & 0.048 & 0.060 & 0.048 & 0.188 \\
+Activity-only LR & Benchmark & 0.0408 & [0.035, 0.048] & 2.7$\times$ & 0.747 & 0.06 & 0.076 & 0.064 & 0.047 & 0.165 \\
+Naive Bayes & Benchmark & 0.0386 & [0.033, 0.046] & 2.5$\times$ & 0.717 & 0.09 & 0.064 & 0.068 & 0.038 & 0.172 \\
+Red-flag index & Benchmark & 0.0314 & [0.027, 0.037] & 2.1$\times$ & 0.689 & 0.03 & 0.044 & 0.058 & 0.037 & 0.144 \\
+\bottomrule\end{tabular}}\end{table}

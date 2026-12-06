@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CartelNet Network Lab</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<style>
+/* Layout: a three-pane investigation workbench — pattern library | network canvas | inspector — with a tabbed table drawer below. */
+:root{
+  --bg:#f4f6f9; --surface:#ffffff; --surface-2:#edf0f5; --line:#dbe1e9; --ink:#0d1420; --ink-2:#465264; --muted:#7a8494;
+  --accent:#2a78d6; --risk-lo:#fde3cf; --risk-hi:#c2410c; --cobid:#9aa4b2; --ident:#e34948; --file:#6250d6; --officer:#1baf7a; --buyer:#eda100;
+  --sb:#0d1420; --sa:#2a78d6; --good:#0ca30c;
+  --f-display:"Space Grotesk",ui-sans-serif,system-ui,sans-serif; --f-body:"Inter",ui-sans-serif,system-ui,sans-serif; --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0d1219;--surface:#141b26;--surface-2:#1b2431;--line:#2a3443;--ink:#eef2f7;--ink-2:#b4bfcd;--muted:#8792a2;
+  --accent:#3987e5;--risk-lo:#3a2a20;--risk-hi:#ff8a4c;--cobid:#5d6878;--ident:#e66767;--file:#9085e9;--officer:#199e70;--buyer:#c98500;--sb:#eef2f7;--sa:#3987e5;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1219;--surface:#141b26;--surface-2:#1b2431;--line:#2a3443;--ink:#eef2f7;--ink-2:#b4bfcd;--muted:#8792a2;
+  --accent:#3987e5;--risk-lo:#3a2a20;--risk-hi:#ff8a4c;--cobid:#5d6878;--ident:#e66767;--file:#9085e9;--officer:#199e70;--buyer:#c98500;--sb:#eef2f7;--sa:#3987e5;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{background:var(--bg);color:var(--ink)}
+body{margin:0;font:14px/1.5 var(--f-body)}
+h1,h2,h3{font-family:var(--f-display);margin:0;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:20px}h2{font-size:17px}h3{font-size:14.5px}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.eyebrow{font:500 11px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.note{font-size:12px;color:var(--muted)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--surface);border-bottom:1px solid var(--line);
+  padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+header a{color:var(--ink-2);text-decoration:none;font-size:13px}
+select,input,button{font:inherit;color:var(--ink)}
+select,input[type=search]{background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:6px 8px;font-size:13px}
+button.btn,button.chip{cursor:pointer;border:1px solid var(--line);background:var(--surface-2);color:var(--ink-2);border-radius:999px;padding:5px 10px;font-size:12.5px}
+button.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.btn:hover,button.chip:hover{border-color:var(--ink-2)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{padding-block:14px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:14px}
+.bench{display:grid;grid-template-columns:300px minmax(0,1fr) 360px;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface);height:min(78vh,860px);min-height:560px}
+@media (max-width:1180px){.bench{grid-template-columns:1fr;height:auto}.lib,.insp{max-height:420px}#canvasBox{height:560px}}
+.lib,.insp{overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.lib{border-right:1px solid var(--line)} .insp{border-left:1px solid var(--line)}
+.pt{border:1px solid var(--line);border-radius:9px;padding:10px 11px;cursor:pointer;display:flex;flex-direction:column;gap:4px;background:var(--surface)}
+.pt:hover{border-color:var(--ink-2)} .pt.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.pt .row{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.hit{font:600 11px var(--f-mono);padding:2px 6px;border-radius:999px;background:color-mix(in srgb,var(--sa) 15%,transparent);color:var(--sa);white-space:nowrap}
+.inst{border-top:1px solid var(--line);padding:8px 2px;cursor:pointer;font-size:12.5px;display:flex;flex-direction:column;gap:3px}
+.inst:hover{background:var(--surface-2)} .inst.on{background:color-mix(in srgb,var(--accent) 10%,transparent)}
+#canvasBox{position:relative;min-width:0;background:radial-gradient(circle at 50% 40%,var(--surface) 0,var(--bg) 100%)}
+#cv{display:block;width:100%;height:100%;cursor:grab}
+.ctl{position:absolute;left:10px;right:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;pointer-events:none}
+.ctl>*{pointer-events:auto}
+.leg{position:absolute;left:10px;bottom:10px;background:color-mix(in srgb,var(--surface) 90%,transparent);border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-size:11.5px;color:var(--ink-2);display:flex;flex-direction:column;gap:3px;max-width:260px}
+.vstat{position:absolute;right:10px;bottom:10px;font-size:11.5px;color:var(--muted);background:color-mix(in srgb,var(--surface) 90%,transparent);padding:4px 8px;border-radius:6px;border:1px solid var(--line)}
+.why{background:var(--surface-2);border-radius:8px;padding:9px 10px;font-size:13px;color:var(--ink-2)}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kv div{display:flex;flex-direction:column} .kv b{font:600 16px var(--f-display);font-variant-numeric:tabular-nums}
+.bar{height:7px;border-radius:4px;background:var(--surface-2);overflow:hidden} .bar>div{height:100%;background:linear-gradient(90deg,var(--risk-lo),var(--risk-hi))}
+table{border-collapse:collapse;width:100%;font-size:12.5px} th,td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left} th{font:500 10.5px var(--f-mono);text-transform:uppercase;letter-spacing:.04em;color:var(--muted);cursor:pointer}
+tbody tr{cursor:pointer} tbody tr:hover{background:var(--surface-2)}
+.tw{overflow-x:auto}
+.badge{display:inline-block;font:600 10.5px var(--f-mono);padding:1px 6px;border-radius:999px;border:1px solid var(--line);color:var(--ink-2)}
+.badge.sb{background:var(--sb);color:var(--bg);border-color:var(--sb)} .badge.sa{background:var(--sa);color:#fff;border-color:var(--sa)}
+.link{color:var(--accent);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.drawer{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tt{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);padding:7px 9px;border-radius:7px;font-size:12px;line-height:1.35;z-index:50;max-width:300px;opacity:0}
+.intro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px} @media (max-width:900px){.intro{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;min-width:0}
+.chart text{fill:var(--ink-2);font:11px var(--f-body)} .chart .axis line,.chart .axis path{stroke:var(--line)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ---- workstation theme (single dark theme, matches the dashboard) ---- */
+:root,:root[data-theme="light"],:root[data-theme="dark"]{color-scheme:dark;
+  --bg:#0f1216;--surface:#1b2026;--surface-2:#252b33;--line:#2c333c;--ink:#e8ecf1;--ink-2:#a9b3bf;--muted:#6f7b8a;
+  --accent:#4c8ff0;--risk-lo:#2a2f36;--risk-hi:#ef6a4a;--cobid:#56606d;--ident:#ef6a6a;--file:#9b8cf0;--officer:#3cbf7f;--buyer:#e6b142;
+  --sb:#e8ecf1;--sa:#4c8ff0;--good:#3cbf7f;
+  --f-display:"IBM Plex Sans",ui-sans-serif,system-ui,sans-serif;--f-body:"IBM Plex Sans",ui-sans-serif,system-ui,sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){color-scheme:dark;--bg:#0f1216;--surface:#1b2026;--surface-2:#252b33;--line:#2c333c;--ink:#e8ecf1;--ink-2:#a9b3bf;--muted:#6f7b8a}}
+body{background-color:var(--bg);background-image:linear-gradient(#161a20 1px,transparent 1px),linear-gradient(90deg,#161a20 1px,transparent 1px);background-size:32px 32px}
+h1,h2,h3{font-family:var(--f-mono);letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+h1{font-size:14px} h2{font-size:12.5px} h3{font-size:12px}
+header{background:#0b0d10;min-height:52px;padding-block:8px}
+header h1{display:flex;align-items:center;gap:10px}
+header h1::before{content:"";width:16px;height:16px;border:1.6px solid var(--accent);transform:rotate(45deg);border-radius:2px}
+select,input[type=search]{background:var(--bg);border-color:#3d4652;border-radius:3px;font-family:var(--f-mono);font-size:12px}
+button.btn,button.chip{border-radius:3px;background:var(--bg);border-color:#3d4652;font-family:var(--f-mono);font-size:11.5px}
+button.chip.on{background:var(--accent);color:#0f1216;border-color:var(--accent)}
+.bench,.drawer,.card{border-radius:3px}
+.pt{border-radius:3px;background:var(--bg)} .pt.on{border-color:var(--accent);box-shadow:inset 2px 0 0 var(--accent)}
+.hit,.badge{border-radius:2px}
+.hit{white-space:normal;display:inline-block;line-height:1.35}
+#canvasBox{background:radial-gradient(circle at 50% 40%,#161b22 0,#0d1014 100%)}
+.leg,.vstat{background:rgba(15,18,22,.9);border-radius:3px;font-family:var(--f-mono)}
+.why{border-radius:3px;border-left:2px solid var(--accent)}
+.kv b{font-family:var(--f-mono);font-weight:500}
+.tt{background:#2a313a;color:var(--ink);border:1px solid #3d4652;border-radius:2px;font-family:var(--f-mono);box-shadow:0 8px 24px rgba(0,0,0,.45)}
+th{background:#20262d}
+.chart text{font-family:var(--f-mono)}
+.eyebrow{color:var(--accent)}
+.lang{display:flex;gap:10px;align-items:center}
+.lang-row{display:flex;align-items:center;gap:6px;font:500 10.5px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lang-seg{display:inline-flex;border:1px solid #3d4652;border-radius:3px}
+.lang-seg button{font:500 11px var(--f-mono);border:0;background:transparent;color:var(--ink-2);padding:4px 8px;cursor:pointer}
+.lang-seg button+button{border-left:1px solid #3d4652}
+.lang-seg button.on{background:var(--accent);color:#0f1216}
+
+/* toolbar above the canvas instead of floating over it; canvas fills the rest */
+.bench{height:min(88vh,960px)}
+#canvasBox{display:flex;flex-direction:column;min-height:0}
+#canvasBox .ctl{order:-1;position:static;pointer-events:auto;padding:8px 10px;gap:6px;background:#14181e;border-bottom:1px solid var(--line);flex:none}
+#cv{flex:1;min-height:0;height:auto}
+.leg{bottom:36px;font-size:10.5px;padding:6px 8px;max-width:230px;opacity:.92}
+.leg[hidden]{display:none}
+
+/* legend lives in a strip under the canvas, never over the graph */
+#canvasBox .leg{position:static;order:2;flex:none;max-width:none;opacity:1;border:0;border-top:1px solid var(--line);border-radius:0;background:#14181e;
+  display:flex;flex-direction:row;flex-wrap:wrap;gap:4px 16px;align-items:center;padding:7px 10px;font-size:10.5px;max-height:110px;overflow:auto}
+#canvasBox .leg b{margin:0 0 0 6px!important;padding-left:10px;border-left:1px solid var(--line)}
+#canvasBox .leg[hidden]{display:none}
+#canvasBox .vstat{position:static;margin-left:auto;border:0;background:none;padding:0 2px}
+
+.rule{font-size:12px;color:var(--ink-2);background:var(--bg);border-left:2px solid var(--accent);padding:6px 8px;margin:6px 0 4px;line-height:1.45}
+.rule b{color:var(--accent);font:600 10.5px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;margin-right:4px}
+</style>
+
+</head><body>
+<header>
+  <h1>Network Lab</h1>
+  <div id="lang-ctl" class="lang"></div>
+  <select id="layer" aria-label="Layer"><option value="backtest">Backtest · network to 31 Dec 2024, outcomes 2025–26 known</option><option value="now">Today · network to 21 Sep 2026</option></select>
+  <input type="search" id="q" placeholder="Search firm, buyer, code or person…" aria-label="Search" style="min-width:260px">
+  <span class="note" id="hdrnote"></span>
+  <a href="index.html" style="margin-left:auto;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase">← Dashboard</a>
+</header>
+
+<div class="wrap">
+  <div class="intro">
+    <div class="card" style="display:flex;flex-direction:column;gap:6px">
+      <span class="eyebrow">How to use</span>
+      <p style="margin:0;font-size:13.5px;color:var(--ink-2)">Pick a <b>pattern</b> on the left to load ranked examples. Click a firm to inspect it, <b>double-click</b> to expand its neighbours, <b>shift-click</b> a second firm to find the shortest path between them. Colour the graph by risk, outcome, community, sector or region; switch edge types on and off. The backtest layer shows who AMCU actually sanctioned in 2025–26, so you can check which patterns preceded real cases. Scores and patterns are leads for investigation, not findings of wrongdoing.</p>
+    </div>
+    <div class="card"><span class="eyebrow">Which patterns preceded real sanctions? Share of each pattern's firms sanctioned in 2025–26 (backtest)</span><svg class="chart" id="hitchart" height="150" style="width:100%"></svg></div>
+  </div>
+
+  <div class="bench">
+    <aside class="lib" id="lib"></aside>
+    <div id="canvasBox">
+      <canvas id="cv"></canvas>
+      <div class="ctl">
+        <select id="colorBy" aria-label="Colour by"><option value="gbm">Colour: risk (LightGBM)</option><option value="cn">Colour: risk (CartelNet)</option><option value="outcome">Colour: AMCU outcome</option><option value="comm">Colour: community</option><option value="cpv">Colour: sector (CPV)</option><option value="reg">Colour: region</option></select>
+        <button class="chip on" data-e="c">Co-bid</button><button class="chip on" data-e="i">Shared contact / file</button><button class="chip on" data-e="o">Shared officer</button><button class="chip on" data-e="b">Buyer</button>
+        <label class="note" style="display:flex;gap:4px;align-items:center;background:var(--surface);padding:3px 7px;border-radius:999px;border:1px solid var(--line)">co-bid ≥ <input type="range" id="minlots" min="3" max="40" value="3" style="width:80px"><span id="minlotsv" class="mono">3</span> lots</label>
+        <select id="gravity" aria-label="Gravity"><option value="balanced">Gravity: balanced</option><option value="risk">Gravity: risk core</option><option value="comm">Gravity: communities</option><option value="side">Gravity: suppliers | buyers</option><option value="time">Gravity: timeline</option></select>
+        <label class="note" style="display:flex;gap:4px;align-items:center;background:var(--surface);padding:3px 7px;border-radius:3px;border:1px solid #3d4652">spread <input type="range" id="spread" min="0.5" max="3" step="0.1" value="1.4" style="width:70px"></label>
+        <button class="btn" id="expandAll">Expand 1 hop</button><button class="btn" id="labels">Labels: auto</button><button class="btn" id="shake">Shake</button><button class="btn" id="fit">Fit</button><button class="btn on" id="sigbtn">Signals: on</button><button class="btn" id="legbtn">Legend</button><button class="btn" id="reset">Reset</button>
+      <span class="vstat" id="vstat"></span></div>
+      <div class="leg" id="leg"></div>
+    </div>
+    <aside class="insp" id="insp"></aside>
+  </div>
+
+  <div class="drawer">
+    <div class="tabs" id="tabs"><button class="chip" data-t="rules">How patterns are detected</button><button class="chip on" data-t="comm">Communities</button><button class="chip" data-t="buy">Buyer capture</button><button class="chip" data-t="per">People linking firms</button><button class="chip" data-t="top">Highest-risk firms</button><button class="chip" data-t="stats">Network statistics</button></div>
+    <div class="tw" id="drawer"></div>
+  </div>
+</div>
+<div class="tt" id="tt"></div>
+
+<script src="i18n_uk.js"></script>
+<script src="i18n.js"></script>
+<script>
+const PAT={rotation:["Bid rotation","Two firms that keep meeting in the same lots and take turns winning."],
+  cover:["Cover bidding","One firm always loses to the same partner, usually by a small margin."],
+  phantom:["Phantom bidders","Firms that bid often, never win, and mostly appear next to one partner."],
+  file_ring:["Identical-file rings","Co-bidding firms that uploaded byte-identical documents inside the same tender."],
+  officer:["Shared officers","Firms with the same registered head, founder or beneficiary that bid against each other."],
+  contact_ring:["Shared contacts","Co-bidding firms that used the same e-mail or phone number in their bids."],
+  capture:["Buyer capture","A supplier that wins most of one buyer's competitive lots."],
+  next:["Who's next?","Unsanctioned firms tied by contacts, files or officers to firms already sanctioned."],
+  community:["High-risk communities","Tightly linked clusters ranked by mean risk."]};
+const RULE={rotation:"Two firms share ≥ 6 lots; each wins ≥ 25% of them and together they win ≥ 80%.",
+  cover:"Two firms share ≥ 8 lots; one wins ≥ 85% of them, the other ≤ 5%.",
+  phantom:"≥ 15 bids and no wins, with ≥ 40% of them against the same partner.",
+  file_ring:"Rivals that uploaded byte-identical files inside the same tender and also bid against each other (groups of up to 30 firms).",
+  officer:"Same registered head, founder or beneficiary in the state register, and the firms bid against each other. People linked to more than 8 firms are dropped as likely common names.",
+  contact_ring:"Same e-mail address or phone number in their bids, and the firms bid against each other.",
+  capture:"Wins ≥ 60% of one buyer's competitive lots, where the buyer had ≥ 15 such lots.",
+  next:"Not yet sanctioned, but linked by contacts, files or officers to a firm AMCU had already sanctioned before the snapshot date.",
+  community:"Clusters found by Leiden community detection on strong links (identity, officers, co-bidding in ≥ 6 lots); at least 3 firms, ranked by mean LightGBM risk."};
+const RULE_SRC={rotation:"OECD bid-rigging guidelines",cover:"OECD bid-rigging guidelines",phantom:"OECD (complementary bidding)",file_ring:"AMCU case practice",officer:"AMCU case practice",
+  contact_ring:"AMCU case practice",capture:"network screen (this project)",next:"network screen (this project)",community:"network screen (this project)"};
+const CPV={"03":"Agriculture","09":"Fuel & energy","14":"Mining products","15":"Food","16":"Agri machinery","18":"Clothing","19":"Leather & textiles","22":"Printed matter","24":"Chemicals","30":"Office equipment","31":"Electrical","32":"Telecom equipment","33":"Medical","34":"Vehicles","35":"Security & defence","37":"Sport & music","38":"Lab & optical","39":"Furniture & household","41":"Water","42":"Industrial machinery","43":"Construction machinery","44":"Construction materials","45":"Construction works","48":"Software","50":"Repair & maintenance","51":"Installation","55":"Catering & hotels","60":"Transport","63":"Transport support","64":"Post & telecom","65":"Utilities","66":"Finance","70":"Real estate","71":"Engineering","72":"IT services","73":"R&D","75":"Public admin","77":"Agri & forestry services","79":"Business services","80":"Education","85":"Health & social","90":"Environment & waste","92":"Culture & sport","98":"Other services"};
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const pct=v=>v==null?"–":(v*100).toFixed(1)+"%";
+const topP=v=>v==null?"–":"top "+Math.max(0.01,(1-v)*100).toFixed((1-v)<0.01?2:1)+"%";
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const tt=document.getElementById("tt");
+const tip=(e,h)=>{tt.innerHTML=h;tt.style.opacity=1;tt.style.left=Math.min(e.clientX+14,innerWidth-310)+"px";tt.style.top=(e.clientY+14)+"px"};const untip=()=>tt.style.opacity=0;
+let ALL=null,L=null,N=[],E=[],ADJ=[],S={pat:null,inst:null,view:new Set(),hl:new Set(),sel:null,sel2:null,selE:null,person:null,edges:{c:true,i:true,o:true,b:true},minlots:3,labels:false,signals:true,labelMode:"auto",grav:"balanced",spread:1.4,hover:null,color:"gbm",drawer:"comm",t:d3.zoomIdentity,path:null};
+let sim=null,simNodes=[],simLinks=[],W=0,H=0,DPR=1;
+const label=n=>(window.I18N?I18N.name(n):n.name)||n.id;
+let PUK=new Map();const pn=p=>window.I18N?I18N.person(p,PUK.get(p)):p;
+
+function loadLayer(k){
+  L=ALL[k];N=L.nodes;E=L.edges;ADJ=N.map(()=>[]);
+  PUK=new Map();E.forEach(e=>{if(e.persons)e.persons.forEach((q,j)=>PUK.set(q,(e.persons_uk||[])[j]))});N.forEach(n=>(n.off||[]).forEach(o=>{if(o[2])PUK.set(o[1],o[2])}));
+  E.forEach((e,j)=>{ADJ[e.s].push(j);ADJ[e.t].push(j)});
+  N.forEach(n=>{n.deg=ADJ[n.i].length});
+  S.pat=null;S.inst=null;S.sel=null;S.sel2=null;S.selE=null;S.person=null;S.path=null;
+  document.getElementById("hdrnote").textContent=`${L.screened.toLocaleString()} active suppliers screened · ${N.filter(n=>n.k==="s").length.toLocaleString()} firms and ${N.filter(n=>n.k==="b").length.toLocaleString()} buyers in the lab${L.named==="companies"?" · firms named from the state register; sole traders and officers pseudonymised":L.named?" · full names (local copy)":""}`;
+  hitChart();renderLib();
+  const k0=["next","contact_ring","officer","community"].find(k=>(L.patterns[k]||[]).length);
+  S.quiet=true;
+  if(k0){const p0=L.patterns[k0][0],ms=p0.buyer!=null?[...p0.m,p0.buyer]:p0.m;S.pat=k0;S.inst=0;setView(ms,ms,true);ms.forEach(i=>expand(i,8));showPattern(k0,p0);renderLib()}else setView([],[],true);
+  S.quiet=false;
+  renderDrawer();
+}
+const base=()=>{const s=N.filter(n=>n.k==="s");return s.filter(n=>n.sa).length/Math.max(1,s.length)};
+function patHit(k){const ms=new Set();(L.patterns[k]||[]).forEach(p=>p.m.forEach(i=>ms.add(i)));const arr=[...ms].map(i=>N[i]).filter(n=>n.k==="s"&&!n.sb);return arr.length?arr.filter(n=>n.sa).length/arr.length:null}
+function hitChart(){
+  const svg=d3.select(document.getElementById("hitchart"));svg.selectAll("*").remove();
+  if(!ALL.backtest){return}
+  const LL=ALL.backtest, sup=LL.nodes.filter(n=>n.k==="s"&&!n.sb), b0=sup.filter(n=>n.sa).length/sup.length, bp=LL.base_pop||0.022;
+  const rows=Object.keys(PAT).map(k=>{const ms=new Set();(LL.patterns[k]||[]).forEach(p=>p.m.forEach(i=>ms.add(i)));const a=[...ms].map(i=>LL.nodes[i]).filter(n=>n.k==="s"&&!n.sb);return {k,h:a.length?a.filter(n=>n.sa).length/a.length:0,n:a.length}}).sort((a,b)=>b.h-a.h);
+  const w=svg.node().clientWidth||420,h=172,l=160,r=150;svg.attr("viewBox",`0 0 ${w} ${h}`);
+  const x=d3.scaleLinear().domain([0,d3.max(rows,d=>d.h)*1.1||0.1]).range([0,w-l-r]),y=d3.scaleBand().domain(rows.map(d=>d.k)).range([16,h-2]).padding(.25);
+  const g=svg.append("g").attr("transform",`translate(${l},0)`);
+  g.selectAll("rect").data(rows).join("rect").attr("y",d=>y(d.k)).attr("height",y.bandwidth()).attr("width",d=>x(d.h)).attr("rx",3).attr("fill",css("--sa"))
+    .on("mousemove",(e,d)=>tip(e,`<b>${PAT[d.k][0]}</b><br>${pct(d.h)} of ${d.n} pattern firms were sanctioned in 2025–26<br>all screened firms: ${pct(bp)} · high-risk lab firms: ${pct(b0)}`)).on("mouseleave",untip);
+  g.selectAll("text.l").data(rows).join("text").attr("x",-6).attr("y",d=>y(d.k)+y.bandwidth()/2+4).attr("text-anchor","end").text(d=>PAT[d.k][0]);
+  g.selectAll("text.v").data(rows).join("text").attr("x",d=>x(d.h)+5).attr("y",d=>y(d.k)+y.bandwidth()/2+4).text(d=>`${pct(d.h)} · ${(d.h/bp).toFixed(1)}× all firms`);
+  [[bp,"all firms"],[b0,"lab firms"]].forEach(([v,t])=>{g.append("line").attr("x1",x(v)).attr("x2",x(v)).attr("y1",0).attr("y2",h).attr("stroke",css("--muted")).attr("stroke-dasharray","3 3");g.append("text").attr("x",x(v)+(t==="all firms"?-3:3)).attr("y",10).attr("text-anchor",t==="all firms"?"end":"start").style("font-size","10px").text(t)});
+}
+
+/* ── pattern library ── */
+function renderLib(){
+  const el=document.getElementById("lib");
+  el.innerHTML=`<span class="eyebrow">Pattern library</span>`+Object.entries(PAT).map(([k,[t,d]])=>{const v=L.patterns[k]||[];const h=L.label_known?patHit(k):null;
+    return `<div class="pt ${S.pat===k?"on":""}" data-p="${k}"><div class="row"><h3>${t}</h3><span class="mono note">${v.length}</span></div><span class="note">${d}</span>${h!=null?`<span><span class="hit">${pct(h)} later sanctioned · ${(h/(L.base_pop||base())).toFixed(1)}× all firms</span></span>`:""}
+    ${S.pat===k?`<div class="rule"><b>Rule</b> ${RULE[k]}<span class="note"> · ${RULE_SRC[k]}</span></div>`:""}${S.pat===k?`<div>${v.slice(0,60).map((p,j)=>`<div class="inst ${S.inst===j?"on":""}" data-i="${j}"><b>${p.m.slice(0,3).map(i=>esc(label(N[i]))).join(" · ")}${p.m.length>3?` +${p.m.length-3}`:""}</b><span class="note">${p.buyer!=null?"Buyer: "+esc(label(N[p.buyer]))+" · ":""}${p.m.some(i=>N[i].sa)?'<span class="badge sa">sanctioned later</span> ':""}${p.m.some(i=>N[i].sb)?'<span class="badge sb">sanctioned before</span>':""}</span></div>`).join("")}</div>`:""}</div>`}).join("");
+  el.querySelectorAll(".pt .row").forEach(r=>{const k=r.closest(".pt").dataset.p;r.style.cursor="help";
+    r.addEventListener("mousemove",e=>{const h=ALL.backtest?(()=>{const LL=ALL.backtest,ms=new Set();(LL.patterns[k]||[]).forEach(q=>q.m.forEach(i=>ms.add(i)));const a=[...ms].map(i=>LL.nodes[i]).filter(n=>n.k==="s"&&!n.sb);return a.length?a.filter(n=>n.sa).length/a.length:null})():null;
+      tip(e,`<b>${PAT[k][0]}</b><br>${RULE[k]}<br><span style="opacity:.75">Source: ${RULE_SRC[k]}</span>${h!=null?`<br><span style="opacity:.75">Backtest: ${pct(h)} later sanctioned</span>`:""}`)});
+    r.addEventListener("mouseleave",untip)});
+  el.querySelectorAll(".pt").forEach(d=>d.addEventListener("click",e=>{const k=d.dataset.p;const inst=e.target.closest(".inst");
+    if(inst){S.inst=+inst.dataset.i;const p=L.patterns[k][S.inst];const ms=p.buyer!=null?[...p.m,p.buyer]:p.m;setView(ms,ms,true);if(ms.length<12)ms.forEach(i=>expand(i,10));S.sel=null;S.selE=null;showPattern(k,p);renderLib();return}
+    S.pat=S.pat===k?null:k;S.inst=null;renderLib()}));
+}
+function showPattern(k,p){
+  const el=document.getElementById("insp");
+  el.innerHTML=`<span class="eyebrow">${PAT[k][0]}</span><div class="why">${esc(p.why)}</div>
+  ${p.m.map(i=>{const n=N[i];return `<div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span class="link" data-n="${i}">${esc(label(n))}</span><span>${p.roles&&p.roles[i]?`<span class="badge">${p.roles[i]}</span> `:""}${n.sa?'<span class="badge sa">sanctioned '+(n.fp||"")+'</span>':""}${n.sb?'<span class="badge sb">sanctioned before</span>':""}</span></div>`}).join("")}
+  <p class="note">Double-click any firm on the canvas to bring in its neighbours.</p>`;
+  bindLinks(el);
+}
+
+/* ── view & simulation ── */
+function visibleEdges(view){const out=[];view.forEach(i=>ADJ[i].forEach(j=>{const e=E[j];if(!S.edges[e.e])return;if(e.e==="c"&&e.n<S.minlots)return;if(view.has(e.s)&&view.has(e.t)&&e.s===i)out.push(j)}));return out}
+function setView(ids,hl,fresh){S.view=new Set(ids);S.hl=new Set(hl||[]);S.path=null;if(fresh)S.t=d3.zoomIdentity;build()}
+function expand(i,limit=40){const cand=ADJ[i].map(j=>E[j]).filter(e=>S.edges[e.e]&&!(e.e==="c"&&e.n<S.minlots)).map(e=>e.s===i?e.t:e.s);
+  const sorted=[...new Set(cand)].sort((a,b)=>(N[b].gbm||0)-(N[a].gbm||0)).slice(0,limit);sorted.forEach(x=>S.view.add(x));build()}
+function build(){
+  const cv=document.getElementById("cv");W=cv.clientWidth||600;H=cv.clientHeight||560;DPR=devicePixelRatio||1;cv.width=W*DPR;cv.height=H*DPR;
+  const prev=new Map(simNodes.map(n=>[n.i,n]));
+  simNodes=[...S.view].map(i=>{const p=prev.get(i);return Object.assign(N[i],p?{x:p.x,y:p.y}:{x:W/2+(Math.random()-.5)*80,y:H/2+(Math.random()-.5)*80})});
+  simLinks=visibleEdges(S.view).map(j=>({j,source:N[E[j].s],target:N[E[j].t],e:E[j]}));
+  if(sim)sim.stop();
+  sim=d3.forceSimulation(simNodes).alphaDecay(.02).velocityDecay(.45).stop();
+  applyGravity(false);relayout(!S.quiet&&S.animNext!==false);S.animNext=true;
+  document.getElementById("vstat").textContent=`${simNodes.length} nodes · ${simLinks.length} edges in view`;
+  legend();
+}
+/* ── gravity: how the layout pulls nodes ── */
+const riskR=d3.scaleLog().domain([.001,.01,.05,.2,1]).range([.07,.3,.52,.72,.9]).clamp(true);
+const RING=[[.001,"top 0.1%"],[.01,"top 1%"],[.05,"top 5%"],[.2,"top 20%"]];const TT=z=>window.I18N?I18N.t(z):z;
+let ANCH=new Map(),LAB=new Set();
+function applyGravity(kick=true){
+  if(!sim)return;LAB=labelSet(null);const k=S.spread,n=simNodes.length,cx=W/2,cy=H/2,R=Math.min(W,H)*.46;
+  sim.force("link",d3.forceLink(simLinks).distance(l=>(l.e.e==="i"||l.e.e==="o"?26:l.e.e==="b"?60:42)*k).strength(l=>S.grav==="balanced"?(l.e.e==="c"?Math.min(.9,.12+l.e.n/80):.5):S.grav==="comm"?.02:(l.e.e==="c"?.05:.15)))
+     .force("charge",d3.forceManyBody().strength(-(28+700/Math.sqrt(n+12))*k*(S.grav==="balanced"?1:.55)).distanceMax(320*k))
+     .force("collide",d3.forceCollide(d=>rad(d)+2.5*k+(LAB.has(d.i)?labW(d)*.5:0)).strength(.85).iterations(2))
+     .force("x",null).force("y",null).force("r",null);
+  ANCH=new Map();
+  if(S.grav==="balanced"){sim.force("x",d3.forceX(cx).strength(.04+.02/k)).force("y",d3.forceY(cy).strength(.06+.02/k))}
+  else if(S.grav==="risk"){sim.force("r",d3.forceRadial(d=>d.k==="b"?R*1.02:R*riskR(Math.max(.0005,1-(d.gbm??.5))),cx,cy).strength(d=>d.k==="b"?.35:.9))
+    .force("x",d3.forceX(cx).strength(.01)).force("y",d3.forceY(cy).strength(.01))}
+  else if(S.grav==="comm"){
+    const owner=new Map();simNodes.forEach(d=>{if(d.k==="s"&&d.comm>=0)owner.set(d.i,d.comm)});
+    simLinks.forEach(l=>{[[l.source,l.target],[l.target,l.source]].forEach(([a,b])=>{if(a.k!=="s"&&!owner.has(a.i)&&owner.has(b.i))owner.set(a.i,owner.get(b.i))})});
+    const counts=d3.rollup([...owner.values()],v=>v.length,c=>c),cs=[...counts.keys()].sort((a,b)=>counts.get(b)-counts.get(a));
+    cs.forEach((c,j)=>{const a=j*2.39996,r=R*1.25*Math.sqrt((j+.5)/Math.max(1,cs.length));ANCH.set(c,{x:cx+r*Math.cos(a),y:cy+r*Math.sin(a),n:counts.get(c)})});
+    const ax=d=>owner.has(d.i)?ANCH.get(owner.get(d.i)).x:cx,ay=d=>owner.has(d.i)?ANCH.get(owner.get(d.i)).y:cy;
+    sim.force("x",d3.forceX(ax).strength(d=>owner.has(d.i)?.4:.03)).force("y",d3.forceY(ay).strength(d=>owner.has(d.i)?.4:.03))}
+  else if(S.grav==="side"){sim.force("x",d3.forceX(d=>d.k==="b"?W*.8:W*(.12+.42*(1-riskR(Math.max(.0005,1-(d.gbm??.5)))))).strength(.35)).force("y",d3.forceY(cy).strength(.05))}
+  else if(S.grav==="time"){const ts=simNodes.filter(d=>d.first).map(d=>+new Date(d.first)),ext=ts.length?d3.extent(ts):[0,1];
+    const tx=d3.scaleLinear().domain(ext).range([W*.1,W*.9]);
+    sim.force("x",d3.forceX(d=>d.first?tx(+new Date(d.first)):cx).strength(d=>d.first?.4:.03)).force("y",d3.forceY(cy).strength(.06));ANCH.set("time",{tx,ext})}
+  if(kick)relayout(true);
+}
+let TW=null;const REDUCED=matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* ── connection signals: icons that say what a link is, and motion that says what it does ── */
+const IDK_PRI=["phone","email","person","address","file_tender","file"];
+const edgeKind=e=>e.e==="o"?"officer":e.e==="b"?"buyer":e.e==="c"?"cobid":(IDK_PRI.find(k=>(e.kinds||[]).includes(k))||"file");
+const SIGC={phone:"#ef6a6a",email:"#ef6a6a",person:"#ef6a6a",address:"#ef6a6a",file_tender:"#9b8cf0",file:"#9b8cf0",officer:"#3cbf7f",cobid:"#a9b3bf",buyer:"#e6b142"};
+function glyph(x,kind,cx,cy,s,col){ /* s = half-size in world units */
+  x.save();x.translate(cx,cy);x.beginPath();x.arc(0,0,s*1.55,0,7);x.fillStyle="rgba(15,18,22,.92)";x.fill();x.lineWidth=s*.22;x.strokeStyle=col;x.stroke();
+  x.strokeStyle=col;x.fillStyle=col;x.lineWidth=s*.2;x.lineCap="round";x.lineJoin="round";x.beginPath();
+  if(kind==="phone"){ /* handset */
+    x.moveTo(-s*.62,-s*.45);x.quadraticCurveTo(-s*.75,s*.15,-s*.1,s*.68);x.quadraticCurveTo(s*.3,s*.9,s*.62,s*.55);x.stroke();
+    x.beginPath();x.arc(-s*.55,-s*.55,s*.2,0,7);x.arc(s*.55,s*.55,s*.2,0,7);x.fill()}
+  else if(kind==="email"){x.rect(-s*.7,-s*.45,s*1.4,s*.9);x.moveTo(-s*.7,-s*.45);x.lineTo(0,s*.12);x.lineTo(s*.7,-s*.45);x.stroke()}
+  else if(kind==="person"||kind==="officer"){x.arc(0,-s*.32,s*.28,0,7);x.fill();x.beginPath();x.arc(0,s*.62,s*.52,Math.PI,0);x.fill()}
+  else if(kind==="address"){x.moveTo(-s*.6,s*.6);x.lineTo(-s*.6,-s*.05);x.lineTo(0,-s*.62);x.lineTo(s*.6,-s*.05);x.lineTo(s*.6,s*.6);x.closePath();x.stroke()}
+  else if(kind==="file"||kind==="file_tender"){x.moveTo(-s*.45,-s*.65);x.lineTo(s*.2,-s*.65);x.lineTo(s*.5,-s*.35);x.lineTo(s*.5,s*.65);x.lineTo(-s*.45,s*.65);x.closePath();x.stroke();
+    x.beginPath();x.moveTo(-s*.22,-s*.05);x.lineTo(s*.28,-s*.05);x.moveTo(-s*.22,s*.25);x.lineTo(s*.28,s*.25);x.stroke()}
+  x.restore()}
+function signalWave(x,px,py,ang,s,col,a){ /* radio waves travelling along the link */
+  x.save();x.translate(px,py);x.rotate(ang);x.globalAlpha=a;x.fillStyle=col;x.beginPath();x.arc(0,0,s*.35,0,7);x.fill();
+  x.strokeStyle=col;x.lineWidth=s*.22;x.lineCap="round";
+  for(let j=1;j<=3;j++){x.globalAlpha=a*(1-j*.22);x.beginPath();x.arc(0,0,s*.45*j+s*.2,-.75,.75);x.stroke()}
+  x.restore()}
+function drawSignals(x,focus,fid){
+  if(!S.signals)return;const now=performance.now(),k=S.t.k,s=Math.max(2.2,6.5/k),anim=!REDUCED;
+  for(const l of simLinks){
+    const a=l.source,b=l.target;if(a.x==null||b.x==null)continue;
+    const on=!focus||(l.source.i===fid||l.target.i===fid);if(!on)continue;
+    const dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy);if(len*k<26)continue;
+    const kind=edgeKind(l.e),col=SIGC[kind],ang=Math.atan2(dy,dx);
+    if(l.e.e==="i"||l.e.e==="o"){
+      const mx=a.x+dx*.5,my=a.y+dy*.5;
+      if(anim&&(kind==="phone"||kind==="email")){ /* stationary ripple on the badge, no travelling dots */
+        const ph=((now/2400)+(l.j%11)/11)%1;x.globalAlpha=.35*(1-ph);x.strokeStyle=col;x.lineWidth=s*.16;x.beginPath();x.arc(mx,my,s*(1.6+1.6*ph),0,7);x.stroke();x.globalAlpha=1}
+      glyph(x,kind,mx,my,s,col)}
+  }
+  x.globalAlpha=1}
+const EDGE_MEANING={
+  phone:["Shared phone number","Two firms that bid against each other gave the same phone number. Independent competitors rarely do; it often means one person or office prepares both bids."],
+  email:["Shared e-mail address","The same e-mail address appears in both firms' bids: a strong sign that the bids were prepared by the same people."],
+  person:["Same contact person","Both bids name the same contact person, so 'competing' bids may come from one source."],
+  address:["Same address","Both firms list the same street address. Can be innocent (a shared business centre) or a sign of related companies."],
+  file_tender:["Identical file in the same tender","Byte-identical documents uploaded by two rivals in one tender: one document was copied between 'competitors'."],
+  file:["Reused identical file","The firms uploaded the same document in different tenders: shared templates or a shared preparer."],
+  officer:["Shared registered officer","The same person is head, founder or beneficial owner of both firms, yet they bid against each other as if independent."],
+  cobid:["Co-bidding","They met in the same lots. Alternating wins can signal bid rotation; one side always losing can signal cover bidding."],
+  buyer:["Sells to buyer","Lots this supplier bid on for this buyer; a very high share can signal buyer capture."]};
+function edgeTip(l){const e=l.e,kind=edgeKind(e),[t,m]=EDGE_MEANING[kind];
+  let d="";if(e.e==="c"){const aw=e.aw||0,bw=e.bw||0;d=`${e.n} shared lots · ${esc(label(l.source))} won ${aw}, ${esc(label(l.target))} won ${bw}${e.nw!=null?`, others ${e.nw}`:""}`+(Math.max(aw,bw)>0?(Math.min(aw,bw)/Math.max(aw,bw)>.6?"<br><b>Wins alternate</b> (rotation-like)":Math.min(aw,bw)/Math.max(aw,bw)<.15&&aw+bw>=10?"<br><b>One side almost always loses</b> (cover-like)":""):"")}
+  else if(e.e==="i")d="Shared: "+e.kinds.map(k=>({file_tender:"same-tender file",file:"file"}[k]||k)).join(", ");
+  else if(e.e==="o")d="Officer: "+e.persons.map(pn).map(esc).join(", ");
+  else d=`${e.n} lots · ${pct(e.sh)} of buyer`;
+  return `<b>${t}</b><br>${esc(label(l.source))} ↔ ${esc(label(l.target))}<br>${d}<br><span style="opacity:.8">${m}</span>`}
+
+(function blink(){if(!REDUCED&&!TW&&!document.hidden&&(simNodes.some(n=>n.sa||n.sb)||S.signals&&simLinks.some(l=>l.e.e==="i")))draw();setTimeout(()=>requestAnimationFrame(blink),40)})();
+function relayout(animate=true){
+  if(!sim||!simNodes.length){draw();return}
+  if(TW){cancelAnimationFrame(TW);TW=null}
+  const old=new Map(simNodes.map(n=>[n.i,[n.x,n.y]]));
+  const cx=d3.mean(simNodes,n=>n.x)||W/2,cy=d3.mean(simNodes,n=>n.y)||H/2;
+  sim.stop();sim.alpha(1);const steps=Math.min(500,180+simNodes.length);for(let i=0;i<steps;i++)sim.tick();
+  simNodes.forEach(n=>{n.vx=0;n.vy=0});
+  const fin=new Map(simNodes.map(n=>[n.i,[n.x,n.y]])),T=fitTransform();
+  if(!animate){S.t=T;d3.select(cv).call(ZM.transform,T);draw();return}
+  simNodes.forEach(n=>{const a=old.get(n.i);n.x=a?a[0]:cx;n.y=a?a[1]:cy});
+  const t0=performance.now(),dur=750;d3.select(cv).interrupt().transition().duration(dur).ease(d3.easeCubicInOut).call(ZM.transform,T);
+  const step=now=>{const k=d3.easeCubicInOut(Math.min(1,(now-t0)/dur));
+    simNodes.forEach(n=>{const a=old.get(n.i)||[cx,cy],b=fin.get(n.i);n.x=a[0]+(b[0]-a[0])*k;n.y=a[1]+(b[1]-a[1])*k});draw();
+    if(k<1)TW=requestAnimationFrame(step);else TW=null};
+  TW=requestAnimationFrame(step);
+}
+function drawGuides(x){
+  const cx=W/2,cy=H/2,R=Math.min(W,H)*.46,k=S.t.k;x.save();x.globalAlpha=1;x.font=`${10/k}px "IBM Plex Mono", monospace`;
+  if(S.grav==="risk"){RING.forEach(([t,lab])=>{const r=R*riskR(t);x.beginPath();x.arc(cx,cy,r,0,7);x.strokeStyle="rgba(76,143,240,.22)";x.setLineDash([3/k,5/k]);x.lineWidth=1/k;x.stroke();x.setLineDash([]);x.fillStyle="rgba(140,170,220,.75)";x.fillText(TT(lab),cx+4/k,cy-r-4/k)});
+    x.beginPath();x.arc(cx,cy,R*1.02,0,7);x.strokeStyle="rgba(230,177,66,.18)";x.lineWidth=1/k;x.stroke();x.fillStyle="rgba(230,177,66,.7)";x.fillText(TT("buyers"),cx+4/k,cy-R*1.02-4/k)}
+  if(S.grav==="side"){x.fillStyle="rgba(140,170,220,.75)";x.fillText(TT("← higher risk      suppliers      lower risk →"),W*.12,22/k+(-S.t.y)/k);x.fillStyle="rgba(230,177,66,.7)";x.fillText(TT("buyers"),W*.8-16/k,22/k+(-S.t.y)/k)}
+  if(S.grav==="comm"){ANCH.forEach((a,c)=>{if(a.n<2)return;x.beginPath();x.arc(a.x,a.y,10+Math.sqrt(a.n)*9,0,7);x.fillStyle="rgba(76,143,240,.05)";x.fill();x.strokeStyle="rgba(76,143,240,.18)";x.lineWidth=1/k;x.stroke();x.fillStyle="rgba(140,170,220,.8)";x.fillText(`#${c} · ${a.n}`,a.x-14/k,a.y-(14+Math.sqrt(a.n)*9)/k*k-4/k)})}
+  if(S.grav==="time"&&ANCH.get("time")){const {tx,ext}=ANCH.get("time");tx.ticks(5).forEach(t=>{const X=tx(t);x.beginPath();x.moveTo(X,-5000);x.lineTo(X,5000);x.strokeStyle="rgba(76,143,240,.12)";x.lineWidth=1/k;x.stroke();x.fillStyle="rgba(140,170,220,.75)";x.fillText(new Date(t).toISOString().slice(0,7),X+3/k,(-S.t.y+18)/k)});
+    x.fillText(TT("first bid →"),W*.1,(-S.t.y+32)/k)}
+  x.restore();
+}
+/* which nodes carry a label: used by the layout (labels push neighbours away) and by the renderer */
+function labelSet(focus){
+  const mode=S.labelMode,set=new Set();if(S.sel!=null)set.add(S.sel);if(S.sel2!=null)set.add(S.sel2);if(mode==="off")return set;
+  if(mode==="all"){simNodes.forEach(n=>set.add(n.i));return set}
+  if(S.hover!=null)set.add(S.hover);if(focus)focus.forEach(i=>set.add(i));
+  simNodes.filter(n=>S.hl.has(n.i)&&simNodes.length<80).forEach(n=>set.add(n.i));
+  [...simNodes].filter(n=>n.k==="s").sort((a,b)=>(b.gbm||0)-(a.gbm||0)).slice(0,Math.max(6,Math.round(18*Math.min(2,S.t.k)))).forEach(n=>set.add(n.i));
+  return set}
+const labW=n=>Math.min(190,String(label(n)).slice(0,30).length*6.3+8);
+/* labels: screen-space, fixed size, greedy collision avoidance, halo */
+function drawLabels(x,focus){
+  const mode=S.labelMode;if(mode==="off"&&S.sel==null)return;
+  const pri=n=>(n.i===S.sel||n.i===S.sel2?1e9:0)+(n.i===S.hover?5e8:0)+(focus&&focus.has(n.i)?1e6:0)+(S.hl.has(n.i)?1e5:0)+(n.k==="s"?(n.gbm||0)*1000:0)+rad(n);
+  const LS=labelSet(focus);let cand=simNodes.filter(n=>n.x!=null&&LS.has(n.i));
+  cand.sort((a,b)=>pri(b)-pri(a));
+  x.font='500 11px "IBM Plex Sans", sans-serif';x.textBaseline="middle";
+  const placed=[],hit=(b)=>placed.some(p=>b.x<p.x+p.w&&b.x+b.w>p.x&&b.y<p.y+p.h&&b.y+b.h>p.y);
+  const nodeBoxes=simNodes.map(n=>{const r=rad(n)*S.t.k,X=n.x*S.t.k+S.t.x,Y=n.y*S.t.k+S.t.y;return {x:X-r,y:Y-r,w:2*r,h:2*r}});
+  let shown=0;const cap=mode==="all"?400:60;
+  for(const n of cand){if(shown>=cap)break;
+    const t=String(label(n)).slice(0,30),w=x.measureText(t).width+8,h=16,r=rad(n)*S.t.k+4,X=n.x*S.t.k+S.t.x,Y=n.y*S.t.k+S.t.y;
+    if(X<-50||X>W+50||Y<-20||Y>H+20)continue;
+    const opts=[[X+r,Y-h/2],[X-r-w,Y-h/2],[X-w/2,Y-r-h],[X-w/2,Y+r]];
+    let ok=null;for(const [bx,by] of opts){const b={x:bx,y:by,w,h};if(!hit(b)&&(n.i===S.sel||!nodeBoxes.some(nb=>b.x<nb.x+nb.w&&b.x+b.w>nb.x&&b.y<nb.y+nb.h&&b.y+b.h>nb.y))){ok=b;break}}
+    if(!ok&&(n.i===S.sel||n.i===S.hover))ok={x:opts[0][0],y:opts[0][1],w,h};
+    if(!ok)continue;placed.push(ok);shown++;
+    const dim=focus&&!focus.has(n.i);x.globalAlpha=dim?.3:1;
+    x.fillStyle=n.i===S.sel?"rgba(76,143,240,.92)":"rgba(15,18,22,.82)";x.beginPath();x.roundRect?x.roundRect(ok.x,ok.y,ok.w,ok.h,2):x.rect(ok.x,ok.y,ok.w,ok.h);x.fill();
+    x.fillStyle=n.i===S.sel?"#0f1216":(n.k==="b"?css("--buyer"):css("--ink"));x.fillText(t,ok.x+4,ok.y+h/2+.5)}
+  x.globalAlpha=1;
+}
+const rad=n=>n.k==="b"?5+Math.sqrt(n.lots||1)*.25:3+Math.sqrt(n.bids||1)*.32;
+const commColor=d3.scaleOrdinal(["#2a78d6","#eb6834","#1baf7a","#eda100","#e87ba4","#6250d6","#008300","#e34948"]);
+function nodeColor(n){if(n.k==="b")return css("--surface");const c=S.color;
+  if(c==="gbm"||c==="cn")return n[c]==null?css("--muted"):d3.interpolateRgb(css("--risk-lo"),css("--risk-hi"))(Math.pow(n[c],3));
+  if(c==="outcome")return n.sb?css("--sb"):n.sa?css("--sa"):"#56606d";
+  if(c==="comm")return n.comm<0?"#b9bfc8":commColor(n.comm%8);
+  if(c==="cpv")return commColor(+(n.cpv||0)%8);
+  if(c==="reg")return commColor([...(n.reg||"")].reduce((a,ch)=>a+ch.charCodeAt(0),0)%8);return "#999"}
+const ecol=e=>e.e==="c"?css("--cobid"):e.e==="i"?(e.kinds&&e.kinds.includes("file_tender")?css("--file"):css("--ident")):e.e==="o"?css("--officer"):css("--buyer");
+function draw(){
+  const cv=document.getElementById("cv"),x=cv.getContext("2d");x.setTransform(DPR,0,0,DPR,0,0);x.clearRect(0,0,W,H);x.save();x.translate(S.t.x,S.t.y);x.scale(S.t.k,S.t.k);drawGuides(x);
+  const fid=S.sel!=null?S.sel:S.hover;const focus=fid!=null?new Set([fid,...ADJ[fid].map(j=>E[j].s===fid?E[j].t:E[j].s)]):null;S._fid=fid;
+  const pathE=new Set(S.path?S.path.edges:[]);
+  simLinks.forEach(l=>{const on=!focus||(focus.has(l.source.i)&&focus.has(l.target.i)&&(l.source.i===fid||l.target.i===fid));
+    x.globalAlpha=pathE.size?(pathE.has(l.j)?1:.06):focus?(on?.9:.05):(l.e.e==="c"?.28:l.e.e==="b"?.35:.6);x.strokeStyle=pathE.has(l.j)?css("--accent"):ecol(l.e);
+    x.lineWidth=(pathE.has(l.j)?3.5:l.e.e==="c"?Math.min(4,.6+Math.log1p(l.e.n)*.55):l.e.e==="b"?1:1.8)/Math.sqrt(S.t.k);
+    x.setLineDash(l.e.e==="b"?[3,3]:l.e.e==="o"?[6,2]:[]);x.beginPath();x.moveTo(l.source.x,l.source.y);x.lineTo(l.target.x,l.target.y);x.stroke()});
+  x.setLineDash([]);drawSignals(x,focus,fid);
+  simNodes.forEach(n=>{const r=rad(n);x.globalAlpha=focus&&!focus.has(n.i)?.18:1;x.beginPath();
+    if(n.k==="b"){x.rect(n.x-r,n.y-r,2*r,2*r);x.fillStyle=css("--surface");x.fill();x.strokeStyle=css("--buyer");x.lineWidth=2/Math.sqrt(S.t.k);x.stroke()}
+    else if(n.sa||n.sb){const ph=REDUCED?1:.5+.5*Math.sin(performance.now()/260+(n.i%7));
+      x.beginPath();x.arc(n.x,n.y,r+(3+5*ph)/Math.sqrt(S.t.k),0,7);x.fillStyle=`rgba(255,40,40,${(REDUCED?.25:.12+.3*ph)*(x.globalAlpha)})`;x.fill();
+      x.beginPath();x.arc(n.x,n.y,r,0,7);x.fillStyle=REDUCED?"#ff2b2b":`rgb(255,${Math.round(30+40*ph)},${Math.round(30+40*ph)})`;x.fill();
+      x.lineWidth=1.6/Math.sqrt(S.t.k);x.strokeStyle="#ffd0d0";x.stroke()}
+    else{x.arc(n.x,n.y,r,0,7);x.fillStyle=nodeColor(n);x.fill()}
+    if(S.hl.has(n.i)){x.lineWidth=1.5/Math.sqrt(S.t.k);x.strokeStyle=css("--ink");x.setLineDash([2,2]);x.beginPath();x.arc(n.x,n.y,r+5,0,7);x.stroke();x.setLineDash([])}
+    if(n.i===S.sel||n.i===S.sel2){x.lineWidth=2.5/Math.sqrt(S.t.k);x.strokeStyle=css("--accent");x.beginPath();x.arc(n.x,n.y,r+6,0,7);x.stroke()}
+    });
+  x.restore();x.globalAlpha=1;drawLabels(x,focus);
+}
+function legend(){document.getElementById("leg").innerHTML=
+  `${S.color==="gbm"||S.color==="cn"?`<span><i style="display:inline-block;width:46px;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--risk-lo),var(--risk-hi))"></i> risk percentile</span>`:S.color==="outcome"?`<span><b style="color:var(--sb)">●</b> sanctioned before · <b style="color:var(--sa)">●</b> sanctioned after · <b style="color:#b9bfc8">●</b> not</span>`:`<span>colour = ${S.color==="comm"?"community":S.color==="cpv"?"main sector (hover for name)":"region"}</span>`}
+  <span><svg width="16" height="10"><circle cx="8" cy="5" r="4.5" fill="#ff2b2b" stroke="#ffd0d0"/></svg> sanctioned by AMCU (pulsing)</span>
+  <b style="margin-top:4px;color:var(--ink);font-weight:500">What the links mean</b>
+  <span><svg width="16" height="12" viewBox="-8 -6 16 12"><path d="M-5 -3Q-6 2 -1 5Q2 6 4 4" stroke="#ef6a6a" stroke-width="1.6" fill="none"/><path d="M1 -3A4 4 0 0 1 1 3M3 -5A7 7 0 0 1 3 5" stroke="#ef6a6a" fill="none"/></svg> shared phone, e-mail, person or address: likely one operator</span>
+  <span><svg width="16" height="12" viewBox="-8 -6 16 12"><path d="M-4 -5H2L4 -3V5H-4Z" stroke="#9b8cf0" fill="none" stroke-width="1.4"/></svg> identical document: copied between rivals</span>
+  <span><svg width="16" height="12" viewBox="-8 -6 16 12"><circle cx="0" cy="-2.5" r="2.2" fill="#3cbf7f"/><path d="M-4 5A4 4 0 0 1 4 5Z" fill="#3cbf7f"/></svg> same registered officer behind both firms</span>
+  <span style="color:var(--muted)">Hover any link for what it could mean.</span>
+  <span><svg width="16" height="8"><line x1="0" y1="4" x2="16" y2="4" stroke="var(--cobid)" stroke-width="2"/></svg> co-bid (width = lots)</span>
+  <span><svg width="16" height="8"><line x1="0" y1="4" x2="16" y2="4" stroke="var(--ident)" stroke-width="2"/></svg> shared phone / e-mail / person / address</span>
+  <span><svg width="16" height="8"><line x1="0" y1="4" x2="16" y2="4" stroke="var(--file)" stroke-width="2"/></svg> identical file in same tender</span>
+  <span><svg width="16" height="8"><line x1="0" y1="4" x2="16" y2="4" stroke="var(--officer)" stroke-width="2" stroke-dasharray="6 2"/></svg> shared registered officer</span>
+  <span><svg width="16" height="8"><rect x="4" y="0" width="8" height="8" fill="none" stroke="var(--buyer)" stroke-width="2"/></svg> buyer (dashed: sells to)</span>`}
+function pick(e){const [mx,my]=d3.pointer(e);const [px,py]=S.t.invert([mx,my]);let best=null,bd=1e9;simNodes.forEach(n=>{const d=Math.hypot(n.x-px,n.y-py);if(d<rad(n)+5&&d<bd){bd=d;best=n}});return best}
+function pickEdge(e){const [mx,my]=d3.pointer(e);const [px,py]=S.t.invert([mx,my]);let best=null,bd=6/S.t.k;simLinks.forEach(l=>{const a=l.source,b=l.target,dx=b.x-a.x,dy=b.y-a.y,t=Math.max(0,Math.min(1,((px-a.x)*dx+(py-a.y)*dy)/(dx*dx+dy*dy||1)));const d=Math.hypot(a.x+t*dx-px,a.y+t*dy-py);if(d<bd){bd=d;best=l}});return best}
+
+/* ── inspector ── */
+function bindLinks(el){el.querySelectorAll("[data-n]").forEach(a=>a.addEventListener("click",()=>{const i=+a.dataset.n;if(!S.view.has(i)){S.view.add(i);build()}select(i)}));
+  el.querySelectorAll("[data-person]").forEach(a=>a.addEventListener("click",()=>showPerson(a.dataset.person)));
+  el.querySelectorAll("[data-show]").forEach(a=>a.addEventListener("click",()=>{const ids=a.dataset.show.split(",").map(Number);ids.forEach(i=>S.view.add(i));S.hl=new Set(ids);build()}))}
+function select(i){S.sel=i;S.selE=null;draw();const n=N[i],el=document.getElementById("insp");
+  if(n.k==="b"){const sup=ADJ[i].map(j=>E[j]).filter(e=>e.e==="b").sort((a,b)=>b.sh-a.sh);
+    el.innerHTML=`<span class="eyebrow">Buyer</span><h2>${esc(label(n))}</h2>${n.name?`<span class="note mono">${esc(n.id)}</span>`:""}<span class="note">${esc(n.reg||"")}</span>
+      <div class="kv"><div><b>${n.lots}</b><span class="note">competitive lots</span></div><div><b>${n.sup}</b><span class="note">suppliers</span></div><div><b>${pct(n.top)}</b><span class="note">top supplier's share</span></div></div>
+      <h3>Suppliers in the lab</h3><table><thead><tr><th>Supplier</th><th>lots</th><th>won</th><th>share</th></tr></thead><tbody>${sup.map(e=>`<tr data-n="${e.s}"><td>${esc(label(N[e.s]))}</td><td>${e.n}</td><td>${e.w}</td><td>${pct(e.sh)}</td></tr>`).join("")}</tbody></table>
+      <button class="btn" data-show="${[i,...sup.map(e=>e.s)].join(",")}">Show all on canvas</button>`;bindLinks(el);return}
+  const es=ADJ[i].map(j=>E[j]),cob=es.filter(e=>e.e==="c").sort((a,b)=>b.n-a.n),idn=es.filter(e=>e.e==="i"),off=es.filter(e=>e.e==="o"),buy=es.filter(e=>e.e==="b").sort((a,b)=>b.n-a.n);
+  const pats=Object.entries(L.patterns).flatMap(([k,v])=>v.map((p,j)=>p.m.includes(i)?[k,j]:null).filter(Boolean));
+  el.innerHTML=`<span class="eyebrow">Supplier</span><h2>${esc(label(n))}</h2>${n.name?`<span class="note mono">${esc(n.id)}</span>`:""}
+   <div>${n.sb?'<span class="badge sb">sanctioned before this layer</span> ':""}${n.sa?`<span class="badge sa">sanctioned ${n.fp||""}</span>`:""}</div>
+   <div style="display:flex;flex-direction:column;gap:3px"><div style="display:flex;justify-content:space-between"><span>LightGBM risk</span><b class="mono">${topP(n.gbm)}</b></div><div class="bar"><div style="width:${100*(n.gbm||0)}%"></div></div>
+   <span class="note">CartelNet ${topP(n.cn)}${n.gnn!=null?` · Firm GNN ${topP(n.gnn)}`:""}</span></div>
+   <div class="kv"><div><b>${n.bids}</b><span class="note">bids (3 yrs)</span></div><div><b>${n.wins}</b><span class="note">wins</span></div><div><b>${pct(n.wr)}</b><span class="note">win rate</span></div>
+   <div><b>${n.nb}</b><span class="note">buyers</span></div><div><b>${esc(n.cpv||"–")}</b><span class="note">${esc(CPV[n.cpv]||"main CPV")}</span></div><div><b style="font-size:12px">${esc(n.reg||"–")}</b><span class="note">region</span></div></div>
+   <span class="note">active ${n.first} → ${n.last}</span>
+   ${n.off&&n.off.length?`<h3>Registered officers (EDR)</h3>${n.off.map(([r,p])=>`<div style="display:flex;justify-content:space-between;gap:8px"><span class="link" data-person="${esc(p)}">${esc(pn(p))}</span><span class="badge">${r}</span></div>`).join("")}`:""}
+   ${pats.length?`<h3>Appears in patterns</h3>${pats.slice(0,8).map(([k,j])=>`<span class="link" data-pat="${k}|${j}">${PAT[k][0]} #${j+1}</span>`).join(" · ")}`:""}
+   ${cob.length?`<h3>Co-bidding partners</h3><table><thead><tr><th>Partner</th><th>lots</th><th>this won</th><th>they won</th><th>neither</th></tr></thead><tbody>${cob.slice(0,15).map(e=>{const me=e.s===i,o=me?e.t:e.s;return `<tr data-n="${o}"><td>${esc(label(N[o]).slice(0,26))}${N[o].sa?' <span class="badge sa">S</span>':""}${N[o].sb?' <span class="badge sb">S</span>':""}</td><td>${e.n}</td><td>${me?e.aw:e.bw}</td><td>${me?e.bw:e.aw}</td><td>${e.nw}</td></tr>`}).join("")}</tbody></table>`:""}
+   ${idn.length?`<h3>Shared contacts & files</h3>${idn.slice(0,12).map(e=>{const o=e.s===i?e.t:e.s;return `<div style="display:flex;justify-content:space-between;gap:8px"><span class="link" data-n="${o}">${esc(label(N[o]).slice(0,30))}</span><span class="note">${e.kinds.join(", ").replace("file_tender","same-tender file")}</span></div>`}).join("")}`:""}
+   ${off.length?`<h3>Firms sharing an officer</h3>${off.map(e=>{const o=e.s===i?e.t:e.s;return `<div style="display:flex;justify-content:space-between;gap:8px"><span class="link" data-n="${o}">${esc(label(N[o]).slice(0,30))}</span><span class="note">${e.persons.map(esc).join(", ")}</span></div>`}).join("")}`:""}
+   ${buy.length?`<h3>Main buyers</h3>${buy.slice(0,6).map(e=>`<div style="display:flex;justify-content:space-between;gap:8px"><span class="link" data-n="${e.t}">${esc(label(N[e.t]).slice(0,30))}</span><span class="note">${e.n} lots · won ${e.w} · ${pct(e.sh)} of buyer</span></div>`).join("")}`:""}
+   <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn" id="bx">Expand neighbours</button><button class="btn" id="bego">Show only this neighbourhood</button></div>
+   <p class="note">Shift-click another firm to trace the shortest path between them.</p>`;
+  bindLinks(el);el.querySelectorAll("[data-pat]").forEach(a=>a.addEventListener("click",()=>{const [k,j]=a.dataset.pat.split("|");S.pat=k;S.inst=+j;const p=L.patterns[k][+j];setView(p.buyer!=null?[...p.m,p.buyer]:p.m,p.m,true);showPattern(k,p);renderLib()}));
+  document.getElementById("bx").onclick=()=>expand(i);document.getElementById("bego").onclick=()=>{setView([i],[i],true);expand(i,60);select(i)};
+}
+function showEdge(l){S.selE=l;const e=l.e,a=N[e.s],b=N[e.t],el=document.getElementById("insp");
+  let body="";
+  if(e.e==="c")body=`<div class="kv"><div><b>${e.n}</b><span class="note">shared lots</span></div><div><b>${e.aw} / ${e.bw}</b><span class="note">wins A / B</span></div><div><b>${e.nw}</b><span class="note">neither won</span></div>
+     <div><b>${e.gap==null?"–":(Math.expm1(e.gap)*100).toFixed(1)+"%"}</b><span class="note">median price gap</span></div><div><b>${e.nbuy}</b><span class="note">buyers</span></div><div><b>${e.mb}</b><span class="note">mean bidders</span></div></div>
+     <span class="note">first ${e.f} · last ${e.l}</span><div class="why">${(e.aw+e.bw)/e.n>=.8&&Math.min(e.aw,e.bw)/e.n>=.25?"Rotation-like: together they win almost every lot they share, and the wins alternate.":Math.max(e.aw,e.bw)/e.n>=.85&&Math.min(e.aw,e.bw)/e.n<=.05?"Cover-like: one side wins almost every shared lot, the other almost never.":e.nw/e.n>.7?"Mostly both lose: they meet as genuine competitors to third parties.":"Mixed outcomes."}</div>`;
+  else if(e.e==="i")body=`<div class="why">Shared in their bids: <b>${e.kinds.join(", ").replace("file_tender","identical file in the same tender")}</b>. Contact identifiers are compared as salted hashes; no clear-text contact data is stored.</div>`;
+  else if(e.e==="o")body=`<div class="why">Both firms list ${e.persons.map(p=>`<span class="link" data-person="${esc(p)}">${esc(pn(p))}</span>`).join(", ")} in the Unified State Register (${e.roles.join(", ")}).</div>`;
+  else body=`<div class="kv"><div><b>${e.n}</b><span class="note">lots bid</span></div><div><b>${e.w}</b><span class="note">won</span></div><div><b>${pct(e.sh)}</b><span class="note">of buyer's lots</span></div></div>`;
+  el.innerHTML=`<span class="eyebrow">${{c:"Co-bidding pair",i:"Identity link",o:"Shared officer",b:"Supplier → buyer"}[e.e]}</span><h3><span class="link" data-n="${e.s}">A · ${esc(label(a))}</span></h3><h3><span class="link" data-n="${e.t}">B · ${esc(label(b))}</span></h3>${body}`;bindLinks(el)}
+function showPerson(p){const firms=[];E.forEach(e=>{if(e.e==="o"&&e.persons.includes(p)){firms.push(e.s,e.t)}});N.forEach(n=>{if(n.off&&n.off.some(o=>o[1]===p))firms.push(n.i)});
+  const u=[...new Set(firms)];const el=document.getElementById("insp");
+  el.innerHTML=`<span class="eyebrow">Person in the Unified State Register</span><h2>${esc(pn(p))}</h2><span class="note">Listed at ${u.length} firm(s) in the lab. Identical names can belong to different people.</span>
+   ${u.map(i=>{const n=N[i],r=(n.off||[]).filter(o=>o[1]===p).map(o=>o[0]).join(", ");return `<div style="display:flex;justify-content:space-between;gap:8px"><span class="link" data-n="${i}">${esc(label(n))}</span><span class="note">${r} ${n.sa?'<span class="badge sa">S</span>':""}${n.sb?'<span class="badge sb">S</span>':""} ${topP(n.gbm)}</span></div>`}).join("")}
+   <button class="btn" data-show="${u.join(",")}">Show these firms on canvas</button>`;bindLinks(el);
+  u.forEach(i=>S.view.add(i));S.hl=new Set(u);build()}
+function shortestPath(a,b){const prev=new Map([[a,null]]),q=[a];while(q.length){const v=q.shift();if(v===b)break;for(const j of ADJ[v]){const e=E[j];if(!S.edges[e.e]||(e.e==="c"&&e.n<S.minlots))continue;const w=e.s===v?e.t:e.s;if(!prev.has(w)){prev.set(w,[v,j]);q.push(w)}}}
+  if(!prev.has(b))return null;const nodes=[b],edges=[];let c=b;while(prev.get(c)){const [p,j]=prev.get(c);edges.push(j);nodes.push(p);c=p}return {nodes:nodes.reverse(),edges}}
+
+/* ── drawer tables ── */
+function table(cols,rows,onClick){return `<table><thead><tr>${cols.map(c=>`<th>${c}</th>`).join("")}</tr></thead><tbody>${rows.map((r,k)=>`<tr data-k="${k}">${r.map(v=>`<td>${v}</td>`).join("")}</tr>`).join("")}</tbody></table>`}
+function renderDrawer(){const el=document.getElementById("drawer");const sup=N.filter(n=>n.k==="s");
+  if(S.drawer==="rules"){const LL=ALL.backtest,bp=(LL&&LL.base_pop)||.022;
+    const hit=k=>{if(!LL)return null;const ms=new Set();(LL.patterns[k]||[]).forEach(q=>q.m.forEach(i=>ms.add(i)));const a=[...ms].map(i=>LL.nodes[i]).filter(n=>n.k==="s"&&!n.sb);return a.length?a.filter(n=>n.sa).length/a.length:null};
+    el.innerHTML=`<p class="note" style="max-width:none">Every pattern is a fixed rule applied to the three years of bids before the snapshot date. The rules translate well-known bid-rigging signals into tests on Prozorro data; the thresholds were set by hand, not learned or tuned. The only validation is the backtest: how many of each pattern's firms AMCU sanctioned in 2025–26, against ${pct(bp)} of all screened firms.</p>
+    <div class="tw"><table><thead><tr><th>Pattern</th><th style="text-align:left">Rule</th><th style="text-align:left">Source of the idea</th><th>Later sanctioned (backtest)</th><th>vs all firms</th></tr></thead><tbody>${Object.keys(PAT).map(k=>{const h=hit(k);
+      return `<tr style="cursor:default"><td><b>${PAT[k][0]}</b></td><td style="text-align:left;white-space:normal;max-width:520px">${RULE[k]}</td><td style="text-align:left;white-space:normal">${RULE_SRC[k]}</td><td class="mono">${h==null?"–":pct(h)}</td><td class="mono">${h==null?"–":(h/bp).toFixed(1)+"×"}</td></tr>`}).join("")}</tbody></table></div>
+    <p class="note" style="max-width:none">Sources: OECD, <i>Guidelines for Fighting Bid Rigging in Public Procurement</i>; the evidence AMCU decisions typically cite (shared contacts, identical bid files, linked people); the screening literature in the report (Imhof, Huber and co-authors; Fazekas et al.). “Who's next?” partly reflects links to firms already sanctioned, so it is a lead, not independent evidence. Different thresholds would flag different firms.</p>`;return}
+  if(S.drawer==="comm"){const g=d3.groups(sup.filter(n=>n.comm>=0),n=>n.comm).filter(([,v])=>v.length>=3).map(([c,v])=>({c,v,size:v.length,r:d3.mean(v,n=>n.gbm||0),sb:v.filter(n=>n.sb).length,sa:v.filter(n=>n.sa).length,cpv:d3.greatest(d3.rollups(v,a=>a.length,n=>n.cpv),d=>d[1])?.[0]}))
+      .sort((a,b)=>b.r-a.r).slice(0,80);
+    el.innerHTML=table(["Community","firms","mean risk","sanctioned before",L.label_known?"sanctioned after":"","main sector","largest member"],g.map(d=>[`#${d.c}`,d.size,topP(d.r),d.sb,L.label_known?d.sa:"",esc((d.cpv||"")+" "+(CPV[d.cpv]||"")),esc(label(d3.greatest(d.v,n=>n.bids)).slice(0,34))]));
+    el.querySelectorAll("tbody tr").forEach(tr=>tr.onclick=()=>{const d=g[+tr.dataset.k];const ids=d.v.map(n=>n.i);setView(ids,ids,true)})}
+  else if(S.drawer==="buy"){const bs=N.filter(n=>n.k==="b").sort((a,b)=>b.top-a.top).slice(0,120);
+    el.innerHTML=table(["Buyer","region","competitive lots","suppliers","top supplier share"],bs.map(b=>[esc(label(b).slice(0,40)),esc(b.reg||""),b.lots,b.sup,pct(b.top)]));
+    el.querySelectorAll("tbody tr").forEach(tr=>tr.onclick=()=>{const b=bs[+tr.dataset.k];const sup=ADJ[b.i].map(j=>E[j]).filter(e=>e.e==="b").map(e=>e.s);setView([b.i,...sup],[b.i],true);select(b.i)})}
+  else if(S.drawer==="per"){const m=new Map();sup.forEach(n=>(n.off||[]).forEach(([r,p])=>{if(!m.has(p))m.set(p,new Set());m.get(p).add(n.i)}));
+    const ps=[...m].filter(([,s])=>s.size>=2).map(([p,s])=>({p,s:[...s],r:d3.mean([...s],i=>N[i].gbm||0),sa:[...s].filter(i=>N[i].sa).length})).sort((a,b)=>b.s.length-a.s.length||b.r-a.r).slice(0,150);
+    el.innerHTML=ps.length?table(["Person","firms in lab","mean risk",L.label_known?"sanctioned after":"","firms"],ps.map(d=>[esc(pn(d.p)),d.s.length,topP(d.r),L.label_known?d.sa:"",esc(d.s.slice(0,3).map(i=>label(N[i]).slice(0,22)).join(" · "))])):`<p class="note">No person is linked to two or more firms in this layer.</p>`;
+    el.querySelectorAll("tbody tr").forEach(tr=>tr.onclick=()=>showPerson(ps[+tr.dataset.k].p))}
+  else if(S.drawer==="top"){const t=sup.filter(n=>!n.sb&&n.gbm!=null).sort((a,b)=>b.gbm-a.gbm).slice(0,150);
+    el.innerHTML=table(["Firm","LightGBM","CartelNet","bids","win rate","sector","region",L.label_known?"outcome":""],t.map(n=>[esc(label(n).slice(0,40)),topP(n.gbm),topP(n.cn),n.bids,pct(n.wr),esc(n.cpv+" "+(CPV[n.cpv]||"")),esc(n.reg||""),L.label_known?(n.sa?`<span class="badge sa">sanctioned ${n.fp}</span>`:""):""]));
+    el.querySelectorAll("tbody tr").forEach(tr=>tr.onclick=()=>{const n=t[+tr.dataset.k];setView([n.i],[n.i],true);expand(n.i,40);select(n.i)})}
+  else{const cnt=d3.rollups(E,v=>v.length,e=>e.e),deg=sup.map(n=>n.deg);
+    el.innerHTML=`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px"><div><h3>Edges by type</h3>${table(["type","edges"],cnt.map(([k,v])=>[{c:"co-bid (≥3 lots)",i:"shared contact / file",o:"shared officer",b:"supplier → buyer"}[k],v.toLocaleString()]))}</div>
+      <div><h3>Degree distribution (suppliers)</h3><svg class="chart" id="degc" height="180" style="width:100%"></svg></div><div><h3>Risk by outcome</h3><svg class="chart" id="riskc" height="180" style="width:100%"></svg></div></div>`;
+    {const s=d3.select(document.getElementById("degc")),w=s.node().clientWidth||300,h=180;s.attr("viewBox",`0 0 ${w} ${h}`);const bins=d3.bin().thresholds([1,2,3,5,8,13,21,34,55,89,144,233])(deg);
+     const x=d3.scaleBand().domain(bins.map(b=>b.x0)).range([30,w-5]).padding(.15),y=d3.scaleLog().domain([1,d3.max(bins,b=>b.length)+1]).range([h-22,8]);
+     s.selectAll("rect").data(bins).join("rect").attr("x",b=>x(b.x0)).attr("y",b=>y(b.length+1)).attr("width",x.bandwidth()).attr("height",b=>h-22-y(b.length+1)).attr("fill",css("--accent")).attr("rx",2);
+     s.append("g").attr("class","axis").attr("transform",`translate(0,${h-22})`).call(d3.axisBottom(x).tickFormat(v=>v+"+"))}
+    {const s=d3.select(document.getElementById("riskc")),w=s.node().clientWidth||300,h=180;s.attr("viewBox",`0 0 ${w} ${h}`);const grp=[["not sanctioned",sup.filter(n=>!n.sa&&!n.sb)],["sanctioned after",sup.filter(n=>n.sa)],["sanctioned before",sup.filter(n=>n.sb)]].filter(g=>g[1].length);
+     const x=d3.scaleLinear().domain([0,1]).range([110,w-10]),y=d3.scaleBand().domain(grp.map(g=>g[0])).range([10,h-24]).padding(.3);
+     grp.forEach(([k,v])=>{const q=d3.quantile(v.map(n=>n.gbm||0).sort(d3.ascending),.5),q1=d3.quantile(v.map(n=>n.gbm||0).sort(d3.ascending),.25),q3=d3.quantile(v.map(n=>n.gbm||0).sort(d3.ascending),.75);
+       s.append("line").attr("x1",x(q1)).attr("x2",x(q3)).attr("y1",y(k)+y.bandwidth()/2).attr("y2",y(k)+y.bandwidth()/2).attr("stroke",css("--accent")).attr("stroke-width",6).attr("stroke-linecap","round");
+       s.append("circle").attr("cx",x(q)).attr("cy",y(k)+y.bandwidth()/2).attr("r",5).attr("fill",css("--ink"));s.append("text").attr("x",104).attr("y",y(k)+y.bandwidth()/2+4).attr("text-anchor","end").text(`${k} (${v.length})`)});
+     s.append("g").attr("class","axis").attr("transform",`translate(0,${h-24})`).call(d3.axisBottom(x).ticks(5).tickFormat(d3.format(".0%")))}}
+}
+
+/* ── wiring ── */
+const cv=document.getElementById("cv");
+const ZM=d3.zoom().scaleExtent([.1,8]);
+function fitTransform(){if(!simNodes.length)return d3.zoomIdentity;const xs=simNodes.map(n=>n.x),ys=simNodes.map(n=>n.y);
+  const x0=d3.min(xs)-24,x1=d3.max(xs)+24,y0=d3.min(ys)-24,y1=d3.max(ys)+24;
+  const k=Math.max(.1,Math.min(2,Math.min((W-150)/Math.max(1,x1-x0),(H-40)/Math.max(1,y1-y0))));   /* 150px kept for labels */
+  return d3.zoomIdentity.translate(W/2-k*(x0+x1)/2+30,H/2-k*(y0+y1)/2).scale(k)}
+function fitView(ms=600){d3.select(cv).interrupt().transition().duration(ms).ease(d3.easeCubicInOut).call(ZM.transform,fitTransform())}
+d3.select(cv).call(ZM.on("zoom",e=>{S.t=e.transform;draw()})).on("dblclick.zoom",null)
+  .on("click",e=>{const n=pick(e);if(n){if(e.shiftKey&&S.sel!=null&&S.sel!==n.i){S.sel2=n.i;S.path=shortestPath(S.sel,n.i);if(S.path){S.path.nodes.forEach(i=>S.view.add(i));const p=S.path;build();S.path=p;
+        document.getElementById("insp").innerHTML=`<span class="eyebrow">Shortest path · ${p.edges.length} steps</span>${p.nodes.map((i,k)=>`<div><span class="link" data-n="${i}">${esc(label(N[i]))}</span>${k<p.edges.length?`<div class="note" style="padding-left:12px">↓ ${{c:"co-bid",i:"shared contact/file",o:"shared officer",b:"sells to"}[E[p.edges[k]].e]}</div>`:""}</div>`).join("")}`;bindLinks(document.getElementById("insp"))}
+        else document.getElementById("insp").innerHTML=`<p class="note">No path between these firms with the current edge types.</p>`;draw();return}
+      S.sel2=null;S.path=null;select(n.i);return}
+    const l=pickEdge(e);if(l){S.sel=null;draw();showEdge(l)}})
+  .on("dblclick",e=>{const n=pick(e);if(n)expand(n.i)})
+  .on("mousemove",e=>{const n=pick(e);cv.style.cursor=n?"pointer":"grab";const hv=n?n.i:null;if(hv!==S.hover){S.hover=hv;if(!TW)draw()}if(n)tip(e,`<b>${esc(label(n))}</b>${n.k==="s"?`<br>LightGBM ${topP(n.gbm)} · ${n.bids} bids · ${n.wins} wins<br>${esc(CPV[n.cpv]||n.cpv||"")} · ${esc(n.reg||"")}${n.sa?"<br>sanctioned "+n.fp:""}${n.sb?"<br>sanctioned before":""}`:`<br>buyer · ${n.lots} lots · top supplier ${pct(n.top)}`}`);else{const l=pickEdge(e);if(l)tip(e,edgeTip(l));else untip()}})
+  .on("mouseleave",()=>{untip();S.hover=null;draw()});
+document.getElementById("layer").onchange=e=>loadLayer(e.target.value);
+document.getElementById("colorBy").onchange=e=>{S.color=e.target.value;legend();draw()};
+document.querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>{S.edges[b.dataset.e]=!S.edges[b.dataset.e];b.classList.toggle("on",S.edges[b.dataset.e]);build()});
+document.getElementById("minlots").oninput=e=>{S.minlots=+e.target.value;document.getElementById("minlotsv").textContent=S.minlots;build()};
+document.getElementById("expandAll").onclick=()=>{[...S.view].slice(0,40).forEach(i=>expand(i,12))};
+document.getElementById("labels").onclick=e=>{S.labelMode={auto:"all",all:"off",off:"auto"}[S.labelMode];e.target.textContent="Labels: "+S.labelMode;applyGravity(S.labelMode!=="off");draw()};
+document.getElementById("gravity").onchange=e=>{S.grav=e.target.value;applyGravity()};
+document.getElementById("spread").oninput=e=>{S.spread=+e.target.value;applyGravity()};
+document.getElementById("fit").onclick=()=>fitView();
+document.getElementById("sigbtn").onclick=e=>{S.signals=!S.signals;e.target.textContent="Signals: "+(S.signals?"on":"off");draw()};
+document.getElementById("legbtn").onclick=()=>{const l=document.getElementById("leg");l.hidden=!l.hidden};
+document.getElementById("shake").onclick=()=>{simNodes.forEach(d=>{d.x+=(Math.random()-.5)*160;d.y+=(Math.random()-.5)*160});relayout(true)};
+document.getElementById("reset").onclick=()=>loadLayer(document.getElementById("layer").value);
+document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{S.drawer=b.dataset.t;document.querySelectorAll("[data-t]").forEach(x=>x.classList.toggle("on",x===b));renderDrawer()});
+document.getElementById("q").addEventListener("change",e=>{const q=e.target.value.trim().toLowerCase();if(!q)return;
+  const hits=N.filter(n=>String(n.name||"").toLowerCase().includes(q)||String(n.id).toLowerCase().includes(q)).slice(0,30);
+  const people=new Set();N.forEach(n=>(n.off||[]).forEach(([,p])=>{if(p.toLowerCase().includes(q))people.add(p)}));
+  const el=document.getElementById("insp");el.innerHTML=`<span class="eyebrow">Search: “${esc(q)}”</span>${hits.map(n=>`<div><span class="link" data-n="${n.i}">${esc(label(n))}</span> <span class="note">${n.k==="b"?"buyer":topP(n.gbm)}</span></div>`).join("")||'<p class="note">No firm or buyer matches.</p>'}
+    ${people.size?`<h3>People</h3>${[...people].slice(0,20).map(p=>`<div><span class="link" data-person="${esc(p)}">${esc(pn(p))}</span></div>`).join("")}`:""}`;bindLinks(el)});
+addEventListener("resize",()=>{if(L)build()});
+(window.I18N&&(I18N.mount(document.getElementById("lang-ctl")),document.addEventListener("langchange",()=>{if(!L)return;hitChart();renderLib();renderDrawer();legend();if(S.sel!=null)select(S.sel);else if(S.pat&&S.inst!=null&&L.patterns[S.pat])showPattern(S.pat,L.patterns[S.pat][S.inst]);draw()})),fetch(window.LAB_FILE||"lab_public.json",{cache:"no-cache"})).then(r=>r.json()).then(d=>{ALL=d;loadLayer("backtest")}).catch(err=>{document.querySelector(".wrap").insertAdjacentHTML("afterbegin",`<div class="card">The network data did not load (${esc(err.message)}).</div>`)});
+</script>
+
+</body></html>

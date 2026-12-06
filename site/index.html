@@ -1,0 +1,917 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="CartelNet: ranking Ukrainian public-procurement suppliers by the risk of a future AMCU bid-rigging sanction. Research project; scores are leads, not findings.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 22 22%27%3E%3Cpath d=%27M11 1.5 20 6.5V15.5L11 20.5 2 15.5V6.5Z%27 fill=%27none%27 stroke=%27%234c8ff0%27 stroke-width=%272%27/%3E%3Ccircle cx=%2711%27 cy=%2711%27 r=%273%27 fill=%27%234c8ff0%27/%3E%3C/svg%3E">
+</head>
+<body>
+<title>CartelNet</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<style>
+/* Layout: analyst workstation. A dark command rail lists seven chapters; a status bar names the active workspace and data
+   cut; content sits in square, header-stripped panels on a faint grid. Deliberately single-theme (dark). */
+:root{
+  color-scheme:dark;
+  --bg:#0f1216; --grid:#161a20; --panel:#1b2026; --panel-h:#20262d; --sunk:#252b33; --line:#2c333c; --line-2:#3d4652;
+  --ink:#e8ecf1; --ink-2:#a9b3bf; --muted:#6f7b8a;
+  --accent:#4c8ff0; --accent-soft:#1a2c46; --accent-ink:#0f1216;
+  --s-cn:#3987e5; --s-gbm:#d95926; --s-lr:#199e70; --s-gnn:#c98500; --s-ens:#d55181; --s-other:#5c6779;
+  --crit:#ef6a6a; --serious:#ee8d48; --warn:#e6b142; --good:#3cbf7f;
+  --crit-soft:#3a1c1f; --serious-soft:#3a2516; --warn-soft:#332a12; --good-soft:#13301f;
+  --seq-0:#1d242c; --seq-1:#4c8ff0;
+  --f-display:"IBM Plex Sans",ui-sans-serif,system-ui,sans-serif;
+  --f-body:"IBM Plex Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --rail:240px; --r:3px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{background:var(--bg);color:var(--ink)}
+body{margin:0;font:14px/1.5 var(--f-body);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px}
+h1,h2,h3,h4{margin:0;text-wrap:balance}
+h1{font:600 clamp(24px,2.6vw,32px)/1.15 var(--f-display);letter-spacing:-.01em}
+h2{font:600 clamp(21px,2.2vw,27px)/1.18 var(--f-display);letter-spacing:-.005em}
+h3{font:600 12px/1.3 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+p{margin:0;max-width:72ch}
+a{color:var(--accent)}
+.num,.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.kicker{font:500 11px/1.2 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.lead{font-size:15px;color:var(--ink-2)}
+.note{font-size:12.5px;color:var(--muted)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+::selection{background:var(--accent-soft)}
+
+/* ---------- shell ---------- */
+.shell{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);min-height:100%}
+.rail{position:sticky;top:env(safe-area-inset-top,0px);height:100vh;overflow:auto;border-right:1px solid var(--line);background:#0b0d10;
+  padding-block:0 16px;padding-left:max(0px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:14px}
+.brand{display:flex;gap:10px;align-items:center;font:600 14px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;height:48px;padding:0 16px;border-bottom:1px solid var(--line)}
+.brand small{display:block;font:400 10.5px/1.3 var(--f-mono);color:var(--muted);letter-spacing:.06em;margin-top:4px;text-transform:none}
+.toc{display:flex;flex-direction:column}
+.toc-h{font:500 10.5px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:6px 16px 0;margin-bottom:-6px}
+.toc a{display:grid;grid-template-columns:24px 1fr;gap:1px 8px;text-decoration:none;color:var(--ink-2);padding:8px 16px;border-left:2px solid transparent}
+.toc a b{font:500 13.5px/1.25 var(--f-body);color:var(--ink-2)}
+.toc a span{grid-column:2;font-size:11.5px;line-height:1.35;color:var(--muted)}
+.toc a i{font:500 11px/1.6 var(--f-mono);font-style:normal;color:var(--muted)}
+.toc a:hover{background:var(--panel)}
+.toc a:hover b{color:var(--ink)}
+.toc a.on{background:var(--panel);border-left-color:var(--accent)}
+.toc a.on b{color:var(--ink)} .toc a.on i{color:var(--accent)}
+.rail .ext{display:flex;flex-direction:column;gap:8px;margin-top:auto;font-size:12.5px;padding:0 16px}
+.rail .ext a{text-decoration:none;font-weight:500;display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line-2);border-radius:var(--r);padding:8px 10px;color:var(--ink)}
+.rail .ext a:hover{border-color:var(--accent);color:var(--accent)}
+.mode{display:inline-flex;gap:6px;align-items:center;font:500 10.5px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;padding:4px 7px;border-radius:2px;background:var(--sunk);color:var(--ink-2);align-self:flex-start}
+.mode::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.mode.named{background:var(--warn-soft);color:var(--warn)}
+.statusbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:15;height:48px;display:flex;align-items:center;gap:18px;border-bottom:1px solid var(--line);background:rgba(15,18,22,.92);backdrop-filter:blur(6px);
+  padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px));font:500 11.5px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);overflow-x:auto;white-space:nowrap}
+.statusbar b{color:var(--ink);font-weight:500}
+.statusbar .crumb{display:flex;gap:8px;align-items:center}
+.statusbar .crumb span+span::before{content:"/";margin-right:8px;color:var(--line-2)}
+.statusbar .meta{margin-left:auto;display:flex;gap:18px}
+.statusbar .live{color:var(--good)}
+.statusbar .live::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:6px;vertical-align:1px}
+main{min-width:0}
+.content{padding-block:26px 60px;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+.view{display:flex;flex-direction:column;gap:16px;max-width:1320px}
+.head{display:flex;flex-direction:column;gap:8px;max-width:920px;padding-bottom:4px}
+@media (max-width:900px){
+  .shell{grid-template-columns:1fr}
+  .rail{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;height:auto;flex-direction:row;align-items:center;gap:6px;padding:0;
+    padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));border-right:0;border-bottom:1px solid var(--line);overflow-x:auto}
+  .brand{border:0;padding:0 8px 0 0;height:44px}
+  .brand small,.toc a span,.toc a i,.toc-h{display:none}
+  .rail .ext{flex-direction:row;margin:0;padding:0 0 0 8px;flex:none}.rail .ext>*:not(.lang){display:none}.lang{flex-direction:row}.lang-l{display:none}
+  .toc{flex-direction:row}
+  .toc a{display:block;white-space:nowrap;padding:12px 10px;border-left:0;border-bottom:2px solid transparent}
+  .toc a.on{border-bottom-color:var(--accent)}
+  .statusbar{position:static;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .statusbar .meta{display:none}
+  .content{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:18px 50px}
+  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:#0b0d10}
+}
+
+/* ---------- panels ---------- */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:0 16px 16px;min-width:0;display:flex;flex-direction:column;gap:12px}
+.card>h3:first-child,.card>.card-h:first-child{margin:0 -16px;padding:10px 16px;background:var(--panel-h);border-bottom:1px solid var(--line)}
+.card>h3:first-child{padding-block:13px}
+.card-h{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.card-h p{font-size:12.5px;color:var(--muted);margin-top:3px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:var(--r);background:var(--panel);overflow:hidden}
+.kpi{padding:14px 16px;display:flex;flex-direction:column;gap:6px;border-left:1px solid var(--line)}
+.kpi:first-child{border-left:0}
+.kpi .v{font:500 30px/1 var(--f-mono);font-variant-numeric:tabular-nums;letter-spacing:-.02em;color:var(--ink)}
+.kpi .l{font-size:12px;color:var(--muted)}
+@media (max-width:760px){.kpis{grid-template-columns:1fr 1fr}.kpi:nth-child(3){border-left:0}.kpi:nth-child(n+3){border-top:1px solid var(--line)}}
+.verdicts{display:grid;gap:0}
+.verdict{display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px;align-items:start;padding:12px 0;border-top:1px solid var(--line)}
+.verdict:first-child{border-top:0}
+.verdict p{font-size:14px;color:var(--ink-2)}
+.verdict p b{font-weight:600;color:var(--ink)}
+@media (max-width:560px){.verdict{grid-template-columns:1fr}}
+.tag{display:inline-flex;align-items:center;gap:6px;font:600 10.5px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;padding:5px 7px;border-radius:2px;white-space:nowrap;justify-self:start;border:1px solid currentColor}
+.tag::before{content:"";width:6px;height:6px;background:currentColor}
+.tag.yes{color:var(--good);background:var(--good-soft)}
+.tag.no{color:var(--crit);background:var(--crit-soft)}
+.tag.mixed{color:var(--warn);background:var(--warn-soft)}
+.tag.info{color:var(--accent);background:var(--accent-soft)}
+.seg{display:inline-flex;border:1px solid var(--line-2);border-radius:var(--r);background:var(--bg);flex-wrap:wrap}
+.seg button{font:500 12px var(--f-mono);letter-spacing:.03em;border:0;border-left:1px solid var(--line-2);background:transparent;color:var(--ink-2);padding:7px 11px;cursor:pointer}
+.seg button:first-child{border-left:0}
+.seg button:hover{color:var(--ink);background:var(--sunk)}
+.seg button.on{background:var(--accent);color:var(--accent-ink)}
+select,input[type=search]{font:inherit;font-size:13px;color:var(--ink);background:var(--bg);border:1px solid var(--line-2);border-radius:var(--r);padding:7px 10px;min-width:0}
+select:hover,input[type=search]:hover{border-color:var(--muted)}
+input[type=search]{font-family:var(--f-mono);font-size:12.5px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+label.chk{display:inline-flex;gap:7px;align-items:center;font-size:13px;color:var(--ink-2);cursor:pointer}
+input[type=checkbox]{accent-color:var(--accent)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--ink-2)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:1px;margin-right:6px;vertical-align:-1px}
+.chart{width:100%;display:block;overflow:visible}
+.chart text{fill:var(--ink-2);font:11px var(--f-mono)}
+.chart .lbl{fill:var(--ink);font-weight:500}
+.chart .ax path,.chart .ax line{stroke:var(--line-2)}
+.chart .gr line{stroke:var(--line);stroke-dasharray:none}
+.chart .gr path{display:none}
+.scroll-x{overflow-x:auto}
+.tt{position:fixed;z-index:60;pointer-events:none;background:#2a313a;border:1px solid var(--line-2);color:var(--ink);font:12px/1.5 var(--f-mono);padding:8px 10px;border-radius:2px;max-width:320px;opacity:0;transition:opacity .08s;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.tt b{font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child,th.l,td.l{text-align:left}
+th{font:500 10.5px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--panel-h);position:sticky;top:0;z-index:1}
+td.num{font-family:var(--f-mono)}
+tbody tr:hover{background:var(--sunk)}
+.sw{display:inline-block;width:8px;height:8px;border-radius:1px;margin-right:8px}
+.callout{border-radius:var(--r);padding:10px 12px;font-size:13px;color:var(--ink-2);background:var(--sunk);border:1px solid var(--line)}
+.callout b{color:var(--ink)}
+
+/* risk pill: severity in label and bar count, not only colour */
+.risk{display:inline-flex;align-items:center;gap:6px;font:500 11.5px/1 var(--f-mono);padding:4px 7px;border-radius:2px;white-space:nowrap;border:1px solid transparent}
+.risk.r3{background:var(--crit-soft);color:var(--crit);border-color:color-mix(in srgb,var(--crit) 35%,transparent)}
+.risk.r2{background:var(--serious-soft);color:var(--serious);border-color:color-mix(in srgb,var(--serious) 35%,transparent)}
+.risk.r1{background:var(--warn-soft);color:var(--warn);border-color:color-mix(in srgb,var(--warn) 35%,transparent)}
+.risk.r0{background:var(--sunk);color:var(--ink-2)}
+.risk .bars{display:inline-flex;gap:1.5px;align-items:flex-end}
+.risk .bars s{display:block;width:3px;background:currentColor;opacity:.25}
+.risk .bars s.f{opacity:1}
+.chip{display:inline-flex;align-items:center;font:500 11px/1 var(--f-mono);padding:4px 6px;border-radius:2px;background:var(--sunk);color:var(--ink-2);white-space:nowrap}
+.chip.p{background:var(--accent-soft);color:var(--accent)}
+.out{font:500 11px var(--f-mono);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.out.y{color:var(--crit)} .out.n{color:var(--muted)}
+
+/* ---------- watchlist ---------- */
+.wl{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px;align-items:start}
+@media (max-width:1100px){.wl{grid-template-columns:1fr}}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r)}
+.filters input[type=search]{flex:1 1 220px}
+.wl-table{max-height:760px;overflow:auto;background:var(--panel)}
+.wl-table td{vertical-align:middle}
+.wl-table tbody tr{cursor:pointer}
+.wl-table tbody tr.sel{background:var(--accent-soft);box-shadow:inset 2px 0 0 var(--accent)}
+.wl-table td.firm{white-space:normal;min-width:200px}
+.wl-table td.pc{white-space:normal;width:150px;max-width:150px}
+.wl-table td.pc .chip{margin:1px 0;max-width:140px;overflow:hidden;text-overflow:ellipsis;display:inline-block;line-height:1.2}
+.wl-table td.firm{min-width:180px}
+@media (max-width:1500px) and (min-width:1101px){.wl .opt{display:none}}
+.firm b{font-weight:500;display:block;line-height:1.3;color:var(--ink)}
+.firm span{font:11.5px var(--f-mono);color:var(--muted)}
+.dossier{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto;padding-top:16px}
+.dossier h3{font:600 19px/1.25 var(--f-body);letter-spacing:0;text-transform:none}
+.dossier .sect{display:flex;flex-direction:column;gap:8px;padding-top:12px;border-top:1px solid var(--line)}
+.dossier .sect>h4{font:500 10.5px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.facts div{display:flex;flex-direction:column;gap:2px;background:var(--bg);padding:8px 10px}
+.facts b{font:500 17px/1.1 var(--f-mono)}
+.facts span{font-size:11px;color:var(--muted)}
+.plist{display:flex;flex-direction:column;gap:8px}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;font-size:13px}
+.prow button{all:unset;cursor:pointer;color:var(--ink);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prow button:hover{color:var(--accent);text-decoration:underline}
+.prow button:focus-visible{outline:2px solid var(--accent)}
+.prow .sub{grid-column:1/-1;font-size:11.5px;color:var(--muted);white-space:normal}
+.wl-split{height:4px;display:flex;overflow:hidden;background:var(--sunk);grid-column:1/-1}
+.pat{border-left:2px solid var(--accent);padding:2px 0 2px 10px;font-size:12.5px;color:var(--ink-2)}
+.pat b{color:var(--ink);font-weight:600}
+.empty{padding:24px;text-align:center;color:var(--muted)}
+
+/* ---------- cases / extensions / method ---------- */
+.members{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.member{background:var(--bg);padding:12px;display:flex;flex-direction:column;gap:6px;font-size:13px}
+.member .row{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.ext{display:flex;flex-direction:column;gap:8px}
+.btn{font:500 12px var(--f-mono);letter-spacing:.03em;border:1px solid var(--line-2);border-radius:var(--r);background:var(--bg);color:var(--ink);padding:7px 12px;cursor:pointer}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.steps{display:grid;gap:1px;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));background:var(--line);border:1px solid var(--line)}
+.step{background:var(--panel);padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.step b{font:500 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.step span{font-size:13px;color:var(--ink-2)}
+footer{margin-top:36px;padding-top:14px;border-top:1px solid var(--line);font:11.5px/1.6 var(--f-mono);color:var(--muted);max-width:1320px}
+.lang{display:flex;flex-direction:column;gap:6px}
+.lang-row{display:flex;justify-content:space-between;align-items:center;gap:8px;font:500 10.5px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lang-seg{display:inline-flex;border:1px solid var(--line-2);border-radius:var(--r)}
+.lang-seg button{font:500 11px var(--f-mono);border:0;background:transparent;color:var(--ink-2);padding:4px 9px;cursor:pointer}
+.lang-seg button+button{border-left:1px solid var(--line-2)}
+.lang-seg button.on{background:var(--accent);color:var(--accent-ink)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="shell">
+<aside class="rail">
+  <div class="brand"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 1.5 20 6.5V15.5L11 20.5 2 15.5V6.5Z" fill="none" stroke="var(--accent)" stroke-width="1.6"/><circle cx="11" cy="11" r="2.6" fill="var(--accent)"/><path d="M11 11 6 8M11 11l5-3M11 11v6" stroke="var(--accent)" stroke-width="1.2"/></svg>
+    <div>CartelNet<small>Procurement integrity</small></div></div>
+  <span class="toc-h">Workspace</span>
+  <nav class="toc" id="toc" aria-label="Chapters"></nav>
+  <div class="ext">
+    <div id="lang-ctl" class="lang"></div>
+    <span class="mode" id="mode"></span>
+    <a href="lab.html" id="lab-link"><span>Network lab</span><span>↗</span></a>
+    <span class="note">Graph workbench · nine collusion patterns</span>
+  </div>
+</aside>
+
+<main>
+<div class="statusbar"><div class="crumb"><span>Bid-rigging screen</span><span><b id="crumb">The question</b></span></div>
+  <div class="meta"><span>Universe <b id="sb-n">–</b></span><span>Locked test <b>31 Dec 2024</b></span><span class="live">Data to 21 Sep 2026</span></div></div>
+<div class="content">
+<!-- 1 BRIEF -->
+<section class="view" id="v-brief">
+  <div class="head">
+    <span class="kicker">Graduate deep learning capstone · Ukraine public procurement, 2016–2026</span>
+    <h1>Can deep learning tell which suppliers the antimonopoly regulator will sanction for bid rigging next?</h1>
+    <p class="lead" id="brief-lead">We scored every active supplier on Prozorro from its screens, its last 128 bids and its place in a graph of co-bidding and shared contacts, then checked the ranking against AMCU decisions made in the 21 months after the cutoff. No model saw that period while it was being built.</p>
+  </div>
+  <div class="kpis" id="kpis"></div>
+  <div class="card">
+    <div class="card-h"><div><h3>The answers</h3><p>Each question was fixed in a locked protocol before the test year was scored.</p></div></div>
+    <div class="verdicts" id="verdicts"></div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><div class="card-h"><div><h3>Bid-rigging sanctions per year</h3><p>Firms named in AMCU decisions. Later years are what the models predict.</p></div></div><svg class="chart" id="c-labels" height="240" role="img" aria-label="Firms sanctioned per year"></svg></div>
+    <div class="card"><div class="card-h"><div><h3>Learn on the past, test on the future</h3><p>Each origin uses three years of history (grey) and labels the next two (coloured).</p></div></div><svg class="chart" id="c-split" height="240" role="img" aria-label="Temporal split"></svg></div>
+  </div>
+</section>
+
+<!-- 2 LEADERBOARD -->
+<section class="view" id="v-models" hidden>
+  <div class="head">
+    <span class="kicker">Locked test · scored at 31 Dec 2024 · sanctions Jan 2025 – Sep 2026</span>
+    <h2 id="models-title">Tuned trees rank best; the graph network is the best deep model</h2>
+    <p class="lead" id="models-lead"></p>
+  </div>
+  <div class="card">
+    <div class="card-h"><div><h3>Ranking quality (PR-AUC, 95% interval resampling whole cartels)</h3><p>Coloured: the models the protocol compares. Grey: other benchmarks and ablations.</p></div>
+      <div class="seg" id="seg-split"><button data-v="test" class="on">Test 2024</button><button data-v="val">Validation 2022</button></div></div>
+    <svg class="chart" id="c-board" height="470" role="img" aria-label="PR-AUC by model"></svg>
+  </div>
+  <div class="grid g2">
+    <div class="card"><div class="card-h"><div><h3>Is the complexity worth it?</h3><p>Paired difference in test PR-AUC. A line clear of zero means a real gain after Holm correction.</p></div></div><svg class="chart" id="c-paired" height="360"></svg></div>
+    <div class="card"><div class="card-h"><div><h3 id="curve-title">Cumulative gains</h3><p id="curve-sub">Share of future-sanctioned firms found as more firms are screened.</p></div>
+      <div class="seg" id="seg-curve"><button data-v="gains" class="on">Gains</button><button data-v="pr">Precision–recall</button><button data-v="roc">ROC</button></div></div>
+      <svg class="chart" id="c-curve" height="320"></svg><div class="legend" id="lg-curve"></div></div>
+  </div>
+  <div class="card">
+    <div class="card-h"><div><h3>Where each model works</h3><p>Test PR-AUC lift over the base rate inside each subgroup. Darker is better; the number is the lift.</p></div>
+      <select id="sub-group" aria-label="Subgroup"></select></div>
+    <div class="scroll-x"><table id="t-sub"></table></div>
+  </div>
+  <div class="card"><div class="card-h"><div><h3>All metrics</h3><p>Precision at k = share of the top k firms later sanctioned. Recall at x% = share of all future cases inside the top x%.</p></div></div>
+    <div class="scroll-x"><table id="t-board"></table></div></div>
+</section>
+
+<!-- DRIVERS -->
+<section class="view" id="v-drivers" hidden>
+  <div class="head">
+    <span class="kicker">Locked test · 40,798 suppliers ranked at 31 Dec 2024</span>
+    <h2 id="dr-title">Size explains much of the ranking, but not all of it; geography barely matters</h2>
+    <p class="lead" id="dr-lead"></p>
+  </div>
+  <div class="kpis" id="dr-kpis"></div>
+  <div class="card"><div class="card-h"><div><h3>The two questions</h3></div></div><div class="verdicts" id="dr-verdicts"></div></div>
+  <div class="grid g2">
+    <div class="card"><div class="card-h"><div><h3>Bigger firms really are sanctioned more often</h3><p>Share of firms sanctioned in 2025–26, by size decile (number of bids in the previous three years).</p></div></div><svg class="chart" id="c-dr-rate" height="280"></svg></div>
+    <div class="card"><div class="card-h"><div><h3>But the top-1% list leans much harder on size</h3><p>Where LightGBM's 408 top-1% flags come from, against where the 911 real cases came from.</p></div></div><svg class="chart" id="c-dr-share" height="280"></svg><div class="legend"><span><i style="background:var(--s-gbm)"></i>share of top-1% flags</span><span><i style="background:var(--s-cn)"></i>share of real cases</span></div></div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><div class="card-h"><div><h3>Inside each size band, the models still rank</h3><p>PR-AUC lift over the band's own base rate. Above 1× means the model separates firms of the same size.</p></div></div><svg class="chart" id="c-dr-lift" height="300"></svg><div class="legend" id="lg-dr-lift"></div></div>
+    <div class="card"><div class="card-h"><div><h3>Oblasts: more or fewer sanctions than their size mix predicts</h3><p>Observed ÷ expected cases, where expected uses each firm's size decile. Hover for counts and model lift. <a href="#map">Open the map →</a></p></div></div><svg class="chart" id="c-dr-geo" height="560"></svg></div>
+  </div>
+  <div class="card"><div class="card-h"><div><h3>What the evidence looks like</h3><p>Share of firms later sanctioned in each band of one signal (dashed: overall base rate). Hover for the model's mean percentile in the band.</p></div></div>
+    <div class="grid g3" id="dr-prof"></div></div>
+</section>
+
+<!-- 3 AUDIT -->
+<section class="view" id="v-audit" hidden>
+  <div class="head">
+    <span class="kicker">What an inspector would get</span>
+    <h2 id="audit-title">Audit simulator</h2>
+    <p class="lead">Choose how many firms the regulator can examine. Each model ranks all <span class="num" id="aud-n"></span> active suppliers at the end of 2024; we count how many were then sanctioned in 2025–26.</p>
+  </div>
+  <div class="card">
+    <div class="card-h" style="align-items:center"><label for="budget"><b>Firms examined: <span class="num" id="aud-k"></span></b> <span class="note" id="aud-pct"></span></label>
+      <select id="aud-model" aria-label="Model to highlight"></select></div>
+    <input type="range" id="budget" min="0" max="1000" value="420" aria-label="Number of firms examined">
+    <div class="kpis" style="border:0;border-top:1px solid var(--line);border-radius:0">
+      <div class="kpi" style="padding-left:0"><span class="v" id="aud-hits"></span><span class="l">future-sanctioned firms found</span></div>
+      <div class="kpi"><span class="v" id="aud-prec"></span><span class="l">of examined firms were sanctioned</span></div>
+      <div class="kpi"><span class="v" id="aud-lift"></span><span class="l">more than random selection</span></div>
+      <div class="kpi"><span class="v" id="aud-rec"></span><span class="l">of all future cases caught</span></div>
+    </div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h3>Hits at this budget</h3><svg class="chart" id="c-audbars" height="320"></svg></div>
+    <div class="card"><h3>Hits as the budget grows</h3><svg class="chart" id="c-audcurve" height="320"></svg><div class="legend" id="lg-aud"></div></div>
+  </div>
+</section>
+
+<!-- 4 WATCHLIST -->
+<section class="view" id="v-watch" hidden>
+  <div class="head">
+    <span class="kicker" id="wl-kicker"></span>
+    <h2 id="wl-title">Watchlist</h2>
+    <p class="lead" id="wl-lead"></p>
+  </div>
+  <div class="callout" id="wl-disclose"></div>
+  <div class="filters">
+    <div class="seg" id="seg-layer"><button data-v="now" class="on">Today · Sep 2026</button><button data-v="backtest">Backtest · Dec 2024</button></div>
+    <select id="wl-pat" aria-label="Pattern"></select>
+    <select id="wl-reg" aria-label="Region"></select>
+    <select id="wl-cpv" aria-label="Sector"></select>
+    <label class="chk" id="wl-sa-wrap"><input type="checkbox" id="wl-sa"> Only firms later sanctioned</label>
+    <input type="search" id="wl-q" placeholder="Search firm, code or person" aria-label="Search">
+  </div>
+  <div class="wl">
+    <div class="card" style="padding:0;gap:0">
+      <div style="padding:14px 16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line)">
+        <span id="wl-count" class="note"></span><span id="wl-hit" class="note"></span></div>
+      <div class="wl-table" style="border:0;border-radius:0 0 12px 12px"><table id="t-wl"></table></div>
+    </div>
+    <aside class="card dossier" id="dossier" aria-live="polite"></aside>
+  </div>
+</section>
+
+<!-- MAP -->
+<section class="view" id="v-map" hidden>
+  <div class="head">
+    <span class="kicker">Geography · suppliers by registered oblast · bids 2022–24</span>
+    <h2>Where the risk sits, and where it sells</h2>
+    <p class="lead">Colour an oblast by what you want to compare, switch on connections, and click any oblast for its profile, where its suppliers sell and its highest-risk firms.</p>
+  </div>
+  <div class="filters">
+    <div class="seg" id="seg-mapm"><button data-v="oe" class="on">Cases vs size-expected</button><button data-v="rate">Sanction rate</button><button data-v="flags">Watchlist firms</button><button data-v="out">Bids outside home oblast</button></div>
+    <label class="chk"><input type="checkbox" id="mp-flow" checked> Where suppliers sell</label>
+    <label class="chk"><input type="checkbox" id="mp-riv" checked> High-risk rivals across oblasts</label>
+    <div class="seg" id="seg-maplayer"><button data-v="now" class="on">Today</button><button data-v="backtest">Backtest 2024</button></div>
+  </div>
+  <div class="wl" style="grid-template-columns:minmax(0,1fr) 360px">
+    <div class="card" style="padding:0;gap:0;overflow:hidden"><div style="position:relative"><svg id="c-map" class="chart" height="620" role="img" aria-label="Map of Ukraine by oblast"></svg>
+      <div id="map-legend" style="position:absolute;left:12px;bottom:12px;background:rgba(15,18,22,.9);border:1px solid var(--line);padding:8px 10px;font:11px var(--f-mono);color:var(--ink-2);display:flex;flex-direction:column;gap:6px;border-radius:3px"></div></div></div>
+    <aside class="card dossier" id="map-panel" aria-live="polite"></aside>
+  </div>
+  <p class="note">Boundaries: geoBoundaries, OpenStreetMap contributors (ODbL). Crimea and Sevastopol have no supplier data; Donetsk, Luhansk and Kherson are thin because of the war.</p>
+</section>
+
+<!-- 5 CASES -->
+<section class="view" id="v-cases" hidden>
+  <div class="head">
+    <span class="kicker">Backtest on real decisions</span>
+    <h2>Did the model see these cartels coming?</h2>
+    <p class="lead">Cartels AMCU sanctioned in 2025–26. Each dot is a lot in 2022–24 where at least two members bid against each other, before the model scored them. Cards show each member's risk percentile at the 2022 and 2024 origins.</p>
+  </div>
+  <div class="seg" id="seg-case"></div>
+  <div class="card">
+    <div class="card-h"><div><h3 id="case-title"></h3><p id="case-sub"></p></div><button class="btn" id="case-play">▶ Replay timeline</button></div>
+    <div class="members" id="case-members"></div>
+    <svg class="chart" id="c-case" height="320"></svg>
+    <div class="legend" id="lg-case"></div>
+  </div>
+</section>
+
+<!-- 6 EXPERIMENTS -->
+<section class="view" id="v-experiments" hidden>
+  <div class="head">
+    <span class="kicker">Seven pre-registered extensions, each on its own cloud GPU</span>
+    <h2>More deep learning did not beat tuned trees</h2>
+    <p class="lead">Each experiment was designed before it ran, kept the same leakage rules and scored its test period once.</p>
+  </div>
+  <div class="grid g3" id="ext-cards"></div>
+  <p class="note" id="ext-cost"></p>
+</section>
+
+<!-- 7 METHOD -->
+<section class="view" id="v-method" hidden>
+  <div class="head">
+    <span class="kicker">How it was built</span>
+    <h2>Data, models and protocol</h2>
+  </div>
+  <div class="steps" id="steps"></div>
+  <div class="card"><h3>CartelNet: three encoders fused into one risk score</h3><div class="scroll-x"><svg class="chart" id="c-arch" viewBox="0 0 980 300" style="min-width:680px"></svg></div></div>
+  <div class="grid g2">
+    <div class="card"><div class="card-h"><div><h3>What LightGBM relies on</h3><p>Mean absolute SHAP value, top 12 features.</p></div></div><svg class="chart" id="c-shap" height="330"></svg></div>
+    <div class="card"><div class="card-h"><div><h3>What CartelNet relies on</h3><p>Drop in test PR-AUC when one family of evidence is shuffled.</p></div></div><svg class="chart" id="c-perm" height="330"></svg></div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><div class="card-h"><div><h3>Hyper-parameter search</h3><p>Validation PR-AUC of every random-search trial.</p></div></div><svg class="chart" id="c-tune" height="260"></svg></div>
+    <div class="card"><div class="card-h"><div><h3>A data artefact we removed</h3><p>Before 2023 the bid timestamp is a last-modified time, so "bid within 10 minutes of a rival" was dropped as a feature.</p></div></div><svg class="chart" id="c-timing" height="260"></svg></div>
+  </div>
+</section>
+
+<footer>Firms are shown under their registered names. Oblast boundaries: geoBoundaries / OpenStreetMap contributors (ODbL). Data: Prozorro OCDS records 2016 – Sep 2026; AMCU bid-rigging register (data.gov.ua, 264 weekly snapshots); Unified State Register (EDR) snapshot of 27 Sep 2026 for names and officers. Risk scores are statistical leads for investigation, not findings of wrongdoing; most high-scoring firms will never be sanctioned.</footer>
+</div>
+</main>
+</div>
+<div class="tt" id="tt" role="tooltip"></div>
+
+<script src="i18n_uk.js"></script>
+<script src="i18n.js"></script>
+<script>
+/* ===== constants & helpers ===== */
+const CH=[["brief","The question","Every model beats random screening"],["models","Benchmarks vs deep learning","Trees win; the GNN is the best deep model"],
+  ["drivers","Why firms rank high","Size, geography and the signals"],["audit","Audit simulator","What a fixed inspection budget finds"],["watch","Watchlist","Who ranks highest, and why"],["map","Map","Oblasts, flows and rival links"],
+  ["cases","Case replay","Real cartels, before and after"],["experiments","Extensions","Seven more experiments"],["method","Method","Data, protocol, explanations"]];
+const MODEL={B5_lightgbm:["LightGBM","--s-gbm",1],B1_logreg:["Logistic regression","--s-lr",1],D3_firm_gnn:["Firm GNN","--s-gnn",1],D4_cartelnet:["CartelNet","--s-cn",1],
+  E1_cartelnet_lgbm:["CartelNet + LightGBM","--s-ens",1],D1_mlp:["MLP","--s-other"],D2_bidseq_transformer:["BidSeq Transformer","--s-other"],B0_activity_lr:["Activity-only LR","--s-other"],
+  B4_random_forest:["Random forest","--s-other"],B2_naive_bayes:["Naive Bayes","--s-other"],B3_redflag:["Red-flag index","--s-other"],B6_lightgbm_no_identity:["LightGBM without identity","--s-other"],
+  A1_cartelnet_no_identity:["CartelNet without identity","--s-other"],A2_cartelnet_no_graph:["CartelNet without graph","--s-other"]};
+const FOCUS=["B5_lightgbm","D3_firm_gnn","E1_cartelnet_lgbm","B1_logreg","D4_cartelnet"];
+const CPV={"03":"Agriculture","09":"Fuel & energy","14":"Mining products","15":"Food","16":"Agri machinery","18":"Clothing","19":"Leather & textiles","22":"Printed matter","24":"Chemicals","30":"Office equipment","31":"Electrical","32":"Telecom equipment","33":"Medical","34":"Vehicles","35":"Security & defence","37":"Sport & music","38":"Lab & optical","39":"Furniture & household","41":"Water","42":"Industrial machinery","43":"Construction machinery","44":"Construction materials","45":"Construction works","48":"Software","50":"Repair & maintenance","51":"Installation","55":"Catering & hotels","60":"Transport","63":"Transport support","64":"Post & telecom","65":"Utilities","66":"Finance","70":"Real estate","71":"Engineering","72":"IT services","73":"R&D","75":"Public admin","77":"Agri & forestry services","79":"Business services","80":"Education","85":"Health & social","90":"Environment & waste","92":"Culture & sport","98":"Other services"};
+const ROLE={head:"Head",founder:"Founder",beneficiary:"Beneficial owner",signer:"Signatory"};
+const IDK={email:"e-mail",phone:"phone",person:"contact person",address:"address",file:"identical file",file_tender:"identical file, same tender"};
+const $=id=>document.getElementById(id);
+const nm=o=>window.I18N?I18N.name(o):(o&&o.name);
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const col=m=>css((MODEL[m]||[,"--s-other"])[1]);
+const lab=m=>(MODEL[m]||[m])[0];
+const fmt=(v,d=3)=>v==null||isNaN(v)?"–":(+v).toFixed(d);
+const pct=(v,d=1)=>v==null||isNaN(v)?"–":(v*100).toFixed(d)+"%";
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const topPct=v=>{if(v==null)return"–";const t=(1-v)*100;return "top "+(t<0.1?"0.1":t<1?t.toFixed(1):t.toFixed(0))+"%"};
+const sev=v=>v==null?0:v>=.999?3:v>=.99?2:v>=.95?1:0;
+const riskPill=v=>{const s=sev(v);return `<span class="risk r${s}" title="risk percentile ${v==null?"–":(v*100).toFixed(2)}"><span class="bars">${[0,1,2].map(j=>`<s class="${j<s?"f":""}" style="height:${5+j*3}px"></s>`).join("")}</span>${topPct(v)}</span>`};
+const tt=$("tt");
+function tip(e,h){tt.innerHTML=h;tt.style.opacity=1;tt.style.left=Math.min(e.clientX+14,innerWidth-310)+"px";tt.style.top=Math.min(e.clientY+14,innerHeight-120)+"px"}
+function untip(){tt.style.opacity=0}
+function frame(id,{l=48,r=16,t=12,b=34}={}){const el=$(id);const w=el.clientWidth||el.parentNode.clientWidth||640,h=+el.getAttribute("height")||300;
+  const s=d3.select(el);s.selectAll("*").remove();s.attr("viewBox",`0 0 ${w} ${h}`);return {s,w,h,iw:w-l-r,ih:h-t-b,l,g:s.append("g").attr("transform",`translate(${l},${t})`)}}
+function axes(f,x,y,{xf,yf,xl,yt=5,xt=6}={}){
+  f.g.append("g").attr("class","gr").call(d3.axisLeft(y).ticks(yt).tickSize(-f.iw).tickFormat(""));
+  f.g.append("g").attr("class","ax").attr("transform",`translate(0,${f.ih})`).call(d3.axisBottom(x).ticks(xt).tickFormat(xf||null).tickSizeOuter(0));
+  f.g.append("g").attr("class","ax").call(d3.axisLeft(y).ticks(yt).tickFormat(yf||null).tickSizeOuter(0));
+  if(xl)f.g.append("text").attr("x",f.iw).attr("y",f.ih+30).attr("text-anchor","end").text(xl);
+}
+let D=null,W=null;
+
+const RULE={rotation:"Two firms share ≥ 6 lots; each wins ≥ 25% of them and together they win ≥ 80%.",cover:"Two firms share ≥ 8 lots; one wins ≥ 85% of them, the other ≤ 5%.",
+  phantom:"≥ 15 bids and no wins, with ≥ 40% of them against the same partner.",file_ring:"Rivals that uploaded byte-identical files inside the same tender and also bid against each other (groups of up to 30 firms).",
+  officer:"Same registered head, founder or beneficiary in the state register, and the firms bid against each other. People linked to more than 8 firms are dropped as likely common names.",
+  contact_ring:"Same e-mail address or phone number in their bids, and the firms bid against each other.",capture:"Wins ≥ 60% of one buyer's competitive lots, where the buyer had ≥ 15 such lots.",
+  next:"Not yet sanctioned, but linked by contacts, files or officers to a firm AMCU had already sanctioned before the snapshot date.",
+  community:"Clusters found by Leiden community detection on strong links (identity, officers, co-bidding in ≥ 6 lots); at least 3 firms, ranked by mean LightGBM risk."};
+document.addEventListener("mouseover",e=>{const t=e.target.closest&&e.target.closest("[data-rule]");if(t){const k=t.dataset.rule;t.onmousemove=ev=>tip(ev,`<b>${esc(t.dataset.name||"")}</b><br>${RULE[k]||""}`);t.onmouseleave=untip}});
+/* ===== routing ===== */
+$("toc").innerHTML=CH.map(([k,t,s],i)=>`<a href="#${k}"><i>${i+1}</i><b>${t}</b><span>${s}</span></a>`).join("");
+function route(){const v=(location.hash||"#brief").slice(1),view=CH.some(c=>c[0]===v)?v:"brief";
+  CH.forEach(([k])=>$("v-"+k).hidden=k!==view);
+  document.querySelectorAll("#toc a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+view));
+  $("crumb").textContent=CH.find(c=>c[0]===view)[1];
+  if(D&&W)draw[view]();}
+addEventListener("hashchange",()=>{route();scrollTo(0,0)});
+const draw={};
+function seg(id,fn){$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$(id).querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));fn(b.dataset.v)})}
+
+/* ===== 1 brief ===== */
+draw.brief=()=>{
+  const T=D.test,best=[...T].sort((a,b)=>b.pr_auc-a.pr_auc)[0],pop=D.populations.find(p=>p.role==="test");
+  const ab=(m,f)=>D.audit_budget.find(r=>r.model===m&&Math.abs(r.budget_share-f)<1e-9),b1=ab(best.model,.01);
+  $("kpis").innerHTML=[[pop.population.toLocaleString(),"active suppliers ranked at the end of 2024"],[pop.positives.toLocaleString()+` <small style="font-size:16px;color:var(--muted)">${pct(pop.base_rate)}</small>`,"later sanctioned by AMCU, Jan 2025 – Sep 2026"],
+    [best.lift_pr_auc.toFixed(1)+"×",`${lab(best.model)} ranking quality over random screening`],[`${b1.hits}<small style="font-size:16px;color:var(--muted)"> / ${b1.audits}</small>`,`hits in ${lab(best.model)}'s top 1%, vs ${b1.random_hits.toFixed(0)} expected by chance`]]
+    .map(([v,l])=>`<div class="kpi"><span class="v">${v}</span><span class="l">${l}</span></div>`).join("");
+  const P=D.paired.filter(r=>r.metric==="pr_auc"),pr=(a,b)=>P.find(r=>r.a===a&&r.b===b),g=m=>T.find(r=>r.model===m);
+  const c1=pr("D4_cartelnet","B1_logreg"),g1=pr("D3_firm_gnn","D1_mlp"),gl=pr("D3_firm_gnn","B1_logreg");
+  const sig=r=>r&&r.p_holm<.05, d=r=>(r.delta>=0?"+":"")+fmt(r.delta);
+  const V=[["no","Not supported",`<b>Does the fused deep model, CartelNet, beat the logistic-regression benchmark?</b> No. Test PR-AUC ${fmt(g("D4_cartelnet").pr_auc)} vs ${fmt(g("B1_logreg").pr_auc)} (difference ${d(c1)}, Holm p = ${fmt(c1.p_holm,2)}). It led on validation, then lost its edge on the new year.`],
+    [sig(g1)?"yes":"mixed",sig(g1)?"Supported":"Unclear",`<b>Does the co-bidding graph add information?</b> Yes. The Firm GNN beats the same network without the graph (MLP) by ${d(g1)} PR-AUC (Holm p = ${fmt(g1.p_holm,3)}), and beats logistic regression by ${d(gl)}.`],
+    ["mixed","Partly",`<b>Is deep learning worth its complexity here?</b> Only partly. Tuned LightGBM ranks best (${fmt(best.pr_auc)}). Deep models help when they read the network; sequence and fusion did not pay off on 40,798 firms with 911 positives.`],
+    ["info","Practical",`<b>Is the ranking useful to an inspector?</b> Examining ${lab(best.model)}'s top 1% finds ${b1.hits} future-sanctioned firms, ${(b1.hits/b1.random_hits).toFixed(1)}× what random audits would.`]];
+  $("verdicts").innerHTML=V.map(([c,t,p])=>`<div class="verdict"><span class="tag ${c}">${t}</span><p>${p}</p></div>`).join("");
+  {const f=frame("c-labels",{l:44});const d=D.eda_decisions.filter(r=>r.year>=2018);
+   const x=d3.scaleBand().domain(d.map(r=>r.year)).range([0,f.iw]).padding(.3),y=d3.scaleLinear().domain([0,d3.max(d,r=>r.firms)*1.12]).nice().range([f.ih,0]);
+   axes(f,x,y,{xf:d3.format("d")});
+   const c=r=>r.year>=2025?css("--s-gbm"):css("--s-other");
+   f.g.selectAll("path.b").data(d).join("path").attr("class","b").attr("fill",c)
+     .attr("d",r=>{const x0=x(r.year),w=x.bandwidth(),y0=y(r.firms),h=f.ih-y0,rr=Math.min(4,h);return `M${x0},${f.ih}V${y0+rr}Q${x0},${y0} ${x0+rr},${y0}H${x0+w-rr}Q${x0+w},${y0} ${x0+w},${y0+rr}V${f.ih}Z`})
+     .on("mousemove",(e,r)=>tip(e,`<b>${r.year}</b><br>${r.firms.toLocaleString()} firms named in ${r.decisions} decisions`)).on("mouseleave",untip);
+   f.g.selectAll("text.v").data(d).join("text").attr("x",r=>x(r.year)+x.bandwidth()/2).attr("y",r=>y(r.firms)-6).attr("text-anchor","middle").attr("class","num").text(r=>r.firms.toLocaleString());
+   const last=d.filter(r=>r.year>=2025);if(last.length)f.g.append("text").attr("class","lbl").attr("x",x(last[0].year)).attr("y",12).text("test labels");}
+  {const f=frame("c-split",{l:96,r:12});const P=D.populations;const x=d3.scaleLinear().domain([2015.9,2026.9]).range([0,f.iw]);
+   const y=d3.scaleBand().domain(P.map(p=>p.origin)).range([0,f.ih]).padding(.32);
+   f.g.append("g").attr("class","ax").attr("transform",`translate(0,${f.ih})`).call(d3.axisBottom(x).ticks(6).tickFormat(d3.format("d")).tickSizeOuter(0));
+   const yr=s=>{const d=new Date(s);return d.getFullYear()+(d.getMonth()+d.getDate()/31)/12};
+   const rc={train:"--s-cn",validation:"--s-gnn",test:"--s-gbm","final-fit only":"--s-lr"};
+   P.forEach(p=>{const T=yr(p.origin),E=yr(p.label_end),yy=y(p.origin),h=y.bandwidth();
+     f.g.append("rect").attr("x",x(T-3)).attr("y",yy).attr("width",x(T)-x(T-3)-2).attr("height",h).attr("rx",3).attr("fill",css("--sunk"));
+     f.g.append("rect").attr("x",x(T)).attr("y",yy).attr("width",Math.max(2,x(E)-x(T))).attr("height",h).attr("rx",3).attr("fill",css(rc[p.role]||"--s-other"))
+       .on("mousemove",e=>tip(e,`<b>${p.role}</b> · origin ${p.origin}<br>${p.population.toLocaleString()} firms · ${p.positives} later sanctioned (${pct(p.base_rate,2)})<br>labels until ${p.label_end}`)).on("mouseleave",untip);
+     f.g.append("text").attr("x",-8).attr("y",yy+h/2+4).attr("text-anchor","end").text(p.origin.slice(0,4)+" "+p.role.replace(" only",""));});}
+};
+
+/* ===== 2 models ===== */
+let split="test",curve="gains";
+draw.models=()=>{
+  const best=[...D.test].sort((a,b)=>b.pr_auc-a.pr_auc)[0],gnn=D.test.find(r=>r.model==="D3_firm_gnn"),lr=D.test.find(r=>r.model==="B1_logreg");
+  $("models-lead").textContent=`On the locked test, LightGBM reaches PR-AUC ${fmt(best.pr_auc)} (${best.lift_pr_auc.toFixed(1)}× random). The Firm GNN (${fmt(gnn.pr_auc)}) is the strongest deep model and beats the logistic-regression benchmark (${fmt(lr.pr_auc)}). Random screening scores ${fmt(best.base_rate)}.`;
+  const rows=[...D[split]].sort((a,b)=>a.pr_auc-b.pr_auc);
+  {const f=frame("c-board",{l:190,r:96,t:6,b:36});
+   const x=d3.scaleLinear().domain([0,d3.max(rows,r=>r.pr_auc_hi)*1.05]).nice().range([0,f.iw]),y=d3.scaleBand().domain(rows.map(r=>r.model)).range([f.ih,0]).padding(.3);
+   f.g.append("g").attr("class","gr").call(d3.axisBottom(x).ticks(6).tickSize(f.ih).tickFormat(""));
+   f.g.append("g").attr("class","ax").attr("transform",`translate(0,${f.ih})`).call(d3.axisBottom(x).ticks(6).tickSizeOuter(0));
+   f.g.append("text").attr("x",f.iw).attr("y",f.ih+30).attr("text-anchor","end").text("PR-AUC (average precision)");
+   const br=rows[0].base_rate;f.g.append("line").attr("x1",x(br)).attr("x2",x(br)).attr("y1",0).attr("y2",f.ih).attr("stroke",css("--muted")).attr("stroke-dasharray","4 4");
+   f.g.append("text").attr("x",x(br)+5).attr("y",10).text("random "+fmt(br));
+   const g=f.g.selectAll("g.m").data(rows).join("g").attr("transform",r=>`translate(0,${y(r.model)+y.bandwidth()/2})`)
+     .on("mousemove",(e,r)=>tip(e,`<b>${lab(r.model)}</b> · ${r.kind}<br>PR-AUC ${fmt(r.pr_auc,4)} [${fmt(r.pr_auc_lo)}–${fmt(r.pr_auc_hi)}]<br>${r.lift_pr_auc.toFixed(2)}× random · ROC-AUC ${fmt(r.roc_auc)}<br>precision in top 100: ${pct(r["p@100"],0)}`)).on("mouseleave",untip);
+   g.append("rect").attr("x",-190).attr("y",-y.bandwidth()/2-2).attr("width",f.w).attr("height",y.bandwidth()+4).attr("fill","transparent");
+   const foc=r=>!!(MODEL[r.model]||[])[2];
+   g.append("line").attr("x1",r=>x(r.pr_auc_lo)).attr("x2",r=>x(r.pr_auc_hi)).attr("stroke",r=>col(r.model)).attr("stroke-width",2).attr("stroke-linecap","round").attr("opacity",r=>foc(r)?.75:.6);
+   g.append("circle").attr("cx",r=>x(r.pr_auc)).attr("r",r=>foc(r)?6.5:5).attr("fill",r=>col(r.model)).attr("stroke",css("--panel")).attr("stroke-width",2);
+   g.append("text").attr("x",-12).attr("y",4).attr("text-anchor","end").attr("class",r=>foc(r)?"lbl":"").text(r=>lab(r.model));
+   g.append("text").attr("x",r=>x(r.pr_auc_hi)+8).attr("y",4).attr("class",r=>"num "+(foc(r)?"lbl":"")).text(r=>fmt(r.pr_auc)+"  ·  "+r.lift_pr_auc.toFixed(1)+"×");}
+  {const P=D.paired.filter(r=>r.metric==="pr_auc").sort((a,b)=>b.delta-a.delta);const f=frame("c-paired",{l:230,r:24,t:4,b:34});
+   const x=d3.scaleLinear().domain([Math.min(0,d3.min(P,r=>r.lo)),Math.max(0,d3.max(P,r=>r.hi))]).nice().range([0,f.iw]),y=d3.scaleBand().domain(P.map((r,i)=>i)).range([0,f.ih]).padding(.32);
+   const nt=Math.max(2,Math.floor(f.iw/60));
+   f.g.append("g").attr("class","gr").call(d3.axisBottom(x).ticks(nt).tickSize(f.ih).tickFormat(""));
+   f.g.append("g").attr("class","ax").attr("transform",`translate(0,${f.ih})`).call(d3.axisBottom(x).ticks(nt).tickFormat(v=>v===0?"0":d3.format("+.2f")(v)).tickSizeOuter(0));
+   f.g.append("line").attr("x1",x(0)).attr("x2",x(0)).attr("y1",0).attr("y2",f.ih).attr("stroke",css("--ink-2"));
+   P.forEach((r,i)=>{const yy=y(i)+y.bandwidth()/2,s=r.p_holm<.05,c=s?(r.delta>0?css("--good"):css("--crit")):css("--muted");
+     const gg=f.g.append("g").on("mousemove",e=>tip(e,`<b>${lab(r.a)} minus ${lab(r.b)}</b><br>Δ PR-AUC ${r.delta>=0?"+":""}${fmt(r.delta,4)} [${fmt(r.lo,4)}, ${fmt(r.hi,4)}]<br>Holm-adjusted p = ${fmt(r.p_holm,3)} · ${s?"significant":"not significant"}`)).on("mouseleave",untip);
+     gg.append("rect").attr("x",-230).attr("y",y(i)).attr("width",f.w).attr("height",y.bandwidth()).attr("fill","transparent");
+     gg.append("line").attr("x1",x(r.lo)).attr("x2",x(r.hi)).attr("y1",yy).attr("y2",yy).attr("stroke",c).attr("stroke-width",2).attr("stroke-linecap","round");
+     gg.append("circle").attr("cx",x(r.delta)).attr("cy",yy).attr("r",4.5).attr("fill",c);
+     gg.append("text").attr("x",-10).attr("y",yy+4).attr("text-anchor","end").attr("class",s?"lbl":"").text(`${lab(r.a)} vs ${lab(r.b)}`);});}
+  {const f=frame("c-curve");const C=D["curve_"+curve];
+   const cfg={gains:["share_screened","recall",[0,.3],[0,.85],"share of firms screened","Cumulative gains","Share of future-sanctioned firms found as more firms are screened."],
+     pr:["recall","precision",[0,1],[0,.6],"recall","Precision–recall","Hit rate at each level of recall."],
+     roc:["fpr","tpr",[0,1],[0,1],"false-positive rate","ROC","True- vs false-positive rate."]}[curve];
+   $("curve-title").textContent=cfg[5];$("curve-sub").textContent=cfg[6];
+   const x=d3.scaleLinear().domain(cfg[2]).range([0,f.iw]),y=d3.scaleLinear().domain(cfg[3]).range([f.ih,0]);
+   const pf=d3.format(".0%");axes(f,x,y,{xf:curve==="gains"?pf:null,yf:curve==="gains"?pf:null,xl:cfg[4]});
+   const order=["D2_bidseq_transformer","D1_mlp","B0_activity_lr","B1_logreg","D4_cartelnet","E1_cartelnet_lgbm","D3_firm_gnn","B5_lightgbm"].filter(m=>C[m]);
+   if(curve!=="pr"){const e=Math.min(cfg[2][1],cfg[3][1]);f.g.append("line").attr("x1",x(0)).attr("y1",y(0)).attr("x2",x(e)).attr("y2",y(e)).attr("stroke",css("--muted")).attr("stroke-dasharray","4 4")}
+   order.forEach(m=>{const pts=C[m].filter(p=>p[cfg[0]]<=cfg[2][1]);const fo=(MODEL[m]||[])[2];
+     f.g.append("path").datum(pts).attr("fill","none").attr("stroke",col(m)).attr("stroke-width",fo?2:1.2).attr("opacity",fo?1:.7)
+       .attr("d",d3.line().x(p=>x(p[cfg[0]])).y(p=>y(Math.min(p[cfg[1]],cfg[3][1]))))});
+   const hv=f.g.append("line").attr("y1",0).attr("y2",f.ih).attr("stroke",css("--ink-2")).attr("opacity",0);
+   f.g.append("rect").attr("width",f.iw).attr("height",f.ih).attr("fill","transparent").on("mousemove",e=>{const xv=x.invert(d3.pointer(e)[0]);hv.attr("x1",x(xv)).attr("x2",x(xv)).attr("opacity",.35);
+     tip(e,`<b>${cfg[4]} ${curve==="gains"?pct(xv,0):fmt(xv,2)}</b><br>`+order.slice().reverse().map(m=>{const p=C[m].reduce((a,b)=>Math.abs(b[cfg[0]]-xv)<Math.abs(a[cfg[0]]-xv)?b:a);return `<span style="color:${col(m)}">●</span> ${lab(m)}: ${curve==="gains"?pct(p[cfg[1]]):fmt(p[cfg[1]],3)}`}).join("<br>"))}).on("mouseleave",()=>{untip();hv.attr("opacity",0)});
+   $("lg-curve").innerHTML=order.slice().reverse().map(m=>`<span><i style="background:${col(m)}"></i>${lab(m)}</span>`).join("");}
+  subTable();
+  const cols=[["model","Model"],["kind","Type"],["pr_auc","PR-AUC"],["lift_pr_auc","Lift"],["roc_auc","ROC-AUC"],["p@100","Precision top 100"],["p@500","Precision top 500"],["recall@1%","Recall top 1%"],["recall@5%","Recall top 5%"]];
+  $("t-board").innerHTML="<thead><tr>"+cols.map((c,i)=>`<th class="${i<2?"l":""}">${c[1]}</th>`).join("")+"</tr></thead><tbody>"+[...D[split]].sort((a,b)=>b.pr_auc-a.pr_auc).map(r=>"<tr>"+cols.map(([k],i)=>
+    k==="model"?`<td><span class="sw" style="background:${col(r.model)}"></span>${lab(r.model)}</td>`:k==="kind"?`<td class="l"><span class="chip ${r.kind==="Deep learning"?"p":""}">${r.kind}</span></td>`:
+    `<td class="num">${k==="lift_pr_auc"?r[k].toFixed(2)+"×":k.startsWith("p@")||k.startsWith("recall")?pct(r[k]):fmt(r[k],k==="pr_auc"?4:3)}</td>`).join("")+"</tr>").join("")+"</tbody>";
+};
+function subTable(){
+  const sel=$("sub-group");if(!sel.options.length){[...new Set(D.subgroups.map(r=>r.group))].forEach(g=>sel.add(new Option(g,g)));sel.value="Size quintile (n bids)";sel.onchange=subTable}
+  const S=D.subgroups.filter(r=>r.group===sel.value),lv=[...new Set(S.map(r=>r.level))],ms=FOCUS.concat(["D1_mlp","D2_bidseq_transformer"]).filter(m=>S.some(r=>r.model===m));
+  const mx=d3.max(S,r=>r.lift??0)||1,sc=d3.scaleLinear().domain([1,mx]).range([0,1]).clamp(true);
+  const cell=r=>{if(!r||r.lift==null)return`<td class="num">–</td>`;const t=sc(r.lift),bg=d3.interpolateRgb(css("--seq-0"),css("--seq-1"))(t);return `<td class="num" style="background:${bg};color:${t>.55?css("--panel"):css("--ink")}" title="PR-AUC ${fmt(r.pr_auc)} · ${r.positives} positives of ${r.n.toLocaleString()}">${r.lift.toFixed(1)}×</td>`};
+  $("t-sub").innerHTML=`<thead><tr><th>Subgroup</th><th>Firms</th><th>Sanctioned</th>${ms.map(m=>`<th><span class="sw" style="background:${col(m)}"></span>${lab(m)}</th>`).join("")}</tr></thead><tbody>`+
+    lv.map(l=>{const a=S.find(r=>r.level===l);return `<tr><td>${esc(l)}</td><td class="num">${a.n.toLocaleString()}</td><td class="num">${a.positives}</td>${ms.map(m=>cell(S.find(r=>r.level===l&&r.model===m))).join("")}</tr>`}).join("")+"</tbody>";
+}
+seg("seg-split",v=>{split=v;draw.models()});seg("seg-curve",v=>{curve=v;draw.models()});
+
+/* ===== 3 audit ===== */
+let audModel="B5_lightgbm";
+const kIdx=v=>Math.round(Math.pow(v/1000,2.2)*(D.budget.k.length-1));
+draw.audit=()=>{
+  const b=D.budget,i=kIdx(+$("budget").value),k=b.k[i];const sel=$("aud-model");
+  if(!sel.options.length){Object.keys(b.hits).forEach(m=>sel.add(new Option(lab(m),m)));sel.value=audModel;sel.onchange=()=>{audModel=sel.value;draw.audit()}}
+  const h=b.hits[audModel][i],rnd=k*b.positives/b.n;
+  $("aud-n").textContent=b.n.toLocaleString();$("aud-k").textContent=k.toLocaleString();$("aud-pct").textContent=`(${(100*k/b.n).toFixed(2)}% of firms)`;
+  $("audit-title").textContent=`Examining ${k.toLocaleString()} firms finds ${h} future cases with ${lab(audModel)}`;
+  $("aud-hits").textContent=h;$("aud-hits").style.color=col(audModel);$("aud-prec").textContent=pct(h/k);$("aud-lift").textContent=(h/Math.max(rnd,1e-9)).toFixed(1)+"×";$("aud-rec").textContent=pct(h/b.positives);
+  {const ms=Object.keys(b.hits).sort((a,c)=>b.hits[c][i]-b.hits[a][i]),all=[...ms,"random"];const f=frame("c-audbars",{l:160,r:44});
+   const x=d3.scaleLinear().domain([0,Math.max(d3.max(ms,m=>b.hits[m][i]),rnd)*1.1]).range([0,f.iw]),y=d3.scaleBand().domain(all).range([0,f.ih]).padding(.3);
+   const v=m=>m==="random"?rnd:b.hits[m][i];
+   f.g.selectAll("rect").data(all).join("rect").attr("x",0).attr("y",m=>y(m)).attr("height",y.bandwidth()).attr("rx",3).attr("width",m=>Math.max(1,x(v(m))))
+     .attr("fill",m=>m==="random"?css("--line-2"):col(m)).attr("opacity",m=>m===audModel||m==="random"?1:.55);
+   f.g.selectAll("text.l").data(all).join("text").attr("x",-8).attr("y",m=>y(m)+y.bandwidth()/2+4).attr("text-anchor","end").attr("class",m=>m===audModel?"lbl":"").text(m=>m==="random"?"Random selection":lab(m));
+   f.g.selectAll("text.v").data(all).join("text").attr("x",m=>x(v(m))+6).attr("y",m=>y(m)+y.bandwidth()/2+4).attr("class","num").text(m=>m==="random"?rnd.toFixed(1):v(m));}
+  {const f=frame("c-audcurve",{l:44});const x=d3.scaleLinear().domain([0,b.k[b.k.length-1]]).range([0,f.iw]),y=d3.scaleLinear().domain([0,d3.max(Object.values(b.hits),h=>h[h.length-1])*1.05]).nice().range([f.ih,0]);
+   axes(f,x,y,{xl:"firms examined"});
+   f.g.append("path").datum(b.k).attr("stroke",css("--muted")).attr("stroke-dasharray","4 4").attr("fill","none").attr("d",d3.line().x(kk=>x(kk)).y(kk=>y(kk*b.positives/b.n)));
+   Object.entries(b.hits).forEach(([m,hh])=>f.g.append("path").datum(hh).attr("fill","none").attr("stroke",col(m)).attr("stroke-width",m===audModel?2.5:1.2).attr("opacity",m===audModel?1:.45).attr("d",d3.line().x((_,j)=>x(b.k[j])).y(v=>y(v))));
+   f.g.append("line").attr("x1",x(k)).attr("x2",x(k)).attr("y1",0).attr("y2",f.ih).attr("stroke",css("--ink")).attr("stroke-dasharray","2 3");
+   f.g.append("circle").attr("cx",x(k)).attr("cy",y(h)).attr("r",5.5).attr("fill",col(audModel)).attr("stroke",css("--panel")).attr("stroke-width",2);
+   f.g.append("text").attr("x",Math.min(x(k)+8,f.iw-60)).attr("y",y(h)-8).attr("class","lbl num").text(h+" hits");
+   $("lg-aud").innerHTML=Object.keys(b.hits).map(m=>`<span><i style="background:${col(m)}"></i>${lab(m)}</span>`).join("")+`<span><i style="background:${css("--muted")}"></i>random</span>`;}
+};
+$("budget").addEventListener("input",()=>draw.audit());
+
+/* ===== 4 watchlist ===== */
+let WL={layer:"now",pat:"",reg:"",cpv:"",sa:false,q:"",sel:null,sort:"rank"};
+function wlOptions(){
+  const L=W.layers[WL.layer],F=L.firms;
+  const fill=(id,first,vals,fn)=>{const s=$(id),cur=s.value;s.innerHTML="";s.add(new Option(first,""));vals.forEach(v=>s.add(new Option(fn(v),v)));s.value=vals.includes(cur)?cur:""};
+  const pc={};F.forEach(f=>new Set(f.pats.map(p=>p.p)).forEach(p=>pc[p]=(pc[p]||0)+1));
+  fill("wl-pat","Any pattern",Object.keys(W.pattern_names).filter(p=>pc[p]),p=>`${W.pattern_names[p]} (${pc[p]})`);
+  const rc=d3.rollup(F.filter(f=>f.reg),v=>v.length,f=>f.reg);fill("wl-reg","All regions",[...rc.keys()].sort((a,b)=>rc.get(b)-rc.get(a)),r=>`${r} (${rc.get(r)})`);
+  const cc=d3.rollup(F,v=>v.length,f=>f.cpv);fill("wl-cpv","All sectors",[...cc.keys()].filter(Boolean).sort((a,b)=>cc.get(b)-cc.get(a)),c=>`${CPV[c]||"CPV "+c} (${cc.get(c)})`);
+  WL.pat=$("wl-pat").value;WL.reg=$("wl-reg").value;WL.cpv=$("wl-cpv").value;
+  $("wl-sa-wrap").hidden=!L.label_known;if(!L.label_known){WL.sa=false;$("wl-sa").checked=false}
+}
+function wlRows(){
+  const F=W.layers[WL.layer].firms,q=WL.q.toLowerCase();
+  return F.filter(f=>(!WL.pat||f.pats.some(p=>p.p===WL.pat))&&(!WL.reg||f.reg===WL.reg)&&(!WL.cpv||f.cpv===WL.cpv)&&(!WL.sa||f.sa)&&
+    (!q||(f.name||"").toLowerCase().includes(q)||(f.name_uk||"").toLowerCase().includes(q)||(f.id||"").includes(q)||f.off.some(o=>(o[1]||"").toLowerCase().includes(q)||(o[2]||"").toLowerCase().includes(q))));
+}
+draw.watch=()=>{
+  const L=W.layers[WL.layer],bt=L.label_known,F=L.firms;
+  $("wl-kicker").textContent=bt?`Backtest · scored on data to ${L.T} · outcomes known to Sep 2026`:`Today · scored on data to ${L.T} · outcomes not yet known`;
+  const sa=F.filter(f=>f.sa).length,base=D.populations.find(p=>p.role==="test").base_rate;
+  $("wl-title").textContent=bt?`${sa} of the ${F.length} highest-risk firms in Dec 2024 were later sanctioned`:`The ${F.length} highest-risk suppliers on Prozorro today`;
+  $("wl-lead").textContent=(bt?`That is ${pct(sa/F.length)} against a base rate of ${pct(base)}. `:`Ranked by LightGBM, the best model on the locked test, out of ${L.screened.toLocaleString()} active suppliers. `)+
+    `Click a firm to see why it ranks high: the collusion patterns it appears in, who it bids against and how often each side wins${W.named?", and its registered officers":""}. Scores are leads, not evidence of wrongdoing.`;
+  $("wl-disclose").innerHTML=W.named?`<b>Full names, local copy.</b> Company names, registry codes, sole traders and registered officers come from the Unified State Register snapshot of 27 Sep 2026.`:`<b>Firms are named.</b> Company names and EDRPOU codes come from the public Unified State Register (27 Sep 2026). Sole traders and the personal names of officers are replaced by stable pseudonyms (S-…, P-…), so links between them still show. A high score is a statistical lead for investigation, not a finding that any firm broke the law.`;
+  const R=wlRows();
+  const key={rank:f=>f.rank,cn:f=>-(f.cn??-1),bids:f=>-f.bids,wr:f=>-f.wr,pats:f=>-f.pats.length}[WL.sort]||(f=>f.rank);
+  R.sort((a,b)=>key(a)-key(b));
+  $("wl-count").textContent=`${R.length} of ${F.length} firms shown`;
+  $("wl-hit").innerHTML=bt&&R.length?`<b style="color:var(--crit)">${R.filter(f=>f.sa).length}</b> later sanctioned (${pct(R.filter(f=>f.sa).length/R.length)})`:"";
+  const th=(k,t,c="")=>`<th class="${c}" data-sort="${k}" style="cursor:pointer">${t}${WL.sort===k?" ↓":""}</th>`;
+  $("t-wl").innerHTML=`<thead><tr>${th("rank","#")}<th class="l">Firm</th><th>Risk</th>${th("bids","Bids","opt")}${th("wr","Win rate","opt")}${th("pats","Patterns","l")}${bt?"<th>Outcome</th>":""}</tr></thead><tbody>`+
+    (R.length?R.slice(0,400).map(f=>`<tr data-r="${f.rank}" class="${WL.sel===f.rank?"sel":""}" tabindex="0"><td class="num">${f.rank}</td>
+      <td class="firm l"><b>${esc(nm(f))}</b><span>${f.id?`<span class="mono">${esc(f.id)}</span> · `:""}${esc(CPV[f.cpv]||"")}${f.reg?" · "+esc(f.reg):""}</span></td>
+      <td>${riskPill(f.gbm)}</td><td class="num opt">${f.bids.toLocaleString()}</td><td class="num opt">${pct(f.wr,0)}</td>
+      <td class="l pc">${[...new Set(f.pats.map(p=>p.p))].slice(0,2).map(p=>`<span class="chip p" data-rule="${p}" data-name="${esc(W.pattern_names[p])}" style="cursor:help">${W.pattern_names[p]}</span>`).join(" ")}${new Set(f.pats.map(p=>p.p)).size>2?` <span class="note">+${new Set(f.pats.map(p=>p.p)).size-2}</span>`:""}</td>
+      ${bt?`<td>${f.sa?`<span class="out y">● sanctioned ${f.fp?f.fp.slice(0,7):""}</span>`:`<span class="out n">not sanctioned</span>`}</td>`:""}</tr>`).join(""):`<tr><td colspan="9" class="empty">No firm matches these filters. Clear the search or pick "Any pattern".</td></tr>`)+"</tbody>";
+  if(WL.sel==null||!F.some(f=>f.rank===WL.sel))WL.sel=(R[0]||F[0]).rank;
+  dossier();
+};
+$("t-wl").addEventListener("click",e=>{const s=e.target.closest("th[data-sort]");if(s){WL.sort=s.dataset.sort;draw.watch();return}
+  const r=e.target.closest("tr[data-r]");if(r){WL.sel=+r.dataset.r;document.querySelectorAll("#t-wl tr.sel").forEach(x=>x.classList.remove("sel"));r.classList.add("sel");dossier()}});
+$("t-wl").addEventListener("keydown",e=>{if(e.key==="Enter"){const r=e.target.closest("tr[data-r]");if(r)r.click()}});
+function dossier(){
+  const L=W.layers[WL.layer],f=L.firms.find(x=>x.rank===WL.sel),el=$("dossier");if(!f){el.innerHTML="";return}
+  const bt=L.label_known,pn=W.pattern_names;
+  const ref=r=>{const i=L.firms.find(x=>x.name===r.name&&(x.id||null)===(r.id||null));return i?`<button data-go="${i.rank}">${esc(nm(r))}</button>`:`<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(nm(r))}</span>`};
+  const flag=r=>r.sb?`<span class="out y">already sanctioned</span>`:r.sa&&bt?`<span class="out y">sanctioned later</span>`:r.gbm!=null?riskPill(r.gbm):"";
+  const offs=d3.groups(f.off,o=>o[1]).map(([p,rs])=>`<div class="prow"><span>${esc(I18N.person(p,rs[0][2]))}</span><span class="note">${rs.map(r=>ROLE[r[0]]||r[0]).join(", ")}</span></div>`).join("");
+  el.innerHTML=`<div style="display:flex;flex-direction:column;gap:6px"><span class="kicker">Rank ${f.rank} of ${L.firms.length} · ${esc(CPV[f.cpv]||"")}</span><h3>${esc(nm(f))}</h3>
+      <span class="note">${f.id?`EDRPOU <span class="mono">${esc(f.id)}</span> · `:""}${esc(f.reg||"region unknown")} · active ${f.first||"?"} to ${f.last||"?"}</span></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">${riskPill(f.gbm)}<span class="note">LightGBM</span><span class="risk r0">${topPct(f.cn)}</span><span class="note">CartelNet</span></div>
+    ${bt?`<div class="callout" style="${f.sa?"background:var(--crit-soft)":""}">${f.sa?`<b style="color:var(--crit)">Sanctioned by AMCU${f.fp?" on "+f.fp:""}</b>, after this score was computed.`:"Not sanctioned by Sep 2026. That is not proof of innocence: investigations take years."}</div>`:""}
+    <div class="facts"><div><b>${f.bids.toLocaleString()}</b><span>bids, 3 years</span></div><div><b>${f.wins.toLocaleString()}</b><span>lots won</span></div><div><b>${pct(f.wr,0)}</b><span>win rate</span></div></div>
+    ${f.pats.length?`<div class="sect"><h4>Collusion patterns (${f.pats.length})</h4>${f.pats.slice(0,6).map(p=>`<div class="pat"><b data-rule="${p.p}" data-name="${esc(pn[p.p])}" style="cursor:help;text-decoration:underline dotted;text-underline-offset:3px">${pn[p.p]}</b>${p.role?` · ${p.role}`:""}<br>${esc(p.why)}</div>`).join("")}</div>`:
+      `<div class="sect"><h4>Collusion patterns</h4><span class="note">Not part of any detected pattern. The score comes from its own bidding record and network position.</span></div>`}
+    ${f.cob.length?`<div class="sect"><h4>Most frequent rivals</h4><div class="plist">${f.cob.map(c=>{const t=Math.max(1,c.lots);return `<div class="prow">${ref(c)}${flag(c)}
+      <span class="sub">${c.lots} shared lots · this firm won ${c.me}, the rival ${c.them}, others ${Math.max(0,c.lots-c.me-c.them)}</span>
+      <div class="wl-split" title="share of shared lots won: this firm / rival / others"><span style="width:${100*c.me/t}%;background:var(--s-cn)"></span><span style="width:${100*c.them/t}%;background:var(--s-gbm)"></span></div></div>`}).join("")}</div>
+      <div class="legend"><span><i style="background:var(--s-cn)"></i>won by this firm</span><span><i style="background:var(--s-gbm)"></i>won by the rival</span><span><i style="background:var(--sunk)"></i>won by others</span></div></div>`:""}
+    ${f.ident.length?`<div class="sect"><h4>Shared contacts or documents</h4><div class="plist">${f.ident.map(c=>`<div class="prow">${ref(c)}${flag(c)}<span class="sub">${c.kinds.map(k=>IDK[k]||k).join(", ")}</span></div>`).join("")}</div></div>`:""}
+    ${f.off.length?`<div class="sect"><h4>Registered officers${W.named?"":" · personal names withheld"}</h4><div class="plist">${offs}</div>
+      ${f.offlinks.length?`<span class="note">Also officers of:</span><div class="plist">${f.offlinks.map(c=>`<div class="prow">${ref(c)}${flag(c)}<span class="sub">${c.persons.map((p,j)=>esc(I18N.person(p,(c.persons_uk||[])[j]))).join(", ")}</span></div>`).join("")}</div>`:""}</div>`:""}
+    ${f.buyers.length?`<div class="sect"><h4>Main buyers</h4><div class="plist">${f.buyers.map(b=>`<div class="prow"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(nm(b))}">${esc(nm(b))}</span><span class="num note">${b.won}/${b.lots} won</span></div>`).join("")}</div></div>`:""}
+    <a href="${$("lab-link").getAttribute("href")}" style="font-size:13.5px;font-weight:500">Explore this firm's network in the lab →</a>`;
+  el.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{WL.sel=+b.dataset.go;WL.pat=WL.reg=WL.cpv=WL.q="";["wl-pat","wl-reg","wl-cpv","wl-q"].forEach(i=>$(i).value="");WL.sa=false;$("wl-sa").checked=false;draw.watch();
+    const tr=document.querySelector(`#t-wl tr[data-r="${WL.sel}"]`);tr&&tr.scrollIntoView({block:"nearest"})});
+}
+seg("seg-layer",v=>{WL.layer=v;WL.sel=null;wlOptions();draw.watch()});
+["wl-pat","wl-reg","wl-cpv"].forEach(id=>$(id).onchange=e=>{WL[id.slice(3)]=e.target.value;draw.watch()});
+$("wl-sa").onchange=e=>{WL.sa=e.target.checked;draw.watch()};
+$("wl-q").addEventListener("input",e=>{WL.q=e.target.value.trim();draw.watch()});
+
+/* ===== 5 cases ===== */
+let caseI=null,playT=null;
+draw.cases=()=>{
+  const C=W.cases;if(caseI==null)caseI=d3.maxIndex(C,x=>x.n_joint_lots);const c=C[caseI];
+  $("seg-case").innerHTML=C.map((x,i)=>`<button data-v="${i}" class="${i===caseI?"on":""}">${x.case.replace("Case ","Case ")} · ${x.members.length} firms</button>`).join("");
+  const mean24=d3.mean(c.members,m=>m.pct2024);
+  $("case-title").textContent=`${c.office||"AMCU"} decision of ${c.decision_date}`;
+  $("case-sub").textContent=`${c.members.length} firms, ${c.n_joint_lots} lots where members bid against each other in 2022–24. ${mean24>=.95?"The model flagged this cartel before the decision.":mean24>=.8?"Members ranked high but not at the very top.":"The model largely missed this cartel."}`;
+  const pal=["--s-cn","--s-gbm","--s-lr","--s-gnn","--s-ens","--s-other"].map(css),mc=d3.scaleOrdinal().domain(c.members.map(m=>m.label)).range(pal);
+  $("case-members").innerHTML=c.members.map(m=>`<div class="member"><div class="row"><b style="display:flex;align-items:center"><span class="sw" style="background:${mc(m.label)}"></span>${esc(m.label)}</b></div>
+    ${m.name?`<span style="font-weight:500">${esc(nm(m))}</span>`:""}
+    <div class="row"><span class="note">end of 2022</span>${m.pct2022==null?`<span class="note">not active</span>`:riskPill(m.pct2022)}</div>
+    <div class="row"><span class="note">end of 2024</span>${riskPill(m.pct2024)}</div>
+    <span class="note">${m.bids} bids · ${m.ident} identity links${m.file_tender?` · ${m.file_tender} same-tender file links`:""}</span></div>`).join("");
+  const f=frame("c-case",{l:48,r:16,t:16,b:34}),lots=c.lots.map(l=>({...l,d:new Date(l.date)}));
+  const x=d3.scaleTime().domain([new Date("2022-01-01"),new Date(c.decision_date)]).range([0,f.iw]);
+  const y=d3.scaleLinear().domain([.95,Math.max(1.3,d3.max(lots,l=>d3.max(l.bids,b=>b.rel||1))||1.3)]).range([f.ih,0]).clamp(true);
+  axes(f,x,y,{yf:v=>"+"+((v-1)*100).toFixed(0)+"%",xf:null});
+  f.g.append("text").attr("x",0).attr("y",-4).text("bid above the lowest bid in the lot");
+  const cut=new Date("2024-12-31");f.g.append("line").attr("x1",x(cut)).attr("x2",x(cut)).attr("y1",0).attr("y2",f.ih).attr("stroke",css("--ink-2")).attr("stroke-dasharray","4 3");
+  f.g.append("text").attr("x",x(cut)+5).attr("y",12).attr("class","lbl").text("model scores");
+  const dx=x(new Date(c.decision_date));f.g.append("line").attr("x1",dx).attr("x2",dx).attr("y1",0).attr("y2",f.ih).attr("stroke",css("--crit")).attr("stroke-width",2);
+  f.g.append("text").attr("x",dx-5).attr("y",28).attr("text-anchor","end").attr("class","lbl").style("fill",css("--crit")).text("AMCU decision");
+  const dots=[];lots.forEach(l=>l.bids.filter(b=>b.who!=="outsider"&&b.rel!=null).forEach(b=>dots.push({...b,d:l.d,lot:l})));
+  const g=f.g.selectAll("circle.d").data(dots).join("circle").attr("class","d").attr("cx",d=>x(d.d)).attr("cy",d=>y(d.rel)).attr("r",d=>d.won?5.5:4)
+    .attr("fill",d=>d.won?mc(d.who):css("--panel")).attr("stroke",d=>mc(d.who)).attr("stroke-width",1.8)
+    .on("mousemove",(e,d)=>tip(e,`<b>${d.lot.date}</b> · ${CPV[d.lot.cpv]||"CPV "+d.lot.cpv} · ${d.lot.n} bidders<br>`+d.lot.bids.map(b=>`${b.who}${b.won?" <b>won</b>":""}: ${b.rel==null?"no price":"+"+((b.rel-1)*100).toFixed(1)+"%"}`).join("<br>"))).on("mouseleave",untip);
+  $("lg-case").innerHTML=c.members.map(m=>`<span><i style="background:${mc(m.label)}"></i>${esc(m.label)}</span>`).join("")+`<span>filled dot = won the lot · hollow = lost</span>`;
+  $("case-play").onclick=()=>{clearInterval(playT);const t0=new Date("2022-01-01").getTime(),t1=new Date(c.decision_date).getTime();let t=t0;g.attr("opacity",0);
+    playT=setInterval(()=>{t+=(t1-t0)/90;g.attr("opacity",d=>d.d.getTime()<=t?1:0);if(t>=t1)clearInterval(playT)},40)};
+};
+seg("seg-case",v=>{caseI=+v;draw.cases()});
+
+/* ===== 6 experiments ===== */
+draw.experiments=()=>{
+  const E=D.extensions||[],cls=v=>/no |not|fail|memor|no robust/i.test(v)?"no":/win|beats|>|gain|\+/i.test(v)?"mixed":"info";
+  $("ext-cards").innerHTML=E.map(e=>`<div class="card ext"><div class="card-h" style="align-items:center"><span class="kicker">${e.id} · ${esc(e.gpu)}${e.cost!=null?" · $"+e.cost.toFixed(1):""}</span><span class="tag ${cls(e.verdict)}">${esc(e.verdict)}</span></div>
+    <h3>${esc(e.name)}</h3><span class="note">${esc(e.unit)}</span><p style="font-size:14px">${esc(e.headline)}</p></div>`).join("");
+  $("ext-cost").textContent=`Total cloud cost about $${E.reduce((a,e)=>a+(e.cost||0),0).toFixed(0)}. Every virtual machine was deleted after its run.`;
+};
+
+/* ===== 7 method ===== */
+draw.method=()=>{
+  $("steps").innerHTML=[["Ground truth","AMCU bid-rigging register: 264 weekly snapshots merged and de-duplicated."],["Leak-free features","Only data dated before each origin; a timing screen was dropped because of a timestamp artefact."],
+    ["Temporal split","Train on 2018–20 origins, validate on 2022, refit on 2018–22, test 2024 once."],["Benchmarks","Logistic regression, naive Bayes, a red-flag index, random forest and LightGBM, tuned on the same validation origin."],
+    ["Inference","2,000-draw bootstrap that resamples whole cartels; paired tests with Holm correction."]].map(([h,p])=>`<div class="step"><b>${h}</b><span>${p}</span></div>`).join("");
+  const A=d3.select($("c-arch"));A.selectAll("*").remove();
+  A.append("defs").append("marker").attr("id","ah").attr("viewBox","0 0 8 8").attr("refX",7).attr("refY",4).attr("markerWidth",7).attr("markerHeight",7).attr("orient","auto").append("path").attr("d","M0,0L8,4L0,8z").attr("fill",css("--ink-2"));
+  const tint=v=>d3.interpolateRgb(css("--panel"),css(v))(.28);
+  const box=(x,y,w,h,t,c)=>{A.append("rect").attr("x",x).attr("y",y).attr("width",w).attr("height",h).attr("rx",3).attr("fill",c).attr("stroke",css("--line-2"));
+    t.split("\n").forEach((s,i,a)=>A.append("text").attr("x",x+w/2).attr("y",y+h/2+(i-(a.length-1)/2)*15+4).attr("text-anchor","middle").style("font-weight",i===0?600:400).style("fill",css("--ink")).style("font-size","12.5px").style("font-family",css("--f-body")).text(s))};
+  const arr=(x1,y1,x2,y2)=>A.append("path").attr("d",`M${x1},${y1} C${(x1+x2)/2},${y1} ${(x1+x2)/2},${y2} ${x2},${y2}`).attr("fill","none").attr("stroke",css("--ink-2")).attr("stroke-width",1.3).attr("marker-end","url(#ah)");
+  box(10,20,190,70,"Bid sequence\nlast 128 bids × 24 features\n+ procedure, CPV, region",tint("--s-ens")); box(250,20,210,70,"Transformer encoder\nself-attention over bids\nattention pooling",tint("--s-ens"));
+  box(10,115,190,70,"Tabular screens\n68 features: activity, price,\noutcomes, identity, graph",tint("--s-lr")); box(250,115,210,70,"MLP encoder\nLinear · LayerNorm · GELU",tint("--s-lr"));
+  box(10,210,190,70,"Firm graph\n2 co-bid + 3 identity\nrelations",tint("--s-gnn")); box(250,210,210,70,"Relational GCN\none weight per relation\nresidual + LayerNorm",tint("--s-gnn"));
+  box(530,105,170,90,"Concatenate\nMLP head",css("--sunk")); box(760,120,200,60,"P(AMCU sanction\nwithin two years)",tint("--s-cn"));
+  arr(200,55,250,55);arr(200,150,250,150);arr(200,245,250,245);arr(460,55,530,135);arr(460,150,530,150);arr(460,245,530,165);arr(700,150,760,150);
+  const hbar=(id,rows,k,v,c,f2)=>{const f=frame(id,{l:200,r:56,t:4,b:20});const x=d3.scaleLinear().domain([Math.min(0,d3.min(rows,v)),d3.max(rows,v)*1.1]).range([0,f.iw]),y=d3.scaleBand().domain(rows.map(k)).range([0,f.ih]).padding(.28);
+    f.g.selectAll("rect").data(rows).join("rect").attr("x",r=>x(Math.min(0,v(r)))).attr("y",r=>y(k(r))).attr("width",r=>Math.max(1,Math.abs(x(v(r))-x(0)))).attr("height",y.bandwidth()).attr("rx",3).attr("fill",c);
+    f.g.selectAll("text.l").data(rows).join("text").attr("x",-8).attr("y",r=>y(k(r))+y.bandwidth()/2+4).attr("text-anchor","end").text(k);
+    f.g.selectAll("text.v").data(rows).join("text").attr("x",r=>x(Math.max(0,v(r)))+5).attr("y",r=>y(k(r))+y.bandwidth()/2+4).attr("class","num").text(r=>f2(v(r)));};
+  const nice=s=>s.replace(/^log_/,"").replace(/_/g," ");
+  hbar("c-shap",D.shap_lightgbm.slice(0,12).map(r=>({...r,feature:nice(r.feature)})),r=>r.feature,r=>r.mean_abs_shap,css("--s-gbm"),v=>v.toFixed(3));
+  if(D.perm_cartelnet)hbar("c-perm",D.perm_cartelnet.filter(r=>r.family!=="(none)").sort((a,b)=>b.drop-a.drop).slice(0,12),r=>r.family,r=>r.drop,css("--s-cn"),v=>v.toFixed(4));
+  {const f=frame("c-tune",{l:48});const T=D.tuning,names={mlp:"MLP",seq:"Transformer",gnn:"GNN",cartelnet:"CartelNet"},cc={mlp:"--s-other",seq:"--s-ens",gnn:"--s-gnn",cartelnet:"--s-cn"};
+   const keys=Object.keys(T),all=keys.flatMap(k=>T[k].map(r=>r.val_ap));const x=d3.scaleBand().domain(keys).range([0,f.iw]).padding(.3),y=d3.scaleLinear().domain([d3.min(all)*.95,d3.max(all)*1.03]).range([f.ih,0]);
+   axes(f,x,y,{xf:k=>names[k]});
+   keys.forEach(k=>{const bst=d3.max(T[k],r=>r.val_ap);T[k].forEach((r,j)=>f.g.append("circle").attr("cx",x(k)+x.bandwidth()/2+((j%7)-3)*7).attr("cy",y(r.val_ap)).attr("r",r.val_ap===bst?6:4.5)
+     .attr("fill",css(cc[k])).attr("opacity",r.val_ap===bst?1:.55).attr("stroke",css("--panel")).attr("stroke-width",1.5)
+     .on("mousemove",e=>tip(e,`<b>${names[k]} · trial ${r.trial}</b><br>validation PR-AUC ${fmt(r.val_ap,4)}<br>learning rate ${(+r.lr).toExponential(1)} · loss ${r.loss}${r.best_epoch!=null?" · best epoch "+r.best_epoch:""}`)).on("mouseleave",untip))});}
+  {const d=D.eda_timing.filter(r=>r.year>=2016&&r.year<=2026);const f=frame("c-timing",{l:44});const x=d3.scaleLinear().domain(d3.extent(d,r=>r.year)).range([0,f.iw]),y=d3.scaleLinear().domain([0,d3.max(d,r=>r.share_within_10min)*1.15]).range([f.ih,0]);
+   axes(f,x,y,{xf:d3.format("d"),yf:d3.format(".0%")});
+   f.g.append("path").datum(d).attr("fill",css("--crit")).attr("opacity",.08).attr("d",d3.area().x(r=>x(r.year)).y0(f.ih).y1(r=>y(r.share_within_10min)));
+   f.g.append("path").datum(d).attr("fill","none").attr("stroke",css("--crit")).attr("stroke-width",2).attr("d",d3.line().x(r=>x(r.year)).y(r=>y(r.share_within_10min)));
+   f.g.selectAll("circle").data(d).join("circle").attr("cx",r=>x(r.year)).attr("cy",r=>y(r.share_within_10min)).attr("r",4).attr("fill",css("--crit")).attr("stroke",css("--panel")).attr("stroke-width",1.5)
+     .on("mousemove",(e,r)=>tip(e,`<b>${r.year}</b>: ${pct(r.share_within_10min)} of bids within 10 minutes of a rival`)).on("mouseleave",untip);}
+};
+
+/* ===== why firms rank high ===== */
+let I=null,GEO=null;
+draw.drivers=()=>{
+  const S=I.size_summary,G=I.geo_summary,b=I.base_rate,lx=v=>(v/b).toFixed(1)+"×";
+  $("dr-lead").textContent=`Bigger suppliers are genuinely sanctioned more often, and the models know it: LightGBM's score and a firm's bid count have a rank correlation of ${S.spearman_size_model.toFixed(2)}. But a ranking by size alone is far weaker than the model, and the model still separates firms of the same size. Where a firm is registered adds almost nothing.`;
+  $("dr-kpis").innerHTML=[[pct(S.top1_from_top_size_decile,0),`of LightGBM's top-1% flags are among the largest 10% of firms, which produced ${pct(S.pos_from_top_size_decile,0)} of real cases`],
+    [lx(S.ap_size_only),`ranking quality from size alone (PR-AUC ${fmt(S.ap_size_only)}), against ${lx(S.ap_model)} for LightGBM`],
+    [lx(S.ap_within_size),`ranking quality inside same-size groups (PR-AUC ${fmt(S.ap_within_size)}): the part that is not size`],
+    [lx(G.ap_region_oracle),`best possible from the oblast alone, even knowing each oblast's true future rate`]]
+    .map(([v,l])=>`<div class="kpi"><span class="v">${v}</span><span class="l">${l}</span></div>`).join("");
+  const top=I.regions.filter(r=>r.firms>=500).sort((a,c)=>c.oe-a.oe);
+  $("dr-verdicts").innerHTML=[["mixed","Partly",`<b>Are firms flagged just because they are large?</b> Partly. Size is a real risk factor: the largest decile is sanctioned at ${pct(I.size[9].rate)} against ${pct(I.size[0].rate)} for the smallest. The top-1% list over-weights it, so a short audit list is mostly big, busy suppliers. Yet ranking firms only within their own size band still finds cases at ${lx(S.ap_within_size)} the base rate. Network position, shared contacts and identical documents carry signal that size does not.`],
+    ["no","Barely",`<b>How much does geography matter?</b> Very little. Knowing each oblast's actual 2025–26 sanction rate would rank firms at only ${lx(G.ap_region_oracle)} random. After allowing for firm size, most oblasts sit near their expected count. The highest is ${top[0].label} at ${top[0].oe.toFixed(2)}× expected and the lowest is ${top[top.length-1].label} at ${top[top.length-1].oe.toFixed(2)}×, gaps small enough to be enforcement noise.`]]
+    .map(([c,t,p])=>`<div class="verdict"><span class="tag ${c}">${t}</span><p>${p}</p></div>`).join("");
+  const Z=I.size,dl=d=>d.bids_max>=1000?`${d.bids_min}+`:d.bids_min===d.bids_max?`${d.bids_min}`:`${d.bids_min}–${d.bids_max}`;
+  {const f=frame("c-dr-rate",{l:44,b:46});const x=d3.scaleBand().domain(Z.map(d=>d.decile)).range([0,f.iw]).padding(.25),y=d3.scaleLinear().domain([0,d3.max(Z,d=>d.rate)*1.18]).nice().range([f.ih,0]);
+   axes(f,x,y,{xf:k=>dl(Z[k-1]),yf:d3.format(".0%")});f.g.append("text").attr("x",f.iw).attr("y",f.ih+40).attr("text-anchor","end").text("bids, 2022–24 (size decile)");
+   f.g.append("line").attr("x1",0).attr("x2",f.iw).attr("y1",y(b)).attr("y2",y(b)).attr("stroke",css("--muted")).attr("stroke-dasharray","4 4");
+   f.g.append("text").attr("x",4).attr("y",y(b)-5).text("all firms "+pct(b));
+   f.g.selectAll("rect").data(Z).join("rect").attr("x",d=>x(d.decile)).attr("width",x.bandwidth()).attr("y",d=>y(d.rate)).attr("height",d=>f.ih-y(d.rate)).attr("fill",css("--s-cn"))
+     .on("mousemove",(e,d)=>tip(e,`<b>Size decile ${d.decile}</b> · ${dl(d)} bids<br>${d.positives} of ${d.firms.toLocaleString()} sanctioned (${pct(d.rate)})<br>mean LightGBM percentile ${pct(d.mean_pct,0)}`)).on("mouseleave",untip);
+   f.g.selectAll("text.v").data(Z).join("text").attr("x",d=>x(d.decile)+x.bandwidth()/2).attr("y",d=>y(d.rate)-5).attr("text-anchor","middle").attr("class","num").text(d=>pct(d.rate,1));}
+  {const f=frame("c-dr-share",{l:44,b:46});const x=d3.scaleBand().domain(Z.map(d=>d.decile)).range([0,f.iw]).padding(.2),xi=d3.scaleBand().domain([0,1]).range([0,x.bandwidth()]).padding(.12);
+   const y=d3.scaleLinear().domain([0,1]).range([f.ih,0]);axes(f,x,y,{xf:k=>dl(Z[k-1]),yf:d3.format(".0%")});
+   f.g.append("text").attr("x",f.iw).attr("y",f.ih+40).attr("text-anchor","end").text("bids, 2022–24 (size decile)");
+   Z.forEach(d=>[[0,d.share_of_flags_top1,"--s-gbm","top-1% flags"],[1,d.share_of_positives,"--s-cn","real cases"]].forEach(([j,v,c,t])=>
+     f.g.append("rect").attr("x",x(d.decile)+xi(j)).attr("width",xi.bandwidth()).attr("y",y(v)).attr("height",Math.max(.5,f.ih-y(v))).attr("fill",css(c))
+       .on("mousemove",e=>tip(e,`<b>Size decile ${d.decile}</b> · ${dl(d)} bids<br>${pct(v)} of all ${t}`)).on("mouseleave",untip)));
+   const t=Z[9];f.g.append("text").attr("x",x(10)+xi(0)+xi.bandwidth()/2).attr("y",y(t.share_of_flags_top1)-6).attr("text-anchor","end").attr("class","lbl num").text(pct(t.share_of_flags_top1,0));}
+  {const f=frame("c-dr-lift",{l:44,b:46});const ms=["B5_lightgbm","D3_firm_gnn","D4_cartelnet","B1_logreg"];
+   const x=d3.scalePoint().domain(Z.map(d=>d.decile)).range([0,f.iw]).padding(.4),y=d3.scaleLinear().domain([0,d3.max(Z,d=>d3.max(ms,m=>d.lift[m]||0))*1.1]).nice().range([f.ih,0]);
+   axes(f,x,y,{xf:k=>dl(Z[k-1]),yf:v=>v+"×"});f.g.append("text").attr("x",f.iw).attr("y",f.ih+40).attr("text-anchor","end").text("bids, 2022–24 (size decile)");
+   f.g.append("line").attr("x1",0).attr("x2",f.iw).attr("y1",y(1)).attr("y2",y(1)).attr("stroke",css("--muted")).attr("stroke-dasharray","4 4");
+   f.g.append("text").attr("x",4).attr("y",y(1)-5).text("1× = random within the band");
+   ms.forEach(m=>{const pts=Z.filter(d=>d.lift[m]!=null);f.g.append("path").datum(pts).attr("fill","none").attr("stroke",col(m)).attr("stroke-width",m==="B5_lightgbm"?2.2:1.4).attr("d",d3.line().x(d=>x(d.decile)).y(d=>y(d.lift[m])));
+     f.g.selectAll(null).data(pts).join("circle").attr("cx",d=>x(d.decile)).attr("cy",d=>y(d.lift[m])).attr("r",m==="B5_lightgbm"?4.5:3).attr("fill",col(m)).attr("stroke",css("--panel")).attr("stroke-width",1.5)
+       .on("mousemove",(e,d)=>tip(e,`<b>${lab(m)}</b> · decile ${d.decile} (${dl(d)} bids)<br>${d.lift[m].toFixed(1)}× the band's base rate of ${pct(d.rate)}<br>${d.positives} cases in the band`)).on("mouseleave",untip)});
+   $("lg-dr-lift").innerHTML=ms.map(m=>`<span><i style="background:${col(m)}"></i>${lab(m)}</span>`).join("");}
+  {const R=I.regions.filter(r=>r.firms>=150).sort((a,c)=>c.oe-a.oe);const f=frame("c-dr-geo",{l:120,r:64,t:18,b:30});
+   const x=d3.scaleLog().domain([.15,2]).range([0,f.iw]).clamp(true),y=d3.scaleBand().domain(R.map(r=>r.key)).range([0,f.ih]).padding(.35);
+   f.g.append("g").attr("class","gr").call(d3.axisBottom(x).tickValues([.25,.5,1,1.5,2]).tickSize(f.ih).tickFormat(""));
+   f.g.append("g").attr("class","ax").attr("transform",`translate(0,${f.ih})`).call(d3.axisBottom(x).tickValues([.25,.5,1,1.5,2]).tickFormat(v=>v+"×").tickSizeOuter(0));
+   f.g.append("line").attr("x1",x(1)).attr("x2",x(1)).attr("y1",-6).attr("y2",f.ih).attr("stroke",css("--ink-2"));
+   f.g.append("text").attr("x",x(1)+4).attr("y",-6).text("1× = expected");
+   R.forEach(r=>{const yy=y(r.key)+y.bandwidth()/2,c=r.oe>1?css("--s-gbm"):css("--s-cn");
+     const g=f.g.append("g").on("mousemove",e=>tip(e,`<b>${r.label}</b><br>${r.positives} cases vs ${r.expected_from_size.toFixed(1)} expected from firm sizes (${r.oe.toFixed(2)}×)<br>${r.firms.toLocaleString()} firms · rate ${pct(r.rate)}<br>LightGBM top-1% flags: ${r.flags_top1}${r.lift?` · lift within oblast ${r.lift.toFixed(1)}×`:""}`)).on("mouseleave",untip);
+     g.append("rect").attr("x",-120).attr("y",y(r.key)-2).attr("width",f.w).attr("height",y.bandwidth()+4).attr("fill","transparent");
+     g.append("line").attr("x1",x(1)).attr("x2",x(r.oe)).attr("y1",yy).attr("y2",yy).attr("stroke",c).attr("stroke-width",2);
+     g.append("circle").attr("cx",x(r.oe)).attr("cy",yy).attr("r",Math.max(3,Math.sqrt(r.positives)*.7)).attr("fill",c).attr("stroke",css("--panel")).attr("stroke-width",1.5);
+     g.append("text").attr("x",-8).attr("y",yy+4).attr("text-anchor","end").text(r.label);
+     g.append("text").attr("x",f.iw+6).attr("y",yy+4).attr("class","num").text(r.oe.toFixed(2)+"×");});}
+  $("dr-prof").innerHTML=I.profiles.map((p,i)=>`<div><h4 style="font:500 11px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin-bottom:6px">${p.title}</h4><svg class="chart" id="c-prof-${i}" height="170"></svg></div>`).join("");
+  I.profiles.forEach((p,i)=>{const f=frame("c-prof-"+i,{l:40,r:8,t:14,b:30});const x=d3.scaleBand().domain(p.rows.map(r=>r.bin)).range([0,f.iw]).padding(.25),y=d3.scaleLinear().domain([0,Math.max(b*1.4,d3.max(p.rows,r=>r.rate)*1.2)]).nice().range([f.ih,0]);
+    axes(f,x,y,{yf:d3.format(".0%"),yt:3});
+    f.g.append("line").attr("x1",0).attr("x2",f.iw).attr("y1",y(b)).attr("y2",y(b)).attr("stroke",css("--muted")).attr("stroke-dasharray","3 3");
+    f.g.selectAll("rect").data(p.rows).join("rect").attr("x",r=>x(r.bin)).attr("width",x.bandwidth()).attr("y",r=>y(r.rate)).attr("height",r=>f.ih-y(r.rate)).attr("fill",r=>r.rate>b?css("--s-gbm"):css("--s-other"))
+      .on("mousemove",(e,r)=>tip(e,`<b>${p.title}: ${r.bin}</b><br>${r.firms.toLocaleString()} firms · ${pct(r.rate)} sanctioned<br>mean LightGBM percentile ${pct(r.mean_pct,0)}<br>${pct(r.share_top1,1)} of them in the top 1%`)).on("mouseleave",untip);
+    f.g.selectAll("text.v").data(p.rows).join("text").attr("x",r=>x(r.bin)+x.bandwidth()/2).attr("y",r=>y(r.rate)-4).attr("text-anchor","middle").attr("class","num").style("font-size","10px").text(r=>pct(r.rate,1));});
+};
+
+/* ===== map ===== */
+let MP={metric:"oe",flow:true,riv:true,layer:"now",sel:null};
+const UK2EN=r=>I&&I.uk?Object.keys(I.uk).find(k=>I.uk[k]===r)||null:null;
+function mapAgg(){
+  const L=W.layers[MP.layer],en={};Object.entries(I.uk).forEach(([e,u])=>en[u]=e);
+  const firms=d3.group(L.firms.filter(f=>en[f.reg]),f=>en[f.reg]);
+  const riv=new Map();L.firms.forEach(f=>{const a=en[f.reg];if(!a)return;f.cob.forEach(c=>{const b=en[c.reg];if(!b||b===a||c.lots<10)return;const k=[a,b].sort().join("|");const o=riv.get(k)||{a:[a,b].sort()[0],b:[a,b].sort()[1],pairs:0,lots:0};o.pairs++;o.lots+=c.lots;riv.set(k,o)})});
+  return {firms,riv:[...riv.values()]};
+}
+draw.map=()=>{
+  const el=$("c-map"),w=el.clientWidth||900,h=Math.round(Math.max(360,Math.min(680,w*.7)));el.setAttribute("height",h);const s=d3.select(el);s.selectAll("*").remove();s.attr("viewBox",`0 0 ${w} ${h}`);
+  const proj=d3.geoConicConformal().parallels([45,50]).rotate([-31,0]).fitExtent([[20,20],[w-20,h-20]],GEO),path=d3.geoPath(proj);
+  const reg=new Map(I.regions.map(r=>[r.key,r])),A=mapAgg(),cen=new Map(GEO.features.map(f=>[f.properties.key,path.centroid(f)]));
+  if(cen.has("Kyiv")&&cen.has("Kyiv Oblast")){const c=cen.get("Kyiv");const k=Math.max(18,w/30);cen.set("Kyiv Oblast",[c[0]-k*.9,c[1]+k*.9])}
+  const val=k=>{const r=reg.get(k);if(!r)return null;return MP.metric==="oe"?r.oe:MP.metric==="rate"?r.rate:MP.metric==="flags"?(A.firms.get(k)||[]).length:r.share_outside};
+  const vals=GEO.features.map(f=>val(f.properties.key)).filter(v=>v!=null);
+  let color,leg;
+  if(MP.metric==="oe"){const sc=d3.scaleDiverging().domain([.4,1,1.6]).clamp(true).interpolator(t=>t<.5?d3.interpolateRgb(css("--s-cn"),css("--sunk"))(t*2):d3.interpolateRgb(css("--sunk"),css("--s-gbm"))((t-.5)*2));color=sc;
+    leg=`<b style="color:var(--ink)">Cases ÷ size-expected</b><div style="display:flex;align-items:center;gap:6px">0.4× <span style="width:120px;height:8px;background:linear-gradient(90deg,${css("--s-cn")},${css("--sunk")},${css("--s-gbm")})"></span> 1.6×</div>`}
+  else{const mx=d3.max(vals)||1,mn=MP.metric==="out"?d3.min(vals):0;const sc=d3.scaleLinear().domain([mn,mx]).range([0,1]);color=v=>d3.interpolateRgb(css("--sunk"),css("--accent"))(sc(v));
+    const fm=MP.metric==="flags"?(v=>Math.round(v)):(v=>pct(v,0));leg=`<b style="color:var(--ink)">${{rate:"Sanction rate 2025–26",flags:"Watchlist firms registered here",out:"Share of bids outside home oblast"}[MP.metric]}</b><div style="display:flex;align-items:center;gap:6px">${fm(mn)} <span style="width:120px;height:8px;background:linear-gradient(90deg,${css("--sunk")},${css("--accent")})"></span> ${fm(mx)}</div>`}
+  if(MP.flow)leg+=`<span><svg width="22" height="8"><line x1="0" y1="4" x2="22" y2="4" stroke="${css("--warn")}" stroke-width="2"/></svg> suppliers selling into another oblast (bids)</span>`;
+  if(MP.riv)leg+=`<span><svg width="22" height="8"><line x1="0" y1="4" x2="22" y2="4" stroke="${css("--crit")}" stroke-width="2" stroke-dasharray="4 3"/></svg> watchlist firms bidding against each other</span>`;
+  $("map-legend").innerHTML=leg;
+  const g=s.append("g");
+  g.selectAll("path.o").data(GEO.features).join("path").attr("class","o").attr("d",path)
+    .attr("fill",f=>{const v=val(f.properties.key);return v==null?css("--bg"):color(v)})
+    .attr("stroke",f=>f.properties.key===MP.sel?css("--ink"):css("--line-2")).attr("stroke-width",f=>f.properties.key===MP.sel?2:.8).style("cursor",f=>reg.has(f.properties.key)?"pointer":"default")
+    .on("mousemove",(e,f)=>{const r=reg.get(f.properties.key);tip(e,r?`<b>${r.label}</b><br>${r.firms.toLocaleString()} firms · ${r.positives} sanctioned (${pct(r.rate)})<br>${r.oe.toFixed(2)}× the size-expected count<br>${(A.firms.get(r.key)||[]).length} watchlist firms · ${pct(r.share_outside,0)} of bids outside the oblast`:`<b>${I.labels[f.properties.key]||f.properties.key}</b><br>no supplier data`)})
+    .on("mouseleave",untip).on("click",(e,f)=>{if(!reg.has(f.properties.key))return;MP.sel=MP.sel===f.properties.key?null:f.properties.key;draw.map()});
+  const arc=(a,b,bend=.18)=>{const [x1,y1]=a,[x2,y2]=b,mx=(x1+x2)/2,my=(y1+y2)/2,dx=x2-x1,dy=y2-y1;return `M${x1},${y1}Q${mx-dy*bend},${my+dx*bend} ${x2},${y2}`};
+  if(MP.flow){let F=I.flows.filter(d=>cen.has(d.s)&&cen.has(d.b));F=MP.sel?F.filter(d=>d.s===MP.sel).sort((a,c)=>c.bids-a.bids).slice(0,12):F.sort((a,c)=>c.bids-a.bids).slice(0,24);
+    const wd=d3.scaleSqrt().domain([0,d3.max(F,d=>d.bids)||1]).range([0,7]);
+    g.selectAll("path.f").data(F).join("path").attr("class","f").attr("d",d=>arc(cen.get(d.s),cen.get(d.b))).attr("fill","none").attr("stroke",css("--warn")).attr("stroke-opacity",.55).attr("stroke-width",d=>Math.max(.8,wd(d.bids))).attr("stroke-linecap","round")
+      .on("mousemove",(e,d)=>tip(e,`<b>${I.labels[d.s]} → ${I.labels[d.b]}</b><br>${d.bids.toLocaleString()} bids on ${d.lots.toLocaleString()} lots by ${d.firms.toLocaleString()} suppliers, 2022–24`)).on("mouseleave",untip);
+    g.selectAll("circle.fe").data(F).join("circle").attr("class","fe").attr("cx",d=>cen.get(d.b)[0]).attr("cy",d=>cen.get(d.b)[1]).attr("r",2).attr("fill",css("--warn"))}
+  if(MP.riv){let RV=A.riv.filter(d=>cen.has(d.a)&&cen.has(d.b));if(MP.sel)RV=RV.filter(d=>d.a===MP.sel||d.b===MP.sel);RV=RV.sort((a,c)=>c.lots-a.lots).slice(0,MP.sel?30:20);
+    const wd=d3.scaleSqrt().domain([0,d3.max(RV,d=>d.lots)||1]).range([.8,5]);
+    g.selectAll("path.r").data(RV).join("path").attr("class","r").attr("d",d=>arc(cen.get(d.a),cen.get(d.b),-.22)).attr("fill","none").attr("stroke",css("--crit")).attr("stroke-opacity",.75).attr("stroke-dasharray","5 4").attr("stroke-width",d=>wd(d.lots))
+      .on("mousemove",(e,d)=>tip(e,`<b>${I.labels[d.a]} ↔ ${I.labels[d.b]}</b><br>${d.pairs} rival links between watchlist firms<br>${d.lots.toLocaleString()} shared lots`)).on("mouseleave",untip)}
+  const cnt=A.firms;
+  g.selectAll("circle.w").data(GEO.features.filter(f=>cnt.has(f.properties.key))).join("circle").attr("class","w").attr("cx",f=>cen.get(f.properties.key)[0]).attr("cy",f=>cen.get(f.properties.key)[1])
+    .attr("r",f=>3+Math.sqrt(cnt.get(f.properties.key).length)*1.6).attr("fill",css("--panel")).attr("stroke",css("--ink")).attr("stroke-width",1.2).style("pointer-events","none");
+  g.selectAll("text.n").data(GEO.features.filter(f=>cnt.has(f.properties.key))).join("text").attr("class","n num").attr("x",f=>cen.get(f.properties.key)[0]).attr("y",f=>cen.get(f.properties.key)[1]+3.5).attr("text-anchor","middle").style("font-size","10px").style("fill",css("--ink")).style("pointer-events","none").text(f=>cnt.get(f.properties.key).length);
+  g.selectAll("text.lb").data(GEO.features.filter(f=>reg.has(f.properties.key))).join("text").attr("class","lb").attr("x",f=>cen.get(f.properties.key)[0]).attr("y",f=>cen.get(f.properties.key)[1]+20+Math.sqrt((cnt.get(f.properties.key)||[]).length)*1.6)
+    .attr("text-anchor","middle").style("font-size","10px").style("fill",css("--ink")).style("paint-order","stroke").style("stroke",css("--bg")).style("stroke-width","3px").style("pointer-events","none").text(f=>I.labels[f.properties.key]);
+  mapPanel(A);
+};
+function mapPanel(A){
+  const el=$("map-panel"),en={};Object.entries(I.uk).forEach(([e,u])=>en[u]=e);
+  if(!MP.sel){const R=I.regions.filter(r=>r.firms>=300);const hiO=[...R].sort((a,c)=>c.oe-a.oe).slice(0,3),out=[...R].sort((a,c)=>c.share_outside-a.share_outside).slice(0,3);
+    el.innerHTML=`<span class="kicker">All of Ukraine</span><h3>Click an oblast</h3>
+      <div class="facts"><div><b>${I.regions.length}</b><span>oblasts with data</span></div><div><b>${fmt(I.geo_summary.ap_region_oracle/I.base_rate,1)}×</b><span>best lift from geography</span></div><div><b>${I.flows.length}</b><span>inter-oblast flows ≥200 bids</span></div></div>
+      <div class="sect"><h4>Most cases relative to firm sizes</h4><div class="plist">${hiO.map(r=>`<div class="prow"><button data-reg="${r.key}">${r.label}</button><span class="num">${r.oe.toFixed(2)}×</span></div>`).join("")}</div></div>
+      <div class="sect"><h4>Suppliers that sell furthest from home</h4><div class="plist">${out.map(r=>`<div class="prow"><button data-reg="${r.key}">${r.label}</button><span class="num">${pct(r.share_outside,0)} of bids</span></div>`).join("")}</div></div>
+      <p class="note">Kyiv-registered suppliers bid across the whole country; most others sell mainly at home. Geography alone barely predicts sanctions, so treat the colours as context, not risk.</p>`;}
+  else{const r=I.regions.find(x=>x.key===MP.sel),F=(A.firms.get(MP.sel)||[]).sort((a,c)=>a.rank-c.rank),dest=I.flows.filter(d=>d.s===MP.sel).sort((a,c)=>c.bids-a.bids).slice(0,6),src=I.flows.filter(d=>d.b===MP.sel).sort((a,c)=>c.bids-a.bids).slice(0,4);
+    const mx=d3.max(dest,d=>d.bids)||1;
+    el.innerHTML=`<span class="kicker">Oblast profile</span><h3>${r.label}</h3>
+      <div class="facts"><div><b>${r.firms.toLocaleString()}</b><span>suppliers</span></div><div><b>${r.positives}</b><span>sanctioned 2025–26</span></div><div><b>${r.oe.toFixed(2)}×</b><span>vs size-expected</span></div></div>
+      <div class="facts"><div><b>${pct(r.rate)}</b><span>sanction rate</span></div><div><b>${r.flags_top1}</b><span>in top 1% (2024)</span></div><div><b>${r.lift?r.lift.toFixed(1)+"×":"–"}</b><span>model lift here</span></div></div>
+      <div class="sect"><h4>Where its suppliers sell (outside home)</h4><div class="plist">${dest.length?dest.map(d=>`<div class="prow"><button data-reg="${d.b}">${I.labels[d.b]}</button><span class="num note">${d.bids.toLocaleString()} bids</span><div class="wl-split"><span style="width:${100*d.bids/mx}%;background:var(--warn)"></span></div></div>`).join(""):`<span class="note">No large outbound flows.</span>`}</div>
+        <span class="note">${pct(r.share_outside,0)} of its suppliers' bids go to buyers in other oblasts.</span></div>
+      ${src.length?`<div class="sect"><h4>Who sells into it</h4><div class="plist">${src.map(d=>`<div class="prow"><button data-reg="${d.s}">${I.labels[d.s]}</button><span class="num note">${d.bids.toLocaleString()} bids</span></div>`).join("")}</div></div>`:""}
+      <div class="sect"><h4>Watchlist firms registered here (${F.length})</h4><div class="plist">${F.slice(0,12).map(f=>`<div class="prow"><button data-firm="${f.rank}">${esc(nm(f))}</button>${riskPill(f.gbm)}</div>`).join("")||`<span class="note">None in the top 600.</span>`}</div></div>
+      <button class="btn" id="map-clear">Show all of Ukraine</button>`;
+    $("map-clear").onclick=()=>{MP.sel=null;draw.map()};}
+  el.querySelectorAll("[data-reg]").forEach(b=>b.onclick=()=>{MP.sel=b.dataset.reg;draw.map()});
+  el.querySelectorAll("[data-firm]").forEach(b=>b.onclick=()=>{WL.layer=MP.layer;$("seg-layer").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x.dataset.v===WL.layer));wlOptions();WL.sel=+b.dataset.firm;location.hash="#watch"});
+}
+seg("seg-mapm",v=>{MP.metric=v;draw.map()});
+seg("seg-maplayer",v=>{MP.layer=v;draw.map()});
+$("mp-flow").onchange=e=>{MP.flow=e.target.checked;draw.map()};
+$("mp-riv").onchange=e=>{MP.riv=e.target.checked;draw.map()};
+
+/* ===== boot ===== */
+if(window.I18N){I18N.mount($("lang-ctl"));document.addEventListener("langchange",()=>{if(D&&W){const v=(location.hash||"#brief").slice(1);wlOptions();(draw[v]||draw.brief)()}})}
+const NAMED=!!window.WATCH_FILE;
+$("mode").textContent=NAMED?"Full names · local copy":"Company names shown";$("mode").classList.toggle("named",NAMED);
+Promise.all([fetch("data.json",{cache:"no-cache"}).then(r=>r.json()),fetch(window.WATCH_FILE||"watch_public.json",{cache:"no-cache"}).then(r=>r.json()),fetch("insights.json",{cache:"no-cache"}).then(r=>r.json()),fetch("ukraine.json",{cache:"no-cache"}).then(r=>r.json())]).then(([d,w,ins,geo])=>{D=d;W=w;I=ins;GEO=geo;$("sb-n").textContent=d.populations.find(p=>p.role==="test").population.toLocaleString()+" suppliers";wlOptions();route()})
+  .catch(err=>{$("v-brief").insertAdjacentHTML("afterbegin",`<div class="callout"><b>The data files did not load.</b> Open this page through a web server (for example <span class="mono">python3 -m http.server</span> in the webapp folder) rather than as a file. Details: ${esc(err.message)}</div>`)});
+let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(D&&W){const v=(location.hash||"#brief").slice(1);(draw[v]||draw.brief)()}},150)});
+</script>
+
+</body>
+</html>

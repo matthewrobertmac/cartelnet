@@ -1,0 +1,45 @@
+node,role,n_bids
+0,sanctioned before T,55.0
+1,sanctioned before T,19.0
+2,not sanctioned,23.0
+3,not sanctioned,13.0
+4,sanctioned later (same case),13.0
+5,sanctioned later (other case),18.0
+6,sanctioned later (same case),7.0
+7,not sanctioned,7.0
+8,sanctioned later (same case),13.0
+9,not sanctioned,29.0
+10,not sanctioned,9.0
+11,not sanctioned,14.0
+12,not sanctioned,4.0
+13,not sanctioned,170.0
+14,sanctioned later (same case),6.0
+15,not sanctioned,9.0
+16,not sanctioned,108.0
+17,not sanctioned,21.0
+18,not sanctioned,25.0
+19,not sanctioned,294.0
+20,not sanctioned,181.0
+21,sanctioned later (same case),13.0
+22,sanctioned later (other case),149.0
+23,not sanctioned,155.0
+24,not sanctioned,16.0
+25,not sanctioned,42.0
+26,not sanctioned,20.0
+27,not sanctioned,4.0
+28,not sanctioned,4.0
+29,sanctioned later (same case),7.0
+30,not sanctioned,10.0
+31,not sanctioned,31.0
+32,not sanctioned,12.0
+33,not sanctioned,21.0
+34,not sanctioned,412.0
+35,not sanctioned,33.0
+36,not sanctioned,70.0
+37,sanctioned later (other case),31.0
+38,not sanctioned,31.0
+39,not sanctioned,21.0
+40,not sanctioned,122.0
+41,not sanctioned,29.0
+42,not sanctioned,14.0
+43,not sanctioned,12.0

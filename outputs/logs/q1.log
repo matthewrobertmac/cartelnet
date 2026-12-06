@@ -1,0 +1,32 @@
+[15:58:29] === stage tune ['mlp', 'seq', 'gnn'] ===
+[15:58:31] tuning mlp (14 trials) on cuda
+[15:58:46]   mlp trial  0: val AP 0.0532 at epoch 1/5 (0.2 min) {"hidden": 128, "dropout": 0.2, "lr": 0.001, "weight_decay": 0.0001, "batch_size": 512, "loss": "bce_pw"}
+[15:59:02]   mlp trial  1: val AP 0.0530 at epoch 7/11 (0.3 min) {"hidden": 128, "dropout": 0.4, "lr": 0.00021957463405951818, "weight_decay": 0.001, "batch_size": 512, "loss": "bce"}
+[15:59:33]   mlp trial  2: val AP 0.0533 at epoch 4/8 (0.5 min) {"hidden": 128, "dropout": 0.4, "lr": 0.0014894195388857876, "weight_decay": 0.001, "batch_size": 256, "loss": "focal"}
+[15:59:59]   mlp trial  3: val AP 0.0540 at epoch 9/13 (0.4 min) {"hidden": 64, "dropout": 0.4, "lr": 0.0006396889821128986, "weight_decay": 1e-05, "batch_size": 512, "loss": "focal"}
+[16:00:07]   mlp trial  4: val AP 0.0545 at epoch 6/10 (0.1 min) {"hidden": 128, "dropout": 0.3, "lr": 0.0004099028504674289, "weight_decay": 0.01, "batch_size": 1024, "loss": "bce"}
+[16:00:19]   mlp trial  5: val AP 0.0511 at epoch 2/6 (0.2 min) {"hidden": 128, "dropout": 0.2, "lr": 0.0012090525475344995, "weight_decay": 0.01, "batch_size": 512, "loss": "focal"}
+[16:00:29]   mlp trial  6: val AP 0.0533 at epoch 5/9 (0.2 min) {"hidden": 64, "dropout": 0.4, "lr": 0.000584504063779952, "weight_decay": 0.01, "batch_size": 1024, "loss": "bce_pw"}
+[16:00:40]   mlp trial  7: val AP 0.0523 at epoch 6/10 (0.2 min) {"hidden": 256, "dropout": 0.1, "lr": 0.002858222992458473, "weight_decay": 1e-05, "batch_size": 1024, "loss": "bce_pw"}
+[16:00:48]   mlp trial  8: val AP 0.0539 at epoch 1/5 (0.1 min) {"hidden": 128, "dropout": 0.2, "lr": 0.0020510302656900252, "weight_decay": 0.001, "batch_size": 512, "loss": "bce"}
+[16:01:02]   mlp trial  9: val AP 0.0533 at epoch 3/7 (0.2 min) {"hidden": 256, "dropout": 0.4, "lr": 0.0029200302913102963, "weight_decay": 0.001, "batch_size": 512, "loss": "bce_pw"}
+[16:01:25]   mlp trial 10: val AP 0.0527 at epoch 7/11 (0.4 min) {"hidden": 128, "dropout": 0.4, "lr": 0.000410565001747258, "weight_decay": 0.01, "batch_size": 512, "loss": "bce_pw"}
+[16:01:33]   mlp trial 11: val AP 0.0532 at epoch 4/8 (0.1 min) {"hidden": 128, "dropout": 0.4, "lr": 0.00067322918239296, "weight_decay": 0.01, "batch_size": 1024, "loss": "focal"}
+[16:01:39]   mlp trial 12: val AP 0.0539 at epoch 3/7 (0.1 min) {"hidden": 64, "dropout": 0.1, "lr": 0.0012665258721970734, "weight_decay": 0.01, "batch_size": 1024, "loss": "bce_pw"}
+[16:01:44]   mlp trial 13: val AP 0.0512 at epoch 2/6 (0.1 min) {"hidden": 256, "dropout": 0.4, "lr": 0.001518685023279562, "weight_decay": 0.001, "batch_size": 1024, "loss": "bce"}
+[16:01:44] tuning seq (8 trials) on cuda
+[16:02:47]   seq trial  0: val AP 0.0384 at epoch 3/7 (1.0 min) {"d_seq": 64, "seq_layers": 2, "heads": 4, "dropout": 0.2, "lr": 0.001, "weight_decay": 0.0001, "batch_size": 512, "loss": "bce_pw"}
+[16:04:22]   seq trial  1: val AP 0.0375 at epoch 5/9 (1.6 min) {"d_seq": 64, "seq_layers": 3, "heads": 4, "dropout": 0.1, "lr": 0.0007958854193638777, "weight_decay": 1e-05, "batch_size": 512, "loss": "focal"}
+[16:06:02]   seq trial  2: val AP 0.0414 at epoch 4/8 (1.7 min) {"d_seq": 64, "seq_layers": 2, "heads": 4, "dropout": 0.1, "lr": 0.002003364727036086, "weight_decay": 0.001, "batch_size": 256, "loss": "bce_pw"}
+[16:08:25]   seq trial  3: val AP 0.0399 at epoch 7/11 (2.4 min) {"d_seq": 32, "seq_layers": 2, "heads": 4, "dropout": 0.3, "lr": 0.0021135000809189564, "weight_decay": 1e-05, "batch_size": 256, "loss": "focal"}
+[16:09:16]   seq trial  4: val AP 0.0362 at epoch 6/10 (0.8 min) {"d_seq": 32, "seq_layers": 2, "heads": 2, "dropout": 0.4, "lr": 0.0005675582025909637, "weight_decay": 0.001, "batch_size": 1024, "loss": "bce"}
+[16:11:15]   seq trial  5: val AP 0.0369 at epoch 3/7 (2.0 min) {"d_seq": 128, "seq_layers": 3, "heads": 2, "dropout": 0.2, "lr": 0.0005144775322160539, "weight_decay": 0.01, "batch_size": 256, "loss": "bce"}
+[16:13:54]   seq trial  6: val AP 0.0369 at epoch 10/14 (2.6 min) {"d_seq": 128, "seq_layers": 1, "heads": 4, "dropout": 0.3, "lr": 0.0013938560312151517, "weight_decay": 0.001, "batch_size": 256, "loss": "focal"}
+[16:14:50]   seq trial  7: val AP 0.0375 at epoch 5/9 (0.9 min) {"d_seq": 64, "seq_layers": 1, "heads": 4, "dropout": 0.4, "lr": 0.0029200302913102963, "weight_decay": 0.001, "batch_size": 512, "loss": "bce_pw"}
+[16:14:50] tuning gnn (10 trials) on cuda
+[16:15:42]   gnn trial  0: val AP 0.0508 at epoch 2/6 (0.8 min) {"hidden": 128, "gnn_layers": 2, "dropout": 0.2, "lr": 0.001, "weight_decay": 0.0001, "batch_size": 2048, "loss": "bce_pw"}
+[16:19:23]   gnn trial  1: val AP 0.0516 at epoch 9/13 (3.7 min) {"hidden": 256, "gnn_layers": 2, "dropout": 0.1, "lr": 0.0002645099671034429, "weight_decay": 0.001, "batch_size": 4096, "loss": "bce"}
+[16:23:28]   gnn trial  2: val AP 0.0529 at epoch 1/5 (4.1 min) {"hidden": 256, "gnn_layers": 3, "dropout": 0.2, "lr": 0.0006476691080902296, "weight_decay": 0.01, "batch_size": 2048, "loss": "focal"}
+[16:24:24]   gnn trial  3: val AP 0.0532 at epoch 4/8 (0.9 min) {"hidden": 64, "gnn_layers": 1, "dropout": 0.1, "lr": 0.001274145557953106, "weight_decay": 1e-05, "batch_size": 2048, "loss": "bce"}
+[16:27:45]   gnn trial  4: val AP 0.0542 at epoch 2/6 (3.4 min) {"hidden": 256, "gnn_layers": 2, "dropout": 0.1, "lr": 0.0003336436857414566, "weight_decay": 0.001, "batch_size": 2048, "loss": "bce_pw"}
+[16:29:42]   gnn trial  5: val AP 0.0530 at epoch 9/13 (2.0 min) {"hidden": 64, "gnn_layers": 3, "dropout": 0.2, "lr": 0.0013721650576174113, "weight_decay": 0.0001, "batch_size": 4096, "loss": "bce"}

@@ -1,0 +1,21 @@
+[15:58:29] === stage tune ['cartelnet'] ===
+[15:58:31] tuning cartelnet (12 trials) on cuda
+[15:59:49]   cartelnet trial  0: val AP 0.0556 at epoch 4/8 (1.2 min) {"hidden": 128, "d_seq": 64, "seq_layers": 2, "gnn_layers": 2, "heads": 4, "dropout": 0.2, "lr": 0.001, "weight_decay": 0.0001, "batch_size": 2048, "loss": "bce_pw"}
+[16:01:22]   cartelnet trial  1: val AP 0.0491 at epoch 4/8 (1.5 min) {"hidden": 64, "d_seq": 128, "seq_layers": 3, "gnn_layers": 2, "heads": 2, "dropout": 0.3, "lr": 0.001259793624647661, "weight_decay": 0.0001, "batch_size": 2048, "loss": "bce_pw"}
+[16:01:56]   cartelnet trial  2: val AP 0.0506 at epoch 2/6 (0.6 min) {"hidden": 64, "d_seq": 32, "seq_layers": 3, "gnn_layers": 1, "heads": 4, "dropout": 0.1, "lr": 0.0016703530857973253, "weight_decay": 1e-05, "batch_size": 2048, "loss": "bce"}
+[16:04:53]   cartelnet trial  3: val AP 0.0509 at epoch 5/9 (2.9 min) {"hidden": 128, "d_seq": 128, "seq_layers": 2, "gnn_layers": 3, "heads": 4, "dropout": 0.1, "lr": 0.000446841341048916, "weight_decay": 0.01, "batch_size": 2048, "loss": "bce_pw"}
+[16:05:44]   cartelnet trial  4: val AP 0.0519 at epoch 7/11 (0.8 min) {"hidden": 64, "d_seq": 64, "seq_layers": 1, "gnn_layers": 2, "heads": 2, "dropout": 0.3, "lr": 0.0007543212117525018, "weight_decay": 0.0001, "batch_size": 4096, "loss": "bce"}
+[16:06:33]   cartelnet trial  5: val AP 0.0540 at epoch 4/8 (0.8 min) {"hidden": 64, "d_seq": 64, "seq_layers": 2, "gnn_layers": 2, "heads": 2, "dropout": 0.4, "lr": 0.0021904238653276727, "weight_decay": 0.001, "batch_size": 4096, "loss": "bce_pw"}
+[W1119 16:06:35.340370555 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 507510784 bytes (free: 369098752, total: 23659151360).
+[W1119 16:06:39.440752949 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 511705088 bytes (free: 358612992, total: 23659151360).
+[W1119 16:06:40.770468295 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 511705088 bytes (free: 109051904, total: 23659151360).
+[W1119 16:06:41.026111538 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 769654784 bytes (free: 111149056, total: 23659151360).
+[W1119 16:06:41.377352463 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 513802240 bytes (free: 348127232, total: 23659151360).
+[W1119 16:07:04.626124019 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 257949696 bytes (free: 81788928, total: 23659151360).
+[16:09:22]   cartelnet trial  6: val AP 0.0537 at epoch 5/9 (2.8 min) {"hidden": 256, "d_seq": 128, "seq_layers": 3, "gnn_layers": 2, "heads": 2, "dropout": 0.4, "lr": 0.00037958474978209554, "weight_decay": 1e-05, "batch_size": 4096, "loss": "bce_pw"}
+[16:10:24]   cartelnet trial  7: val AP 0.0553 at epoch 4/8 (1.0 min) {"hidden": 64, "d_seq": 32, "seq_layers": 3, "gnn_layers": 1, "heads": 4, "dropout": 0.4, "lr": 0.001652105299504769, "weight_decay": 0.001, "batch_size": 2048, "loss": "bce_pw"}
+[16:11:04]   cartelnet trial  8: val AP 0.0545 at epoch 3/7 (0.7 min) {"hidden": 128, "d_seq": 64, "seq_layers": 1, "gnn_layers": 1, "heads": 4, "dropout": 0.2, "lr": 0.001850498747504597, "weight_decay": 0.0001, "batch_size": 4096, "loss": "focal"}
+[16:12:16]   cartelnet trial  9: val AP 0.0536 at epoch 5/9 (1.2 min) {"hidden": 128, "d_seq": 64, "seq_layers": 2, "gnn_layers": 1, "heads": 2, "dropout": 0.4, "lr": 0.00082657120176706, "weight_decay": 0.001, "batch_size": 2048, "loss": "focal"}
+[16:13:33]   cartelnet trial 10: val AP 0.0526 at epoch 2/6 (1.3 min) {"hidden": 256, "d_seq": 32, "seq_layers": 3, "gnn_layers": 2, "heads": 4, "dropout": 0.4, "lr": 0.00169829795909524, "weight_decay": 0.0001, "batch_size": 4096, "loss": "bce_pw"}
+[16:15:06]   cartelnet trial 11: val AP 0.0527 at epoch 14/18 (1.5 min) {"hidden": 128, "d_seq": 64, "seq_layers": 1, "gnn_layers": 1, "heads": 4, "dropout": 0.4, "lr": 0.0003312956222932184, "weight_decay": 0.01, "batch_size": 4096, "loss": "bce"}
+[16:15:06] === tune done in 997s ===

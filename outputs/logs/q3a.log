@@ -1,0 +1,71 @@
+[16:20:14] === stage final ['mlp', 'seq'] ===
+[16:20:17] D1_mlp: arch=mlp ident=True cfg={"hidden": 128, "d_seq": 64, "seq_layers": 2, "heads": 4, "gnn_layers": 2, "conv": "rgcn", "dropout": 0.3, "lr": 0.0004099028504674289, "weight_decay": 0.01, "batch_size": 1024, "loss": "bce"}
+[16:20:40]   dev seed 0: val AP 0.0543 (best epoch 7)
+[16:21:00]   dev seed 1: val AP 0.0534 (best epoch 8)
+[16:21:19]   dev seed 2: val AP 0.0533 (best epoch 7)
+[16:21:42]   final seed 0 done (7 epochs)
+[16:22:01]   final seed 1 done (7 epochs)
+[16:22:20]   final seed 2 done (7 epochs)
+[16:22:39]   final seed 3 done (7 epochs)
+[16:22:58]   final seed 4 done (7 epochs)
+[16:22:58] D1_mlp done in 2.7 min
+[16:22:58] D2_bidseq_transformer: arch=seq ident=True cfg={"hidden": 128, "d_seq": 64, "seq_layers": 2, "heads": 4, "gnn_layers": 2, "conv": "rgcn", "dropout": 0.1, "lr": 0.002003364727036086, "weight_decay": 0.001, "batch_size": 256, "loss": "bce_pw"}
+[W1119 16:23:23.489968798 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 375390208 bytes (free: 368771072, total: 23659151360).
+[W1119 16:23:24.574021274 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 929038336 bytes (free: 760938496, total: 23659151360).
+[W1119 16:23:24.620252263 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 929038336 bytes (free: 207290368, total: 23659151360).
+[W1119 16:23:24.620386533 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 929038336 bytes (free: 207290368, total: 23659151360).
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/taras/cap/src/capstone/__main__.py", line 21, in <module>
+    mod.run(args) if args else mod.run()
+    ^^^^^^^^^^^^^
+  File "/home/taras/cap/src/capstone/final.py", line 62, in run
+    model, hist, ep = fit(arch, cfg, tr, va, SEED + 100 + s, MAX_EPOCHS, PATIENCE, use_ident=use_ident,
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/taras/cap/src/capstone/dl.py", line 180, in fit
+    lv = predict(model, val, DEV)
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/taras/cap/.venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/taras/cap/src/capstone/dl.py", line 115, in predict
+    r = model(torch.from_numpy(b).to(dev), node_h, p.x, seq, return_attn=return_attn)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/taras/cap/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/taras/cap/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/taras/cap/src/capstone/models.py", line 133, in forward
+    out = self.seq(*seq, return_attn=return_attn)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/taras/cap/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/taras/cap/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/taras/cap/src/capstone/models.py", line 58, in forward
+    h = self.enc(self.drop(h), src_key_padding_mask=mask)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/taras/cap/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/taras/cap/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/taras/cap/.venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py", line 542, in forward
+    output = mod(
+             ^^^^
+  File "/home/taras/cap/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/taras/cap/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/taras/cap/.venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py", line 921, in forward
+    return torch._transformer_encoder_layer_fwd(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 886.00 MiB. GPU 0 has a total capacity of 22.03 GiB of which 197.69 MiB is free. Process 2594 has 5.69 GiB memory in use. Process 5158 has 4.57 GiB memory in use. Process 5159 has 8.83 GiB memory in use. Including non-PyTorch memory, this process has 2.73 GiB memory in use. Of the allocated memory 1.64 GiB is allocated by PyTorch, and 880.23 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)

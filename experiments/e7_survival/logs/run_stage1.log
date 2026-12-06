@@ -1,0 +1,46 @@
+[16:53:14] tune lh_glm on cuda
+[16:53:22]   lh_glm trial 0: C-td 0.7585 IBS 0.00686 ep 7/11 (0.1 min) {"hidden": 128, "d_seq": 64, "seq_layers": 2, "heads": 4, "gnn_layers": 2, "conv": "rgcn", "dropout": 0.2, "lr": 0.01, "weight_decay": 0.001, "batch_size": 4096, "loss": "nll"}
+[16:53:28]   lh_glm trial 1: C-td 0.7616 IBS 0.00689 ep 9/13 (0.1 min) {"hidden": 128, "d_seq": 64, "seq_layers": 2, "heads": 4, "gnn_layers": 2, "conv": "rgcn", "dropout": 0.2, "lr": 0.008082004185162495, "weight_decay": 0.0, "batch_size": 1024, "loss": "nll"}
+[16:53:35]   lh_glm trial 2: C-td 0.7563 IBS 0.00685 ep 11/15 (0.1 min) {"hidden": 128, "d_seq": 64, "seq_layers": 2, "heads": 4, "gnn_layers": 2, "conv": "rgcn", "dropout": 0.2, "lr": 0.004550066633488832, "weight_decay": 0.001, "batch_size": 1024, "loss": "nll"}
+[16:53:39]   lh_glm trial 3: C-td 0.7586 IBS 0.00686 ep 3/7 (0.1 min) {"hidden": 128, "d_seq": 64, "seq_layers": 2, "heads": 4, "gnn_layers": 2, "conv": "rgcn", "dropout": 0.2, "lr": 0.007792752948286204, "weight_decay": 0.0, "batch_size": 1024, "loss": "nll"}
+[16:53:42]   lh_glm trial 4: C-td 0.7584 IBS 0.00685 ep 13/17 (0.1 min) {"hidden": 128, "d_seq": 64, "seq_layers": 2, "heads": 4, "gnn_layers": 2, "conv": "rgcn", "dropout": 0.2, "lr": 0.006241133850680651, "weight_decay": 0.0, "batch_size": 4096, "loss": "nll"}
+[16:53:45]   lh_glm trial 5: C-td 0.7371 IBS 0.00686 ep 12/16 (0.1 min) {"hidden": 128, "d_seq": 64, "seq_layers": 2, "heads": 4, "gnn_layers": 2, "conv": "rgcn", "dropout": 0.2, "lr": 0.0021330667051971514, "weight_decay": 0.1, "batch_size": 4096, "loss": "nll"}
+[16:53:45] tune cox on cuda
+[16:54:26]   cox lam=0.0001: {'lam': 0.0001, 'val_ctd': np.float64(0.7566139240876887), 'val_ibs': 0.006855788647571963}
+[16:55:04]   cox lam=0.001: {'lam': 0.001, 'val_ctd': np.float64(0.7570276030929797), 'val_ibs': 0.00685514063900948}
+[16:55:14]   cox lam=0.01: {'lam': 0.01, 'val_ctd': np.float64(0.7589346248851725), 'val_ibs': 0.006852967066893772}
+[16:55:17]   cox lam=0.03: {'lam': 0.03, 'val_ctd': np.float64(0.7597243108448083), 'val_ibs': 0.006852449258760401}
+[16:55:18]   cox lam=0.1: {'lam': 0.1, 'val_ctd': np.float64(0.7607455545882106), 'val_ibs': 0.00685083073273988}
+[16:55:19]   cox lam=0.3: {'lam': 0.3, 'val_ctd': np.float64(0.7614723745123674), 'val_ibs': 0.006847276901635376}
+[16:55:19] tune lh_mlp on cuda
+[16:55:28]   lh_mlp trial 0: C-td 0.7628 IBS 0.00684 ep 4/8 (0.1 min) {"hidden": 128, "d_seq": 64, "seq_layers": 2, "heads": 4, "gnn_layers": 2, "conv": "rgcn", "dropout": 0.3, "lr": 0.0004099028504674289, "weight_decay": 0.01, "batch_size": 1024, "loss": "nll"}
+[16:55:50]   lh_mlp trial 1: C-td 0.7627 IBS 0.00686 ep 4/8 (0.4 min) {"hidden": 256, "d_seq": 64, "seq_layers": 2, "heads": 4, "gnn_layers": 2, "conv": "rgcn", "dropout": 0.3, "lr": 0.00047893823243554, "weight_decay": 0.03, "batch_size": 256, "loss": "nll"}
+[16:55:57]   lh_mlp trial 2: C-td 0.7642 IBS 0.00684 ep 2/6 (0.1 min) {"hidden": 256, "d_seq": 64, "seq_layers": 2, "heads": 4, "gnn_layers": 2, "conv": "rgcn", "dropout": 0.4, "lr": 0.00037880237020962166, "weight_decay": 0.001, "batch_size": 512, "loss": "nll"}
+[16:56:16]   lh_mlp trial 3: C-td 0.7652 IBS 0.00684 ep 2/6 (0.3 min) {"hidden": 256, "d_seq": 64, "seq_layers": 2, "heads": 4, "gnn_layers": 2, "conv": "rgcn", "dropout": 0.1, "lr": 0.0009597414282466972, "weight_decay": 0.0001, "batch_size": 256, "loss": "nll"}
+[16:56:30]   lh_mlp trial 4: C-td 0.7605 IBS 0.00689 ep 4/8 (0.2 min) {"hidden": 256, "d_seq": 64, "seq_layers": 2, "heads": 4, "gnn_layers": 2, "conv": "rgcn", "dropout": 0.1, "lr": 0.002250033849473585, "weight_decay": 0.0001, "batch_size": 512, "loss": "nll"}
+[16:56:38]   lh_mlp trial 5: C-td 0.7652 IBS 0.00684 ep 4/8 (0.1 min) {"hidden": 256, "d_seq": 64, "seq_layers": 2, "heads": 4, "gnn_layers": 2, "conv": "rgcn", "dropout": 0.4, "lr": 0.0008387547499163046, "weight_decay": 0.0001, "batch_size": 1024, "loss": "nll"}
+[16:56:54]   lh_mlp trial 6: C-td 0.7645 IBS 0.00683 ep 5/9 (0.3 min) {"hidden": 64, "d_seq": 64, "seq_layers": 2, "heads": 4, "gnn_layers": 2, "conv": "rgcn", "dropout": 0.4, "lr": 0.0006739539603808906, "weight_decay": 1e-05, "batch_size": 512, "loss": "nll"}
+[16:57:31]   lh_mlp trial 7: C-td 0.7610 IBS 0.00685 ep 7/11 (0.6 min) {"hidden": 128, "d_seq": 64, "seq_layers": 2, "heads": 4, "gnn_layers": 2, "conv": "rgcn", "dropout": 0.4, "lr": 0.002445473618545842, "weight_decay": 0.01, "batch_size": 256, "loss": "nll"}
+[16:57:43]   lh_mlp trial 8: C-td 0.7655 IBS 0.00685 ep 3/7 (0.2 min) {"hidden": 256, "d_seq": 64, "seq_layers": 2, "heads": 4, "gnn_layers": 2, "conv": "rgcn", "dropout": 0.4, "lr": 0.000615472230618643, "weight_decay": 0.03, "batch_size": 512, "loss": "nll"}
+[16:58:01]   lh_mlp trial 9: C-td 0.7610 IBS 0.00685 ep 1/5 (0.3 min) {"hidden": 256, "d_seq": 64, "seq_layers": 2, "heads": 4, "gnn_layers": 2, "conv": "rgcn", "dropout": 0.3, "lr": 0.0020530877004805025, "weight_decay": 0.01, "batch_size": 256, "loss": "nll"}
+[16:58:45]   lh_mlp trial 10: C-td 0.7609 IBS 0.00684 ep 9/13 (0.7 min) {"hidden": 64, "d_seq": 64, "seq_layers": 2, "heads": 4, "gnn_layers": 2, "conv": "rgcn", "dropout": 0.4, "lr": 0.00028301064934638145, "weight_decay": 0.0001, "batch_size": 256, "loss": "nll"}
+[16:58:52]   lh_mlp trial 11: C-td 0.7636 IBS 0.00685 ep 4/8 (0.1 min) {"hidden": 256, "d_seq": 64, "seq_layers": 2, "heads": 4, "gnn_layers": 2, "conv": "rgcn", "dropout": 0.2, "lr": 0.0006070652257807685, "weight_decay": 0.001, "batch_size": 1024, "loss": "nll"}
+[16:58:57] final lh_glm
+[16:59:09]   dev seed 0: val C-td 0.7597 ep 7
+[16:59:14]   dev seed 1: val C-td 0.7580 ep 5
+[16:59:22]   dev seed 2: val C-td 0.7638 ep 11
+[16:59:33]   final seed 0 done (7 epochs)
+[16:59:38]   final seed 1 done (7 epochs)
+[16:59:44]   final seed 2 done (7 epochs)
+[16:59:44] final lh_glm done in 0.8 min
+[16:59:44] final cox
+[17:00:00] final cox done in 0.3 min
+[17:00:00] final lh_mlp
+[17:00:15]   dev seed 0: val C-td 0.7691 ep 4
+[17:00:26]   dev seed 1: val C-td 0.7643 ep 5
+[17:00:34]   dev seed 2: val C-td 0.7646 ep 2
+[17:00:48]   final seed 0 done (4 epochs)
+[17:00:57]   final seed 1 done (4 epochs)
+[17:01:06]   final seed 2 done (4 epochs)
+[17:01:06] final lh_mlp done in 1.1 min
+STAGE1_DONE

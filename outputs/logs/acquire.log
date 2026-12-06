@@ -1,0 +1,12 @@
+FAIL us-east1-d g2-standard-16 nvidia-l4: does not have enough
+FAIL us-central1-a g2-standard-16 nvidia-l4: does not have enough
+FAIL us-central1-b g2-standard-16 nvidia-l4: does not have enough
+FAIL us-central1-c g2-standard-16 nvidia-l4: does not have enough
+FAIL us-east4-a g2-standard-16 nvidia-l4: does not have enough
+FAIL us-east4-c g2-standard-16 nvidia-l4: does not have enough
+FAIL us-west1-a g2-standard-16 nvidia-l4: does not have enough
+FAIL us-west1-b g2-standard-16 nvidia-l4: does not have enough
+FAIL us-west4-a g2-standard-16 nvidia-l4: does not have enough
+FAIL europe-west4-b g2-standard-16 nvidia-l4: 
+FAIL europe-west4-c g2-standard-16 nvidia-l4: does not have enough
+FAIL europe-west1-b g2-standard-16 nvidia-l4: does not have enough

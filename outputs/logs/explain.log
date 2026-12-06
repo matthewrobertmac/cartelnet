@@ -1,0 +1,20 @@
+[12:52:44] === stage explain ['dl'] ===
+[12:52:45] explaining D4_cartelnet
+/Users/taras/DeepLearning/cartel-capstone/src/capstone/dl.py:44: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:855.)
+  A = torch.sparse_coo_tensor(torch.from_numpy(np.stack([dst, src])).long(), torch.from_numpy(vals.astype(np.float32)),
+[12:55:42] explaining D3_firm_gnn
+[12:55:57] explaining D1_mlp
+[12:55:58] explaining D2_bidseq_transformer
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/taras/DeepLearning/cartel-capstone/src/capstone/__main__.py", line 21, in <module>
+    mod.run(args) if args else mod.run()
+    ^^^^^^^^^^^^^
+  File "/Users/taras/DeepLearning/cartel-capstone/src/capstone/explain.py", line 189, in run
+    pi = permutation_importance(model, p, pre)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/taras/DeepLearning/cartel-capstone/src/capstone/explain.py", line 65, in permutation_importance
+    x0 = p.x.clone()
+         ^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'clone'

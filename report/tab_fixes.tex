@@ -1,0 +1,19 @@
+\begin{table}[H]\centering\small
+\caption{Issues found in the earlier research pipeline and how this capstone fixes them.}\label{tab:fixes}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.4cm}}
+\toprule
+Issue & Why it matters & Fix in this project \\
+\midrule
+Test origins (2022, 2023) were evaluated in every earlier version & Repeated peeking turns a hold-out into a validation set & New origin 2024-12-31, never evaluated before; protocol hashed before training; test scores hashed before labels were read \\
+Timing screens used a last-modified timestamp before 2023 & ``Bids within 10 minutes'' falls from \(\sim\)40\% to 7\% when the field changes: an artefact, not behaviour & Timing screens removed from all models \\
+``Seed'' features (neighbours already sanctioned) & Decisions are often published months after their date (leakage risk), and these features did not help & Removed; graph models learn from structure instead \\
+GNN used one fixed configuration (``tuned'' only in text) & Untuned deep model vs.\ tuned trees is an unfair comparison & Random search for every deep model on a dedicated validation origin \\
+GNN seeds averaged without saving per-seed scores & Seed variance unreported & 3 development + 5 refit seeds, all saved and reported \\
+Ensemble weight fixed at 50/50 & Arbitrary & Weight chosen on validation only \\
+LightGBM early stopping locked onto noisy early peaks (12 trees) & Under-fitted benchmark flatters deep models & 16-point grid, learning rate 0.02, patience 300 \\
+Register duplicates and 11-digit identifiers & One decision counted several times; invalid firm codes & De-duplicated register; only 8/10-digit codes \\
+No calibration reported & Scores cannot be read as probabilities & Platt scaling on validation, reliability curves and Brier skill on test \\
+Edge-attributed GATv2 at 3.7\,s per pass & Training infeasible at full scale & Typed sparse R-GCN, \(100\times\) faster, edge attributes as relation weights \\
+\bottomrule
+\end{tabularx}
+\end{table}

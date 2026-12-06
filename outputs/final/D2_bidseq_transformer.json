@@ -1,0 +1,31 @@
+{
+ "arch": "seq",
+ "cfg": {
+  "hidden": 128,
+  "d_seq": 64,
+  "seq_layers": 2,
+  "heads": 4,
+  "gnn_layers": 2,
+  "conv": "rgcn",
+  "dropout": 0.1,
+  "lr": 0.002003364727036086,
+  "weight_decay": 0.001,
+  "batch_size": 256,
+  "loss": "bce_pw"
+ },
+ "use_ident": true,
+ "n_features": 68,
+ "dev_best_epochs": [
+  2,
+  3,
+  3
+ ],
+ "final_epochs": 3,
+ "dev_val_ap_per_seed": [
+  0.03947865016194771,
+  0.039106688217995594,
+  0.03964914525810481
+ ],
+ "minutes": 12.5,
+ "params": 100610
+}

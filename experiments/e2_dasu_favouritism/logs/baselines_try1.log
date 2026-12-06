@@ -1,0 +1,6 @@
+population 1,024,079 train 492,850 val 94,264 test 436,965 feats 165
+LR C=0.01 val AP 0.1488
+LR C=0.1 val AP 0.1493
+LR C=1.0 val AP 0.1652
+LR C=10.0 val AP 0.1524
+LGBM 0 {'learning_rate': 0.05, 'num_leaves': 127, 'min_child_samples': 200, 'feature_fraction': 0.5, 'lambda_l2': 0.0, 'best_iter': 361, 'val_ap': 0.22045185664764683}

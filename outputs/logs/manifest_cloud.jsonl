@@ -1,0 +1,5 @@
+{"stage": "tune", "time": "2026-11-19T16:15:06", "python": "3.12.3", "event": "done", "args": ["cartelnet"], "seconds": 997.3}
+{"stage": "final", "time": "2026-11-19T16:29:26", "python": "3.12.3", "event": "done", "args": ["cartelnet_noident", "tabseq"], "seconds": 854.6}
+{"stage": "final", "time": "2026-11-19T16:37:36", "python": "3.12.3", "event": "done", "args": ["cartelnet"], "seconds": 1344.1}
+{"stage": "final", "time": "2026-11-19T16:42:24", "python": "3.12.3", "event": "done", "args": ["gnn"], "seconds": 739.6}
+{"stage": "final", "time": "2026-11-19T16:42:31", "python": "3.12.3", "event": "done", "args": ["seq"], "seconds": 755.0}

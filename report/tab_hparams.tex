@@ -1,0 +1,9 @@
+\begin{table}[H]\centering\scriptsize
+\caption{Selected hyper-parameters (random search on validation PR-AUC), parameter counts, best validation PR-AUC of the search, and refit epochs.}\label{tab:hparams}
+\resizebox{\linewidth}{!}{\begin{tabular}{lcccccccccc rcc}\toprule
+Model & hidden & $d_{seq}$ & seq L & heads & GNN L & dropout & lr & wd & batch & loss & params & val AP & epochs \\\midrule
+MLP & 128 & -- & -- & -- & -- & 0.3 & 4.1e-04 & 1e-02 & 1024 & bce & 45,569 & 0.0545 & 7 \\
+BidSeq Transformer & -- & 64 & 2 & 4 & -- & 0.1 & 2.0e-03 & 1e-03 & 256 & bce\_pw & 100,610 & 0.0414 & 3 \\
+Firm GNN & 256 & -- & -- & -- & 2 & 0.1 & 3.3e-04 & 1e-03 & 2048 & bce\_pw & 1,010,177 & 0.0542 & 2 \\
+CartelNet & 128 & 64 & 2 & 4 & 2 & 0.2 & 1.0e-03 & 1e-04 & 2048 & bce\_pw & 359,682 & 0.0556 & 4 \\
+\bottomrule\end{tabular}}\end{table}

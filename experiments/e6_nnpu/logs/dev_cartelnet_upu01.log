@@ -1,0 +1,7 @@
+/home/taras/e6/src/capstone/dl.py:41: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/Context.cpp:848.)
+  A = torch.sparse_coo_tensor(torch.from_numpy(np.stack([dst, src])).long(), torch.from_numpy(vals.astype(np.float32)),
+[17:57:10] cartelnet dev on cuda: train base rate 0.01190; cfg {"hidden": 128, "d_seq": 64, "seq_layers": 2, "heads": 4, "gnn_layers": 2, "conv": "rgcn", "dropout": 0.2, "lr": 0.001, "weight_decay": 0.0001, "batch_size": 2048, "loss": "bce_pw"}
+[18:04:34]   cartelnet upu:0.1    seed 0: val AP 0.0495 ep 7/11 (7.4 min, nn-active 0.00)
+[18:09:16]   cartelnet upu:0.1    seed 1: val AP 0.0499 ep 3/7 (4.69 min, nn-active 0.00)
+[18:14:38]   cartelnet upu:0.1    seed 2: val AP 0.0476 ep 4/8 (5.37 min, nn-active 0.00)
+[18:14:38] STAGE_DONE

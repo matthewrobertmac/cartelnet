@@ -1,0 +1,19 @@
+[16:56:03] tune lh_cartelnet on cuda
+/home/taras/cap/src/capstone/dl.py:41: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/Context.cpp:848.)
+  A = torch.sparse_coo_tensor(torch.from_numpy(np.stack([dst, src])).long(), torch.from_numpy(vals.astype(np.float32)),
+[W1119 16:56:59.374961061 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 929038336 bytes (free: 535625728, total: 15636037632).
+[17:00:13]   lh_cartelnet trial 0: C-td 0.7703 IBS 0.00686 ep 3/7 (4.1 min) {"hidden": 128, "d_seq": 64, "seq_layers": 2, "heads": 4, "gnn_layers": 2, "conv": "rgcn", "dropout": 0.2, "lr": 0.001, "weight_decay": 0.0001, "batch_size": 2048, "loss": "nll"}
+[17:02:29]   lh_cartelnet trial 1: C-td 0.7717 IBS 0.00687 ep 2/6 (2.3 min) {"hidden": 128, "d_seq": 64, "seq_layers": 2, "heads": 4, "gnn_layers": 2, "conv": "rgcn", "dropout": 0.3, "lr": 0.0005, "weight_decay": 0.0001, "batch_size": 2048, "loss": "nll"}
+[17:06:46]   lh_cartelnet trial 2: C-td 0.7674 IBS 0.00686 ep 2/6 (4.3 min) {"hidden": 128, "d_seq": 64, "seq_layers": 2, "heads": 4, "gnn_layers": 2, "conv": "rgcn", "dropout": 0.2, "lr": 0.0003, "weight_decay": 0.01, "batch_size": 2048, "loss": "nll"}
+[17:10:54]   lh_cartelnet trial 3: C-td 0.7666 IBS 0.00689 ep 2/6 (4.1 min) {"hidden": 128, "d_seq": 64, "seq_layers": 2, "heads": 4, "gnn_layers": 2, "conv": "rgcn", "dropout": 0.4, "lr": 0.001, "weight_decay": 0.001, "batch_size": 2048, "loss": "nll"}
+[17:10:59] final lh_cartelnet
+/home/taras/cap/src/capstone/dl.py:41: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/Context.cpp:848.)
+  A = torch.sparse_coo_tensor(torch.from_numpy(np.stack([dst, src])).long(), torch.from_numpy(vals.astype(np.float32)),
+[17:15:36]   dev seed 0: val C-td 0.7654 ep 3
+[17:17:10]   dev seed 1: val C-td 0.7657 ep 1
+[17:19:03]   dev seed 2: val C-td 0.7703 ep 2
+[17:20:19]   final seed 0 done (2 epochs)
+[17:21:28]   final seed 1 done (2 epochs)
+[17:22:37]   final seed 2 done (2 epochs)
+[17:22:37] final lh_cartelnet done in 11.6 min
+STAGE3_DONE

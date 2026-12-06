@@ -1,0 +1,12 @@
+/home/taras/e6/src/capstone/dl.py:41: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/Context.cpp:848.)
+  A = torch.sparse_coo_tensor(torch.from_numpy(np.stack([dst, src])).long(), torch.from_numpy(vals.astype(np.float32)),
+[17:44:14] cartelnet dev on cuda: train base rate 0.01190; cfg {"hidden": 128, "d_seq": 64, "seq_layers": 2, "heads": 4, "gnn_layers": 2, "conv": "rgcn", "dropout": 0.2, "lr": 0.001, "weight_decay": 0.0001, "batch_size": 2048, "loss": "bce_pw"}
+[W1119 17:44:56.296155818 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 375390208 bytes (free: 242024448, total: 15636037632).
+[W1119 17:52:21.213984417 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1031798784 bytes (free: 269287424, total: 15636037632).
+[17:52:22]   cartelnet nnpuw:0.5  seed 0: val AP 0.0496 ep 8/12 (8.13 min, nn-active 0.04)
+[17:58:07]   cartelnet nnpuw:0.5  seed 1: val AP 0.0447 ep 5/9 (5.76 min, nn-active 0.02)
+[18:01:31]   cartelnet nnpuw:0.5  seed 2: val AP 0.0431 ep 1/5 (3.39 min, nn-active 0.00)
+[18:08:55]   cartelnet nnpuw:1.0  seed 0: val AP 0.0510 ep 7/11 (7.4 min, nn-active 0.01)
+[18:14:48]   cartelnet nnpuw:1.0  seed 1: val AP 0.0462 ep 5/9 (5.88 min, nn-active 0.01)
+[18:16:22]   cartelnet nnpuw:1.0  seed 2: val AP 0.0427 ep 1/5 (1.57 min, nn-active 0.00)
+[18:16:22] STAGE_DONE

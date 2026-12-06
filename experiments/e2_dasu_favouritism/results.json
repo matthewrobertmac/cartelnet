@@ -1,0 +1,350 @@
+{
+ "experiment": "E2 buyer-supplier favouritism (DASU labels, heterogeneous GNN)",
+ "label": "tender (competitive procedure) has a DASU monitoring opened after its event date with violationOccurred",
+ "split": {
+  "train": "2019-2021",
+  "val": "2022",
+  "test": "2023-2024"
+ },
+ "test_counts": {
+  "n": 436965,
+  "positives": 12127,
+  "base_rate": 0.027752794846269153,
+  "n_buyers": 17789,
+  "monitored": 18894
+ },
+ "test": {
+  "hetero_gnn": {
+   "pr_auc": 0.10468849464455712,
+   "pr_auc_ci": [
+    0.09817717758017772,
+    0.11283580188292312
+   ],
+   "roc_auc": 0.7827208122773313,
+   "roc_auc_ci": [
+    0.7752570625726969,
+    0.7910466008879072
+   ],
+   "p@100": 0.34,
+   "p@500": 0.286,
+   "p@500_ci": [
+    0.232,
+    0.36504999999999993
+   ],
+   "p@1000": 0.276,
+   "p@1000_ci": [
+    0.222475,
+    0.323525
+   ],
+   "p@5000": 0.2002,
+   "recall@1%": 0.07429702317143563,
+   "recall@5%": 0.24325884390203678
+  },
+  "lightgbm": {
+   "pr_auc": 0.11436924069963333,
+   "pr_auc_ci": [
+    0.10870010376069923,
+    0.12178013912047526
+   ],
+   "roc_auc": 0.7796011023639182,
+   "roc_auc_ci": [
+    0.7721195337917862,
+    0.7878717058004817
+   ],
+   "p@100": 0.43,
+   "p@500": 0.374,
+   "p@500_ci": [
+    0.322,
+    0.412
+   ],
+   "p@1000": 0.341,
+   "p@1000_ci": [
+    0.311475,
+    0.372
+   ],
+   "p@5000": 0.234,
+   "recall@1%": 0.08666611692916633,
+   "recall@5%": 0.2515049064071906
+  },
+  "logistic_regression": {
+   "pr_auc": 0.09385596073881358,
+   "pr_auc_ci": [
+    0.08883580173155341,
+    0.10039673999464091
+   ],
+   "roc_auc": 0.7449924526802578,
+   "roc_auc_ci": [
+    0.7381966185417328,
+    0.7528646338307864
+   ],
+   "p@100": 0.33,
+   "p@500": 0.308,
+   "p@500_ci": [
+    0.264,
+    0.36
+   ],
+   "p@1000": 0.294,
+   "p@1000_ci": [
+    0.264,
+    0.329
+   ],
+   "p@5000": 0.21,
+   "recall@1%": 0.07850251504906407,
+   "recall@5%": 0.22709656139193535
+  },
+  "gnn_tender_own_features_only": {
+   "pr_auc": 0.10241028248165418,
+   "pr_auc_ci": [
+    0.09725863265033201,
+    0.10997172460919077
+   ],
+   "roc_auc": 0.7618459408956173,
+   "roc_auc_ci": [
+    0.753785665577631,
+    0.770214264083767
+   ],
+   "p@100": 0.53,
+   "p@500": 0.326,
+   "p@500_ci": [
+    0.27495,
+    0.37504999999999994
+   ],
+   "p@1000": 0.31,
+   "p@1000_ci": [
+    0.273,
+    0.3520499999999999
+   ],
+   "p@5000": 0.2142,
+   "recall@1%": 0.08064649130040406,
+   "recall@5%": 0.23171435639482146
+  },
+  "buyer_prior_dasu_violations": {
+   "pr_auc": 0.02783253212154104,
+   "pr_auc_ci": [
+    0.025332671820376046,
+    0.030985222592896346
+   ],
+   "roc_auc": 0.5165262417890922,
+   "roc_auc_ci": [
+    0.4989878332041415,
+    0.5335900045596635
+   ],
+   "p@100": 0.0,
+   "p@500": 0.01,
+   "p@500_ci": [
+    0.004,
+    0.019049999999999956
+   ],
+   "p@1000": 0.008,
+   "p@1000_ci": [
+    0.006,
+    0.028524999999999977
+   ],
+   "p@5000": 0.0122,
+   "recall@1%": 0.003958110002473819,
+   "recall@5%": 0.04139523377587202
+  },
+  "gnn_seeds_pr_auc": [
+   0.09666427180014805,
+   0.10704480380480581
+  ]
+ },
+ "val_pr_auc": {
+  "gnn": 0.2028808474137061,
+  "lgbm": 0.2222310635446492,
+  "lr": 0.16515278843139336,
+  "buyer_dasu_prior": 0.043625261435314304,
+  "gnn_own": 0.2112838094892696
+ },
+ "paired_delta_pr_auc": {
+  "gnn-lgbm": {
+   "delta": -0.009680746055076211,
+   "ci": [
+    -0.015287419317542386,
+    -0.003473298612775061
+   ],
+   "p_le_0": 0.998
+  },
+  "gnn-lr": {
+   "delta": 0.010832533905743541,
+   "ci": [
+    0.005297458590714938,
+    0.016434425197968477
+   ],
+   "p_le_0": 0.0
+  },
+  "lgbm-lr": {
+   "delta": 0.020513279960819752,
+   "ci": [
+    0.017338606048543915,
+    0.023988890316912558
+   ],
+   "p_le_0": 0.0
+  },
+  "gnn-gnn_own": {
+   "delta": 0.002278212162902943,
+   "ci": [
+    -0.0019789492153413635,
+    0.007813125645605656
+   ],
+   "p_le_0": 0.138
+  },
+  "lgbm-buyer_dasu_prior": {
+   "delta": 0.08653670857809229,
+   "ci": [
+    0.08118020629325737,
+    0.09277076953600295
+   ],
+   "p_le_0": 0.0
+  }
+ },
+ "secondary_violation_given_monitored": {
+  "gnn": {
+   "pr_auc": 0.6158485078274449,
+   "pr_auc_ci": [
+    0.6006646994060869,
+    0.6313493638533312
+   ],
+   "roc_auc": 0.44749898215902784
+  },
+  "lgbm": {
+   "pr_auc": 0.5945039857741448,
+   "pr_auc_ci": [
+    0.5783847356543634,
+    0.6115575403095623
+   ],
+   "roc_auc": 0.39076220316414106
+  },
+  "lr": {
+   "pr_auc": 0.6048921663789297,
+   "pr_auc_ci": [
+    0.5893470866190734,
+    0.6221220925855189
+   ],
+   "roc_auc": 0.43306296841750747
+  },
+  "lgbm_mon": {
+   "pr_auc": 0.8158044307676787,
+   "pr_auc_ci": [
+    0.8050311313722077,
+    0.8264386562980379
+   ],
+   "roc_auc": 0.7102396087396272
+  },
+  "buyer_dasu_prior": {
+   "pr_auc": 0.5567945209330949,
+   "pr_auc_ci": [
+    0.5315450251369628,
+    0.583317948390357
+   ],
+   "roc_auc": 0.3686384512736974
+  },
+  "n": 18894,
+  "base_rate": 0.6418439716312057
+ },
+ "buyer_level": {
+  "n_buyers": 7131,
+  "overall_rate": 0.026293701373112724,
+  "top_decile_lift": 3.196299828575263,
+  "top_decile_share_of_violations": 0.21896205677148045,
+  "top_decile_share_of_tenders": 0.06850485514967532,
+  "bottom_half_rate": 0.013174599171017563,
+  "top_decile_lift_ci": [
+   2.7737914247309052,
+   3.6249343604231425
+  ],
+  "spearman_gnn_vs_lgbm_buyer_rank": 0.8998693785632889
+ },
+ "violation_type_mix_top5pct": {
+  "flagged_positives": 2950,
+  "unflagged_positives": 9177,
+  "precision_top5pct": 0.13502380080556572,
+  "share_of_tenders_with_type": {
+   "other": {
+    "not_flagged": 0.484,
+    "flagged_top5": 0.5376,
+    "all_positives": 0.4971
+   },
+   "corruptionBiddingDocuments": {
+    "not_flagged": 0.4099,
+    "flagged_top5": 0.3492,
+    "all_positives": 0.3952
+   },
+   "corruptionAwarded": {
+    "not_flagged": 0.3987,
+    "flagged_top5": 0.3498,
+    "all_positives": 0.3868
+   },
+   "corruptionPublicDisclosure": {
+    "not_flagged": 0.0787,
+    "flagged_top5": 0.0698,
+    "all_positives": 0.0765
+   },
+   "corruptionCancelled": {
+    "not_flagged": 0.0604,
+    "flagged_top5": 0.0566,
+    "all_positives": 0.0595
+   },
+   "corruptionFailureDocuments": {
+    "not_flagged": 0.0441,
+    "flagged_top5": 0.04,
+    "all_positives": 0.0431
+   },
+   "documentsForm": {
+    "not_flagged": 0.0376,
+    "flagged_top5": 0.0166,
+    "all_positives": 0.0325
+   },
+   "corruptionContracting": {
+    "not_flagged": 0.0235,
+    "flagged_top5": 0.0254,
+    "all_positives": 0.024
+   },
+   "rejectionOfBidsNotByLaw": {
+    "not_flagged": 0.0161,
+    "flagged_top5": 0.0437,
+    "all_positives": 0.0228
+   },
+   "corruptionChanges": {
+    "not_flagged": 0.0112,
+    "flagged_top5": 0.0186,
+    "all_positives": 0.013
+   },
+   "corruptionDescription": {
+    "not_flagged": 0.0124,
+    "flagged_top5": 0.0071,
+    "all_positives": 0.0111
+   },
+   "corruptionConsideration": {
+    "not_flagged": 0.0101,
+    "flagged_top5": 0.0047,
+    "all_positives": 0.0088
+   }
+  }
+ },
+ "gnn_best_cfg": {
+  "hidden": 64,
+  "layers": 3,
+  "conv": "gat",
+  "dropout": 0.1,
+  "lr": 0.003,
+  "wd": 0.001,
+  "pos_weight": 1.0
+ },
+ "vm": {
+  "name": "dlcap-e2",
+  "machine_type": "a2-highgpu-1g",
+  "gpu": "1x NVIDIA A100 40GB",
+  "zone": "us-central1-b",
+  "note": "L4 stocked out in us-central1-a/b/c; duplicate A100 VM from a crashed gcloud call in us-central1-a deleted within ~3 min",
+  "deleted": true
+ },
+ "runtime_minutes": {
+  "vm_uptime": 66,
+  "gnn_job": 43.3,
+  "baselines_job": 7.0,
+  "build_job": 0.6,
+  "wall_clock_total": 100
+ },
+ "cost_estimate_usd": 4.5
+}

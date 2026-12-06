@@ -1,0 +1,9 @@
+{
+ "arch": "cartelnet",
+ "variant": "upu:0.1",
+ "pi": 0.11573993859545773,
+ "final_base_rate": 0.011573993859545773,
+ "epochs": 4,
+ "seeds": 3,
+ "minutes": 6.85
+}

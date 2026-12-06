@@ -1,0 +1,65 @@
+[
+ {
+  "id": "E2",
+  "name": "Buyer–supplier favouritism",
+  "unit": "Tender · DASU violation found (2023–24)",
+  "headline": "Hetero-GNN PR-AUC 0.105 beats LR (+0.011) but trails LightGBM 0.114 (−0.010). Top-decile buyers: 3.2× violation rate.",
+  "verdict": "Trees win; GNN > linear",
+  "gpu": "A100",
+  "cost": 4.5
+ },
+ {
+  "id": "E3",
+  "name": "Temporal graph network",
+  "unit": "Firm · AMCU sanction (2024 test)",
+  "headline": "TGN over 7.3M time-stamped co-bid events: 0.046 alone; 0.064 with static features, tying CartelNet and adding nothing over static features.",
+  "verdict": "No gain from the stream",
+  "gpu": "T4",
+  "cost": 0.8
+ },
+ {
+  "id": "E4",
+  "name": "Tender set-Transformer",
+  "unit": "Lot · ≥2 future co-defendants (2022–23)",
+  "headline": "0.037–0.045 vs LightGBM 0.044 (n.s.). Validation lead (0.18 vs 0.07) came from re-identifying cartels already seen in training.",
+  "verdict": "Memorises known cartels",
+  "gpu": "L4",
+  "cost": 1.3
+ },
+ {
+  "id": "E5",
+  "name": "Self-supervised pre-training",
+  "unit": "Firm · AMCU sanction (2024 test)",
+  "headline": "Masked-bid pre-training lifts the sequence-only model +0.007 [+0.003, +0.013] on test, and matches full-label performance with 10% of positives on validation. Inside CartelNet the gain (+0.005 with dev models) vanishes under refit (−0.001).",
+  "verdict": "Helps the sequence branch",
+  "gpu": "T4",
+  "cost": 1.7
+ },
+ {
+  "id": "E6",
+  "name": "Positive–unlabelled (nnPU)",
+  "unit": "Firm · AMCU sanction (2024 test)",
+  "headline": "MLP unchanged (−0.001); CartelNet worse (−0.014); PU-bagging LightGBM 0.090 ties LightGBM.",
+  "verdict": "PU does not help ranking",
+  "gpu": "T4",
+  "cost": 1.5
+ },
+ {
+  "id": "E7",
+  "name": "Time-to-sanction (survival)",
+  "unit": "Firm · quarters to sanction",
+  "headline": "Cox PH C-td 0.770 beats deep hazard nets (0.72–0.74); survival models' PR-AUC ≥ CartelNet (Cox 0.081).",
+  "verdict": "Cox beats deep hazards",
+  "gpu": "T4",
+  "cost": 0.5
+ },
+ {
+  "id": "E8",
+  "name": "Overcharge regression",
+  "unit": "628,841 lots won 2025–26",
+  "headline": "No robust price premium for flagged winners after buyer and market fixed effects (top 1%: +0.49% [−0.07, +1.13]).",
+  "verdict": "No economic premium found",
+  "gpu": "L4",
+  "cost": 0.9
+ }
+]

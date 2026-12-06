@@ -1,0 +1,1 @@
+us-west1-a g2-standard-8 nvidia-l4

@@ -1,0 +1,12 @@
+[16:29:56] === stage final ['seq'] ===
+[16:29:59] D2_bidseq_transformer: arch=seq ident=True cfg={"hidden": 128, "d_seq": 64, "seq_layers": 2, "heads": 4, "gnn_layers": 2, "conv": "rgcn", "dropout": 0.1, "lr": 0.002003364727036086, "weight_decay": 0.001, "batch_size": 256, "loss": "bce_pw"}
+[16:31:55]   dev seed 0: val AP 0.0395 (best epoch 2)
+[16:34:09]   dev seed 1: val AP 0.0391 (best epoch 3)
+[16:36:22]   dev seed 2: val AP 0.0396 (best epoch 3)
+[16:37:49]   final seed 0 done (3 epochs)
+[16:39:01]   final seed 1 done (3 epochs)
+[16:40:13]   final seed 2 done (3 epochs)
+[16:41:25]   final seed 3 done (3 epochs)
+[16:42:31]   final seed 4 done (3 epochs)
+[16:42:31] D2_bidseq_transformer done in 12.5 min
+[16:42:31] === final done in 755s ===

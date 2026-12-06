@@ -1,0 +1,90 @@
+{
+ "lh_tabseq": {
+  "trials": [
+   {
+    "trial": 0,
+    "cfg": {
+     "hidden": 128,
+     "d_seq": 64,
+     "seq_layers": 2,
+     "heads": 4,
+     "gnn_layers": 2,
+     "conv": "rgcn",
+     "dropout": 0.2,
+     "lr": 0.001,
+     "weight_decay": 0.0001,
+     "batch_size": 2048,
+     "loss": "nll"
+    },
+    "val_ctd": 0.7636863164865043,
+    "val_ibs": 0.006857492573784732,
+    "best_epoch": 1,
+    "epochs_run": 5,
+    "minutes": 0.6
+   },
+   {
+    "trial": 1,
+    "cfg": {
+     "hidden": 128,
+     "d_seq": 64,
+     "seq_layers": 2,
+     "heads": 4,
+     "gnn_layers": 2,
+     "conv": "rgcn",
+     "dropout": 0.3,
+     "lr": 0.0005,
+     "weight_decay": 0.0001,
+     "batch_size": 2048,
+     "loss": "nll"
+    },
+    "val_ctd": 0.7659607185346344,
+    "val_ibs": 0.006847103499302855,
+    "best_epoch": 2,
+    "epochs_run": 6,
+    "minutes": 0.7
+   },
+   {
+    "trial": 2,
+    "cfg": {
+     "hidden": 128,
+     "d_seq": 64,
+     "seq_layers": 2,
+     "heads": 4,
+     "gnn_layers": 2,
+     "conv": "rgcn",
+     "dropout": 0.2,
+     "lr": 0.002,
+     "weight_decay": 0.0001,
+     "batch_size": 2048,
+     "loss": "nll"
+    },
+    "val_ctd": 0.7591702718886508,
+    "val_ibs": 0.006882022245473554,
+    "best_epoch": 2,
+    "epochs_run": 6,
+    "minutes": 0.7
+   }
+  ],
+  "best": {
+   "trial": 1,
+   "cfg": {
+    "hidden": 128,
+    "d_seq": 64,
+    "seq_layers": 2,
+    "heads": 4,
+    "gnn_layers": 2,
+    "conv": "rgcn",
+    "dropout": 0.3,
+    "lr": 0.0005,
+    "weight_decay": 0.0001,
+    "batch_size": 2048,
+    "loss": "nll"
+   },
+   "val_ctd": 0.7659607185346344,
+   "val_ibs": 0.006847103499302855,
+   "best_epoch": 2,
+   "epochs_run": 6,
+   "minutes": 0.7
+  }
+ }
+}

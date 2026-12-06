@@ -1,0 +1,111 @@
+{
+ "lh_cartelnet": {
+  "trials": [
+   {
+    "trial": 0,
+    "cfg": {
+     "hidden": 128,
+     "d_seq": 64,
+     "seq_layers": 2,
+     "heads": 4,
+     "gnn_layers": 2,
+     "conv": "rgcn",
+     "dropout": 0.2,
+     "lr": 0.001,
+     "weight_decay": 0.0001,
+     "batch_size": 2048,
+     "loss": "nll"
+    },
+    "val_ctd": 0.7703283253717659,
+    "val_ibs": 0.006862940009298265,
+    "best_epoch": 3,
+    "epochs_run": 7,
+    "minutes": 4.1
+   },
+   {
+    "trial": 1,
+    "cfg": {
+     "hidden": 128,
+     "d_seq": 64,
+     "seq_layers": 2,
+     "heads": 4,
+     "gnn_layers": 2,
+     "conv": "rgcn",
+     "dropout": 0.3,
+     "lr": 0.0005,
+     "weight_decay": 0.0001,
+     "batch_size": 2048,
+     "loss": "nll"
+    },
+    "val_ctd": 0.771667595142146,
+    "val_ibs": 0.006869247898639839,
+    "best_epoch": 2,
+    "epochs_run": 6,
+    "minutes": 2.3
+   },
+   {
+    "trial": 2,
+    "cfg": {
+     "hidden": 128,
+     "d_seq": 64,
+     "seq_layers": 2,
+     "heads": 4,
+     "gnn_layers": 2,
+     "conv": "rgcn",
+     "dropout": 0.2,
+     "lr": 0.0003,
+     "weight_decay": 0.01,
+     "batch_size": 2048,
+     "loss": "nll"
+    },
+    "val_ctd": 0.7674425804026588,
+    "val_ibs": 0.006860178140166775,
+    "best_epoch": 2,
+    "epochs_run": 6,
+    "minutes": 4.3
+   },
+   {
+    "trial": 3,
+    "cfg": {
+     "hidden": 128,
+     "d_seq": 64,
+     "seq_layers": 2,
+     "heads": 4,
+     "gnn_layers": 2,
+     "conv": "rgcn",
+     "dropout": 0.4,
+     "lr": 0.001,
+     "weight_decay": 0.001,
+     "batch_size": 2048,
+     "loss": "nll"
+    },
+    "val_ctd": 0.7666152589846469,
+    "val_ibs": 0.00688709651699896,
+    "best_epoch": 2,
+    "epochs_run": 6,
+    "minutes": 4.1
+   }
+  ],
+  "best": {
+   "trial": 1,
+   "cfg": {
+    "hidden": 128,
+    "d_seq": 64,
+    "seq_layers": 2,
+    "heads": 4,
+    "gnn_layers": 2,
+    "conv": "rgcn",
+    "dropout": 0.3,
+    "lr": 0.0005,
+    "weight_decay": 0.0001,
+    "batch_size": 2048,
+    "loss": "nll"
+   },
+   "val_ctd": 0.771667595142146,
+   "val_ibs": 0.006869247898639839,
+   "best_epoch": 2,
+   "epochs_run": 6,
+   "minutes": 2.3
+  }
+ }
+}

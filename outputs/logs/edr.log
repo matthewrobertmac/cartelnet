@@ -1,0 +1,8 @@
+[15:42:23] === stage edr  ===
+[15:42:24] edr: keeping 132,366 codes
+[15:42:39]   500,000 records scanned, 7,880 kept
+[15:42:55]   1,000,000 records scanned, 30,206 kept
+[15:43:13]   1,500,000 records scanned, 82,583 kept
+[15:43:32]   2,000,000 records scanned, 135,509 kept
+[15:43:33] edr: 2,019,194 records; 129,829 firms named; 489,427 person-roles; 215,651 distinct persons
+[15:43:33] === edr done in 70s ===

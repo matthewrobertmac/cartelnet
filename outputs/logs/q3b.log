@@ -1,0 +1,12 @@
+[16:30:04] === stage final ['gnn'] ===
+[16:30:07] D3_firm_gnn: arch=gnn ident=True cfg={"hidden": 256, "d_seq": 64, "seq_layers": 2, "heads": 4, "gnn_layers": 2, "conv": "rgcn", "dropout": 0.1, "lr": 0.0003336436857414, "weight_decay": 0.001, "batch_size": 2048, "loss": "bce_pw"}
+[16:32:52]   dev seed 0: val AP 0.0500 (best epoch 2)
+[16:35:02]   dev seed 1: val AP 0.0503 (best epoch 1)
+[16:37:36]   dev seed 2: val AP 0.0527 (best epoch 2)
+[16:38:39]   final seed 0 done (2 epochs)
+[16:39:35]   final seed 1 done (2 epochs)
+[16:40:32]   final seed 2 done (2 epochs)
+[16:41:28]   final seed 3 done (2 epochs)
+[16:42:24]   final seed 4 done (2 epochs)
+[16:42:24] D3_firm_gnn done in 12.3 min
+[16:42:24] === final done in 740s ===

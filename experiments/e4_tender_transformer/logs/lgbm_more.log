@@ -1,0 +1,36 @@
+[100]	valid_0's average_precision: 0.0482509
+[200]	valid_0's average_precision: 0.0536765
+[300]	valid_0's average_precision: 0.0573699
+[400]	valid_0's average_precision: 0.06206
+[500]	valid_0's average_precision: 0.0647749
+[600]	valid_0's average_precision: 0.0653036
+[700]	valid_0's average_precision: 0.0664733
+[800]	valid_0's average_precision: 0.0679579
+[900]	valid_0's average_precision: 0.0688405
+[1000]	valid_0's average_precision: 0.0689423
+[17:39:00 +   171s] lgbm_more nl=127 mcs=200 lr=0.1 it=878 val AP=0.0693
+[100]	valid_0's average_precision: 0.0370162
+[200]	valid_0's average_precision: 0.0443214
+[300]	valid_0's average_precision: 0.0495356
+[400]	valid_0's average_precision: 0.052163
+[500]	valid_0's average_precision: 0.05444
+[600]	valid_0's average_precision: 0.0557827
+[700]	valid_0's average_precision: 0.0572596
+[800]	valid_0's average_precision: 0.0578304
+[900]	valid_0's average_precision: 0.0585684
+[1000]	valid_0's average_precision: 0.0589593
+[1100]	valid_0's average_precision: 0.0592168
+[1200]	valid_0's average_precision: 0.0598466
+[1300]	valid_0's average_precision: 0.06003
+[1400]	valid_0's average_precision: 0.0602386
+[1500]	valid_0's average_precision: 0.0606999
+[1600]	valid_0's average_precision: 0.0610526
+[1700]	valid_0's average_precision: 0.060875
+[1800]	valid_0's average_precision: 0.0609527
+[1900]	valid_0's average_precision: 0.0611199
+[2000]	valid_0's average_precision: 0.0612665
+[2100]	valid_0's average_precision: 0.0614199
+[2200]	valid_0's average_precision: 0.0612156
+[2300]	valid_0's average_precision: 0.0612059
+[17:46:52 +   644s] lgbm_more nl=255 mcs=100 lr=0.1 it=2155 val AP=0.0615
+[17:46:54 +   645s] lgbm_more done {'val_pr_auc': 0.06934092613113307, 'params': {'num_leaves': 127, 'min_child_samples': 200, 'lr': 0.1, 'iters': 878, 'val_pr_auc': 0.06934092613113307}, 'n_features': 144}

@@ -1,0 +1,11 @@
+/Users/taras/DeepLearning/cartel-capstone/.venv/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+device mps
+mlp prep 3 s
+/Users/taras/DeepLearning/cartel-capstone/src/capstone/dl.py:147: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /Users/runner/work/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:821.)
+  tot_loss += float(loss) * len(b)
+[09:48:44]     [mlp] ep  1 loss 0.3465 val AP 0.0513 AUC 0.747 (29.3s)
+[09:49:10]     [mlp] ep  2 loss 0.2888 val AP 0.0503 AUC 0.764 (25.8s)
+mlp {'epoch': 2, 'train_loss': 0.28877367813967425, 'lr': 0.0009912235670306775, 'sec': 25.8, 'val_ap': 0.05026232688825548, 'val_auc': 0.7635227899288297, 'val_loss': 0.0854991227388382}
+gnn prep 2 s

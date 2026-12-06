@@ -1,0 +1,5 @@
+family,ap,drop,model
+(none),0.045982816777018515,0.0,D2_bidseq_transformer
+Sequence: identity tokens zeroed,0.03910941533408149,0.006873401442937022,D2_bidseq_transformer
+Sequence: price tokens zeroed,0.044541414226636884,0.0014414025503816305,D2_bidseq_transformer
+Sequence: outcome tokens zeroed,0.04594799619933692,3.482057768159491e-05,D2_bidseq_transformer

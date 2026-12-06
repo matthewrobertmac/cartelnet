@@ -1,0 +1,46 @@
+\subsection{Screens and machine learning for bid rigging}
+Empirical cartel detection began with \emph{screens}: statistics of the bid distribution within a tender that collusion distorts.
+\citet{imhof2018} showed on Swiss road-construction tenders that a low coefficient of variation and a large gap between the
+two lowest bids (relative distance) flag cover bidding. \citet{huber2019} fed these tender-level screens to supervised
+learners (lasso, ensembles) and classified more than 80\% of tenders correctly. \citet{huber2022} found that such models transfer poorly across countries unless the
+screens are demeaned, and \citet{wallimann2023} computed screens on every 3–4-bid subgroup to catch \emph{incomplete} cartels.
+\citet{garciarodriguez2022} benchmarked eleven classifiers on cartel data from five countries, and \citet{fazekas2026} tested many screens
+on 78 cartels in 7 countries with random forests (77–91\% accuracy), concluding that no single screen generalises. A systematic review
+\citep{lyra2022} notes that supervised learning is most promising but labelled data are scarce. Closest to our setting, \citet{baranek2026} use
+Prozorro's multistage auctions: pairs that fail to undercut each other are 9\(\times\) more likely to be sanctioned by AMCU, the same regulator
+whose register we use as labels. On the network side, \citet{wachs2019} flagged cohesive, exclusive co-bidding communities in Georgian
+procurement without labels.
+
+\subsection{Deep learning for collusion, fraud and corruption}
+\textbf{Convolutional networks.} \citet{huber2023} turned each firm's pairwise bidding against rivals into an image and trained a CNN (about 90\%
+accuracy within Japanese and Swiss data). This is the first peer-reviewed deep cartel detector, and like ours it works at the firm level.
+\textbf{Graph neural networks.} \citet{gomes2024} trained GNNs on bid graphs from six countries and found that they beat MLPs, especially out of distribution.
+\citet{imhof2025} applied graph attention networks \citep{velickovic2018,brody2022} to tender graphs (80–90\% cross-market accuracy).
+In fraud detection more broadly, \citet{weber2019} released the Elliptic Bitcoin graph, where a random forest beat a GCN. CARE-GNN \citep{dou2020} learns
+relation-aware neighbour selection against camouflaged fraudsters, and PC-GNN \citep{liu2021pcgnn} addresses class imbalance by label-balanced sampling.
+\textbf{Transformers.} Self-attention \citep{vaswani2017} applied to sequences of tabular rows (TabBERT, \citealp{padhi2021}) is the standard
+pattern for transaction-sequence fraud. \citet{xu2024} pair a deep network with case-based reasoning for interpretable bid-rigging flags.
+
+\subsection{Which architectures work best for this kind of data?}
+The literature points three ways:
+\begin{enumerate}
+\item On \emph{tabular} data, gradient-boosted trees remain hard to beat \citep{grinsztajn2022}. Well-tuned MLPs and FT-Transformers close
+  part of the gap \citep{gorishniy2021}.
+\item On \emph{relational} data, message-passing GNNs (GCN, GraphSAGE, GAT, R-GCN; \citealp{kipf2017,hamilton2017,velickovic2018,schlichtkrull2018}) win when
+  the label depends on neighbours. Simple label propagation on top of a tabular model is a strong, cheap competitor \citep{huang2021}.
+\item On \emph{event sequences}, Transformers dominate.
+\end{enumerate}
+Hybrid models that fuse a tabular encoder with a GNN are the best-performing pattern for fraud graphs with rich node features.
+
+\subsection{How this project differs and extends prior work}
+\begin{enumerate}
+\item \textbf{Prospective prediction with external labels.} Almost all prior studies classify tenders in markets with \emph{known} cartels and report
+  accuracy at a 30–50\% collusion rate. We predict \emph{future} sanctions by an independent authority at realistic base rates (0.7–2.2\%),
+  and we report PR-AUC and precision@k \citep{saito2015}. The register is positive-unlabelled \citep{bekker2020} and enforcement-selected
+  \citep{lakkaraju2017}, and we say so.
+\item \textbf{Three views fused end-to-end.} No prior cartel model combines a sequence model over raw bids, a relational GNN over co-bidding
+  \emph{and} shared-identity links, and tabular screens. Identity evidence (shared contacts, byte-identical bid files) is new to the ML literature.
+\item \textbf{Honest benchmarking.} The tree benchmark is tuned as carefully as the networks, the test origin is locked, and comparisons are paired and
+  cluster-bootstrapped by cartel.
+\item \textbf{Scale.} Full population, 8.2 million bids, 2016–2026, including wartime procurement.
+\end{enumerate}

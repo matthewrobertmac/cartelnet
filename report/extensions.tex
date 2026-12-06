@@ -1,0 +1,46 @@
+\section{Extension experiments (E2–E8)}\label{sec:ext}
+Seven further experiments were designed before they were run (\texttt{experiments/EXPERIMENTS.md}) and executed in parallel, each on its own
+cloud GPU (L4, T4 or A100), under a \$25 cap, with automatic teardown. All used the same leakage rules and evaluated their test sets once. They extend
+the capstone and do not alter its pre-registered results. Each folder \texttt{experiments/eX\_*/} holds the code, a one-page README, \texttt{results.json} and figures.
+
+\begin{table}[H]\centering\footnotesize
+\caption{Extension experiments: headline test results (95\% bootstrap CIs; paired differences on the same test units).}\label{tab:ext}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{1.6cm}}
+\toprule
+Experiment & Task / unit & Headline & GPU, cost \\
+\midrule
+E2 Buyer–supplier favouritism & Tender flagged by the State Audit Service (DASU), 2023–24 test, base 2.8\% & Hetero-GNN PR-AUC 0.105 [0.098, 0.113] beats LR (+0.011) but trails LightGBM (0.114; \(-0.010\) [\(-0.015\), \(-0.003\)]). Top-decile buyers: 3.2\(\times\) violation rate & A100, \$4.5 \\
+E3 Temporal graph network & Firm, 2024 test (same as capstone) & TGN on 7.3M time-stamped co-bid events: 0.046; with static features 0.064, ties CartelNet (\(+0.001\)) and adds nothing over static features & T4, \$0.8 \\
+E4 Tender set-Transformer & Lot with \(\ge2\) future co-defendants, 2022–23 test, base 0.76\% & 0.037–0.045 vs LightGBM 0.044 (n.s.); the validation lead (0.18 vs 0.07) came from re-identifying cartels seen in training & L4, \$1.3 \\
+E5 Self-supervised pre-training & Firm, 2024 test & \ExtFiveRow & \ExtFiveCost \\
+E6 Positive–unlabelled (nnPU) & Firm, 2024 test & MLP unchanged (\(-0.001\)); CartelNet worse (\(-0.014\)); PU-bagging LightGBM 0.090, tied with LightGBM & T4, \$1.5 \\
+E7 Time-to-sanction & Firm, 7 quarters after 2024 & Cox PH C-td 0.770 beats deep hazard nets (0.72–0.74); all survival models' PR-AUC \(\ge\) CartelNet (Cox 0.081) & T4, \$0.5 \\
+E8 Overcharge & 628,841 lots won 2025–26 & No robust premium for flagged winners after buyer and market fixed effects (top 1\%: \(+0.49\%\) [\(-0.07\), \(+1.13\)]) & L4, \(<\)\$1 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{What the extensions add.}
+\begin{itemize}
+\item \textbf{The capstone's pattern repeats in every setting.} Tuned gradient-boosted trees match or beat the deep model on tenders
+  (E2, E4) and on firms (E6, E7). A Cox model beats deep hazard networks.
+\item \textbf{Validation-to-test shifts recur.} E2: validation PR-AUC 0.20 vs test 0.10. E4: a validation lead from memorised cartels.
+  E7: refit losses. Model selection across the war years is the hardest part of this problem.
+\item \textbf{Relational signal is real but modest.} The heterogeneous GNN beats logistic regression on DASU outcomes (E2), as the Firm GNN does on
+  sanctions. The temporal stream (E3) adds nothing beyond static three-year summaries.
+\item \textbf{Labels shape the task.} DASU models mostly learn which tenders get audited, not which audited tenders violate (E2). "Probability of collusion"
+  under PU learning depends on an unidentifiable label frequency (E6).
+\item \textbf{No independent economic validation yet.} Flagged firms do not win at robustly higher prices once markets are compared like for like (E8). The screen identifies
+  firms the regulator will sanction, which is not yet the same as firms that overcharge.
+\end{itemize}
+
+\begin{figure}[H]\centering
+\begin{subfigure}{0.49\linewidth}\includegraphics[width=\linewidth]{../experiments/e2_dasu_favouritism/figures/f3_buyer_deciles.png}\caption{E2: DASU violation rate by buyer risk decile}\end{subfigure}
+\begin{subfigure}{0.49\linewidth}\includegraphics[width=\linewidth]{../experiments/e3_temporal_gnn/figures/f4_paired_delta.png}\caption{E3: paired \(\Delta\) PR-AUC of the temporal model}\end{subfigure}
+\begin{subfigure}{0.49\linewidth}\includegraphics[width=\linewidth]{../experiments/e4_tender_transformer/figures/fig1_pr_curves_test.png}\caption{E4: tender-level PR curves}\end{subfigure}
+\begin{subfigure}{0.49\linewidth}\IfFileExists{../experiments/e5_ssl_pretraining/figures/fig3_test_pr_auc.png}{\includegraphics[width=\linewidth]{../experiments/e5_ssl_pretraining/figures/fig3_test_pr_auc.png}}{}\caption{E5: test PR-AUC, pre-trained vs scratch}\end{subfigure}
+\begin{subfigure}{0.49\linewidth}\includegraphics[width=\linewidth]{../experiments/e6_nnpu/figures/fig2_test_prauc.png}\caption{E6: PU objectives on test}\end{subfigure}
+\begin{subfigure}{0.49\linewidth}\includegraphics[width=\linewidth]{../experiments/e7_survival/figures/fig3_km_risk_groups_test.png}\caption{E7: cumulative sanction incidence by risk group}\end{subfigure}
+\begin{subfigure}{0.6\linewidth}\includegraphics[width=\linewidth]{../experiments/e8_overcharge/figures/fig1_dose_response.png}\caption{E8: price premium by risk decile}\end{subfigure}
+\caption{Key figure from each extension experiment.}\label{fig:ext}
+\end{figure}

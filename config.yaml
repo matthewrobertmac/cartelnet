@@ -1,0 +1,33 @@
+# Capstone: deep learning for prospective bid-rigging screening on Prozorro.
+# Every constant used by the pipeline lives here.
+seed: 20261119
+
+population:
+  date_min: "2016-01-01"
+  date_max_exclusive: "2026-09-22"   # latest AMCU register snapshot is 2026-09-21
+  currency: UAH
+  min_bids_in_window: 3              # firm enters the screened population
+  lookback_years: 3                  # features use the 3 years before the origin
+
+identity:
+  boilerplate_max_firms: 25          # identifier / file seen at > N firms = intermediary or template
+
+# Temporal split. Each origin T: features use data <= T, label = first AMCU bid-rigging
+# decision in (T, label_end]. Firms already sanctioned by T are removed from the population.
+# Label windows of the development split close on or before the validation origin, and all
+# label windows used for fitting close on or before the test origin (asserted in common.py).
+split:
+  train:      ["2018-12-31", "2019-12-31", "2020-12-31"]   # labels (T, T+2y]
+  val:        "2022-12-31"                                 # labels (2022-12-31, 2024-12-31]
+  final_fit:  ["2018-12-31", "2019-12-31", "2020-12-31", "2021-12-31", "2022-12-31"]
+  test:       "2024-12-31"                                 # labels (2024-12-31, 2026-09-21]; never seen before
+  test_label_end: "2026-09-21"
+  horizon_years: 2
+
+sequence:
+  max_len: 128                       # most recent bids per firm fed to the Transformer
+
+evaluation:
+  k_list: [50, 100, 250, 500, 1000]
+  bootstrap: 2000
+  audit_budgets: [0.005, 0.01, 0.02, 0.05, 0.10]

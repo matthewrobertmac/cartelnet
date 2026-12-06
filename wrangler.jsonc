@@ -1,0 +1,16 @@
+{
+  // Static website: the public dashboard and Network Lab, built by `python3 webapp/build_site.py` into ./site
+  // Deploy: npx wrangler@4 deploy
+  "$schema": "https://unpkg.com/wrangler@4.165.0/config-schema.json",
+  "name": "cartelnet",
+  "compatibility_date": "2026-11-18",
+  "assets": {
+    "directory": "./site",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    { "pattern": "cartelnet.org", "custom_domain": true },
+    { "pattern": "www.cartelnet.org", "custom_domain": true }
+  ],
+  "observability": { "enabled": true }
+}

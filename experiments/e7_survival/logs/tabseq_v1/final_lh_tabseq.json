@@ -1,0 +1,26 @@
+{
+ "lh_tabseq": {
+  "cfg": {
+   "hidden": 128,
+   "d_seq": 64,
+   "seq_layers": 2,
+   "heads": 4,
+   "gnn_layers": 2,
+   "conv": "rgcn",
+   "dropout": 0.3,
+   "lr": 0.0005,
+   "weight_decay": 0.0001,
+   "batch_size": 2048,
+   "loss": "nll"
+  },
+  "dev_best_epochs": [
+   2,
+   2
+  ],
+  "final_epochs": 2,
+  "n_dev": 2,
+  "n_final": 2,
+  "params": 146825,
+  "minutes": 3.6
+ }
+}

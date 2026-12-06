@@ -1,0 +1,18 @@
+[17:02:04] tune lh_tabseq on cuda
+[17:03:07]   lh_tabseq trial 0: C-td 0.7637 IBS 0.00686 ep 1/5 (1.0 min) {"hidden": 128, "d_seq": 64, "seq_layers": 2, "heads": 4, "gnn_layers": 2, "conv": "rgcn", "dropout": 0.2, "lr": 0.001, "weight_decay": 0.0001, "batch_size": 2048, "loss": "nll"}
+[17:04:14]   lh_tabseq trial 1: C-td 0.7660 IBS 0.00685 ep 2/6 (1.1 min) {"hidden": 128, "d_seq": 64, "seq_layers": 2, "heads": 4, "gnn_layers": 2, "conv": "rgcn", "dropout": 0.3, "lr": 0.0005, "weight_decay": 0.0001, "batch_size": 2048, "loss": "nll"}
+[17:05:21]   lh_tabseq trial 2: C-td 0.7592 IBS 0.00688 ep 2/6 (1.1 min) {"hidden": 128, "d_seq": 64, "seq_layers": 2, "heads": 4, "gnn_layers": 2, "conv": "rgcn", "dropout": 0.2, "lr": 0.002, "weight_decay": 0.0001, "batch_size": 2048, "loss": "nll"}
+[17:06:28]   lh_tabseq trial 3: C-td 0.7723 IBS 0.00688 ep 2/6 (1.1 min) {"hidden": 128, "d_seq": 64, "seq_layers": 2, "heads": 4, "gnn_layers": 2, "conv": "rgcn", "dropout": 0.1, "lr": 0.001, "weight_decay": 0.0001, "batch_size": 2048, "loss": "nll"}
+[17:07:35]   lh_tabseq trial 4: C-td 0.7637 IBS 0.00684 ep 2/6 (1.1 min) {"hidden": 128, "d_seq": 64, "seq_layers": 2, "heads": 4, "gnn_layers": 2, "conv": "rgcn", "dropout": 0.2, "lr": 0.0003, "weight_decay": 0.01, "batch_size": 2048, "loss": "nll"}
+[17:09:49]   lh_tabseq trial 5: C-td 0.7621 IBS 0.00691 ep 8/12 (2.2 min) {"hidden": 128, "d_seq": 64, "seq_layers": 2, "heads": 4, "gnn_layers": 2, "conv": "rgcn", "dropout": 0.4, "lr": 0.0005, "weight_decay": 0.001, "batch_size": 2048, "loss": "nll"}
+[17:11:00]   lh_tabseq trial 6: C-td 0.7663 IBS 0.00684 ep 2/6 (1.2 min) {"hidden": 128, "d_seq": 64, "seq_layers": 2, "heads": 4, "gnn_layers": 2, "conv": "rgcn", "dropout": 0.3, "lr": 0.0003, "weight_decay": 0.0001, "batch_size": 512, "loss": "nll"}
+[17:11:05] final lh_tabseq
+[W1119 17:12:11.566531732 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1031798784 bytes (free: 667746304, total: 15636037632).
+[17:12:11]   dev seed 0: val C-td 0.7633 ep 1
+[17:13:09]   dev seed 1: val C-td 0.7690 ep 1
+[17:14:18]   dev seed 2: val C-td 0.7606 ep 2
+[17:14:42]   final seed 0 done (1 epochs)
+[17:15:01]   final seed 1 done (1 epochs)
+[17:15:19]   final seed 2 done (1 epochs)
+[17:15:19] final lh_tabseq done in 4.2 min
+STAGE2B_DONE

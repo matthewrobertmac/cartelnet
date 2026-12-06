@@ -1,0 +1,4 @@
+{"n_events": 7318098, "n_nodes": 103615, "pretrain_events": 4917272, "dev": "cuda", "events": "data/events.npz", "out": "out", "tag": "C_lr3e-4_B2000", "M": 100, "K": 10, "B": 2000, "epochs": 3, "lr": 0.001, "max_sec": 1000000000.0, "limit": 0, "sup": "", "sup_steps": 40, "sup_w": 1.0, "load": "out/C_lr3e-4_B2000/model_ep5.pt", "track": "data/track.npy", "time": "17:40:50"}
+/home/taras/e3/tgn.py:282: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  months = [str(np.datetime64(m, "D") - 1) for m in np.arange("2016-02", "2025-01", dtype="datetime64[M]")]
+{"loaded": "out/C_lr3e-4_B2000/model_ep5.pt", "snapshot_origins": ["2018-12-31", "2019-12-31", "2020-12-31", "2021-12-31", "2022-12-31", "2024-12-31"], "time": "17:41:03"}

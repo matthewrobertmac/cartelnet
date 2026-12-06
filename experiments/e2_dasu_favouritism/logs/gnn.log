@@ -1,0 +1,14 @@
+[   0.1m] tenders 2,377,613  train 492,850 val 94,264 test 436,965  feats 165
+[   0.2m] graph on GPU: edges 34,774,194  mem 2.8 GB
+[   8.9m] search 0 {'hidden': 64, 'layers': 3, 'conv': 'gat', 'dropout': 0.1, 'lr': 0.003, 'wd': 0.001, 'pos_weight': 1.0} val AP 0.2065 (8.7 min, peak 29.1 GB)
+[  12.2m] search 1 {'hidden': 96, 'layers': 2, 'conv': 'sage', 'dropout': 0.3, 'lr': 0.01, 'wd': 0.001, 'pos_weight': 3.0} val AP 0.1929 (3.3 min, peak 29.1 GB)
+[W1119 17:19:53.489554767 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2646605824 bytes (free: 755433472, total: 42404806656).
+[W1119 17:19:53.489860054 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2646605824 bytes (free: 755433472, total: 42404806656).
+[  12.2m] search 2 {'hidden': 96, 'layers': 3, 'conv': 'gat', 'dropout': 0.1, 'lr': 0.01, 'wd': 0.0001, 'pos_weight': 3.0} val AP nan (0.0 min, peak 38.6 GB)
+[  16.1m] search 3 {'hidden': 64, 'layers': 2, 'conv': 'gat', 'dropout': 0.3, 'lr': 0.01, 'wd': 0.0001, 'pos_weight': 3.0} val AP 0.1961 (3.9 min, peak 38.6 GB)
+[  16.1m] best {'hidden': 64, 'layers': 3, 'conv': 'gat', 'dropout': 0.1, 'lr': 0.003, 'wd': 0.001, 'pos_weight': 1.0}
+[  26.0m] final seed 1 val 0.1917 test 0.0967
+[  34.0m] final seed 2 val 0.2010 test 0.1070
+[  43.1m] ablation tender-own features only: val 0.2113
+[  43.3m] attributions {'base_val_ap': 0.19168544193012413, 'relation_drop': {'bids': 0.02178539522761916, 'runs': 0.020643355082473086, 'hist_s': 0.0020726038654630685, 'hist_b': 0.012754027225658188, 'won_from': 0.009166483017151061, 'won_by': 0.024603651435061297, 'all_history(hist_s,hist_b,won_from,won_by)': 0.028158602943346434}, 'feature_group_perm': {'tender': 0.1455326942906376, 'buyer_history': 0.034808078943022486, 'buyer_dasu_history': 0.01213498881342126, 'supplier_history': 0.038534694949811155, 'supplier_dasu_history': 0.02732306272629126, 'buyer_supplier_pair': 0.010021891241625974, 'categoricals(method,cpv,region)': 0.06841105828051029}}
+[  43.3m] done

@@ -1,0 +1,2 @@
+[17:03:13 +   282s] lgbm_full nl=15 mcs=50 it=850 val AP=0.0219
+[17:08:17 +   587s] lgbm_full nl=15 mcs=400 it=916 val AP=0.0239

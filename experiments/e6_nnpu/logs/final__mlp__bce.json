@@ -1,0 +1,9 @@
+{
+ "arch": "mlp",
+ "variant": "bce",
+ "pi": null,
+ "final_base_rate": 0.011573993859545773,
+ "epochs": 8,
+ "seeds": 5,
+ "minutes": 1.82
+}

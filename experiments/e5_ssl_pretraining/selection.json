@@ -1,0 +1,42 @@
+{
+ "seq": {
+  "scratch": {
+   "lr": 0.001,
+   "freeze": 0,
+   "val_ap_mean": 0.038630157599788856,
+   "epochs": 6
+  },
+  "pre": {
+   "lr": 0.0003,
+   "freeze": 2,
+   "val_ap_mean": 0.043139138051397435,
+   "epochs": 4
+  },
+  "strict": {
+   "lr": 0.0003,
+   "freeze": 2,
+   "val_ap_mean": 0.043139138051397435,
+   "epochs": 4
+  }
+ },
+ "cartelnet": {
+  "scratch": {
+   "lr": 0.001,
+   "freeze": 0,
+   "val_ap_mean": 0.052523695133308394,
+   "epochs": 3
+  },
+  "pre": {
+   "lr": 0.001,
+   "freeze": 2,
+   "val_ap_mean": 0.05421812671819568,
+   "epochs": 3
+  },
+  "strict": {
+   "lr": 0.001,
+   "freeze": 2,
+   "val_ap_mean": 0.05421812671819568,
+   "epochs": 3
+  }
+ }
+}

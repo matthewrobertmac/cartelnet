@@ -1,0 +1,8 @@
+/home/taras/e6/src/capstone/dl.py:41: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/Context.cpp:848.)
+  A = torch.sparse_coo_tensor(torch.from_numpy(np.stack([dst, src])).long(), torch.from_numpy(vals.astype(np.float32)),
+[17:21:49] cartelnet final refit on cuda: final-panel base rate 0.01157
+[W1119 17:29:11.639865370 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 387973120 bytes (free: 227344384, total: 15636037632).
+[17:29:11]   cartelnet nnpu:0.5 final seed 0 done (6 epochs)
+[17:36:32]   cartelnet nnpu:0.5 final seed 1 done (6 epochs)
+[17:43:53]   cartelnet nnpu:0.5 final seed 2 done (6 epochs)
+stopped after 3 seeds (time budget)

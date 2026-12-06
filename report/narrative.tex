@@ -1,0 +1,111 @@
+\input{narrative_static.tex}
+
+\newcommand{\AbstractResult}{On the locked test, every learned model beats random screening (base rate 2.2\%) by 2–4\(\times\). The best model is the
+\emph{tuned LightGBM benchmark} (PR-AUC 0.089, 4.0\(\times\) random; 74 later-sanctioned firms among its top 408). The best deep model is the
+relational \emph{Firm GNN} (0.077, 3.5\(\times\)). It significantly beats both logistic regression (\(+0.014\), Holm \(p<0.001\)) and the
+same network without the graph, the MLP (\(+0.009\), \(p=0.005\)). It also finds the most future-sanctioned firms at a 5\% audit budget (216 of 911).
+The pre-registered primary comparison, fused CartelNet vs logistic regression, is \emph{not} supported (\(-0.001\), 95\% CI \([-0.008, +0.006]\)),
+although CartelNet led on validation. A post-hoc diagnostic traces most of the gap to refitting the networks for a fixed number of epochs on
+the larger 2018–2022 panel. The same networks trained only on 2018–2020 score 0.079–0.093 on the test, level with LightGBM. Our conclusion is that
+\emph{relational} deep learning adds real signal over a linear benchmark, but tuned gradient-boosted trees remain the more robust choice under
+the distribution shift of wartime procurement.}
+
+\newcommand{\BenchmarkText}{%
+\paragraph{Benchmark performance.} On the locked test, logistic regression reaches PR-AUC 0.063 (2.8\(\times\) random) and LightGBM 0.089
+(4.0\(\times\)). LightGBM beats logistic regression by \(+0.026\) [\(+0.012\), \(+0.043\)]. Activity alone reaches 0.052 (2.3\(\times\)): much of
+what any model captures is ``large, frequent bidders get investigated''. The model-free red-flag index and naive Bayes reach only 0.045. On
+validation, LightGBM's PR-AUC was flat between about 25 and 300 trees (Section~\ref{fig:F17_tuning}), a first sign of temporal drift.}
+
+\newcommand{\TrainingText}{%
+\paragraph{What tuning found.} Validation PR-AUC was flat across most of each search space (Figure~\ref{fig:F17_tuning}). The fused CartelNet
+reached the highest validation score (0.0556), followed by the MLP (0.0545), the GNN (0.0542) and the sequence-only Transformer (0.0414).
+Learning rate mattered little within \(2\cdot10^{-4}\)–\(3\cdot10^{-3}\). Positive-weighted BCE was chosen most often. The most striking pattern is
+in Figure~\ref{fig:F16_training_curves}: validation PR-AUC peaks after 1–7 epochs while training loss keeps falling. The relation between
+features and future sanctions learned on 2018–2020 drifts by 2022, and early stopping acts as the main regulariser. Three development seeds
+per model agree closely on validation (s.d.\ \(\le 0.002\)).}
+
+\newcommand{\ResultsText}{%
+\paragraph{Reading the results.}
+\begin{itemize}
+\item \textbf{All models beat chance} by 2–4\(\times\) in PR-AUC and 3–8\(\times\) in precision among the top 1\%. A shortlist of 408 firms (1\%)
+  contains 74 future-sanctioned firms with LightGBM, 63 with the Firm GNN, 53 with CartelNet and 47 with logistic regression, against 9 by
+  chance (Figure~\ref{fig:F25_audit_budget}).
+\item \textbf{Graph learning helps.} The Firm GNN, which is the MLP plus relational message passing over co-bidding and identity links, beats the MLP by
+  \(+0.009\) PR-AUC [\(+0.004\), \(+0.014\)], Holm \(p=0.005\), and beats logistic regression by \(+0.014\) [\(+0.007\), \(+0.022\)]. It has the highest recall at
+  a 5\% budget (23.7\%).
+\item \textbf{Raw bid sequences alone are weak.} The BidSeq Transformer (0.050) is below activity-only logistic regression. Without hand-crafted
+  screens, 128 bids per firm do not carry enough signal to learn from 2,000 positives. Inside CartelNet the sequence branch adds little
+  (CartelNet vs CartelNet\(-\)graph: \(+0.004\)).
+\item \textbf{Identity evidence matters.} Removing it lowers CartelNet by \(0.006\) and LightGBM by \(0.010\), and costs most at the top of the list
+  (CartelNet P@250 drops from 0.124 to 0.076).
+\item \textbf{The validation winner did not win the test.} CartelNet and the ensemble ranked first and second on validation (lift 3.9\(\times\) and 4.1\(\times\)) but fell to
+  2.8\(\times\) and 3.4\(\times\) on test (Figure~\ref{fig:F23_val_vs_test}). Model selection on one origin does not transfer reliably across the war years.
+\end{itemize}}
+
+\newcommand{\ComplexityText}{%
+By the protocol's pre-specified decision rule (Section~\ref{fig:F22_paired_differences} and \texttt{PROTOCOL.md}), deep learning is
+justified only if CartelNet beats logistic regression \emph{and} is within 0.005 of LightGBM. Neither condition holds: \(-0.001\) vs logistic
+regression and \(-0.026\) vs LightGBM. The validation-weighted ensemble (70\% CartelNet) also falls below LightGBM alone (\(-0.013\)).
+\textbf{For deployment we would therefore recommend the gradient-boosted tree}, which is cheaper (CPU minutes vs GPU training), more robust to the drift and best
+at the top of the list.
+
+Two qualifications keep the deep-learning result from being a simple null:
+\begin{enumerate}
+\item \textbf{The relational inductive bias is real.} The same network gains significantly when it can pass messages over the co-bidding and
+  identity graph (GNN vs MLP). The GNN is the best of all models at a 5\% audit budget.
+\item \textbf{The refit, not the architecture, cost the networks most of their test performance.} This is a post-hoc diagnostic, not a
+  pre-registered result (Figure~\ref{fig:F36_refit_effect}). Trained only on 2018–2020 and early-stopped on 2022, the MLP and GNN score 0.093 on the 2024 test and CartelNet 0.079, level with LightGBM (0.094 for its dev model). Refitting with a fixed epoch budget on the larger 2018–2022 panel, which adds the war-disrupted 2021–22 origins and 1.8\(\times\) more steps per epoch, cost the networks 0.016–0.024 PR-AUC but the trees only 0.005.
+\end{enumerate}
+A better protocol for networks would refit with a held-out early-stopping origin, or keep the development model. That is a lesson about deploying deep models under
+drift, not about their capacity.}
+
+\newcommand{\ErrorText}{%
+\paragraph{Where the models fail.}
+\begin{itemize}
+\item \textbf{Most future-sanctioned firms (845 of 911) already have some identity link at the origin.} Within that large group lift is only 2.6–3.7\(\times\), so identity links are too common
+  to separate on their own. For the 66 unlinked positives, activity alone ranks well. These firms are small, and size, not conduct, separates them.
+\item \textbf{By firm size,} every model does best among the smallest firms (lift up to 4.9\(\times\)) and worst among the largest (1.4–2.8\(\times\)). False alarms are
+  concentrated among large, frequent bidders, the exposure confound.
+\item \textbf{By case size,} LightGBM catches 38\% of firms in 3+-firm cases at a 5\% budget, against 17\% for CartelNet. Multi-firm rings leave denser
+  tabular traces that the trees exploit.
+\item \textbf{By AMCU office,} recall at a 5\% budget ranges from 13\% (North, South-East) to 41–47\% (the central TAK board). Enforcement style
+  shapes what is learnable.
+\item \textbf{Calibration:} after Platt scaling on validation, all models predict a mean risk of 1.3–1.6\% against a test base rate of 2.2\%. The label window and
+  enforcement intensity differ between origins, so probabilities must be re-calibrated per period (Brier skill is small for all models).
+\item \textbf{Seeds:} the Firm GNN's five refit seeds range from 0.064 to 0.082 on test (s.d.\ 0.008). A single seed would have been misleading,
+  which is why every reported deep model averages its seeds.
+\end{itemize}}
+
+\newcommand{\InterpretText}{%
+\paragraph{Interpretation.}
+\begin{itemize}
+\item \textbf{LightGBM's SHAP values} rank the value a firm has won and its typical lot size first, then co-bidding PageRank, the number of
+  identity-linked lots, recurring partners and identical files in the same tender (Figure~\ref{fig:F29_shap_lightgbm}). Classic price screens rank low; on
+  Prozorro, reverse auctions compress bids.
+\item \textbf{CartelNet's permutation importance} (one refit seed, test PR-AUC 0.055; Figure~\ref{fig:F30_cartelnet_importance}) gives the same ordering. Permuting the tabular
+  identity-link features costs the most (\(-0.010\)), then the hand-crafted graph statistics (\(-0.007\)) and activity (\(-0.006\)).
+\item \textbf{The fused model barely uses its learned branches.} Removing any learned graph relation, or zeroing any group of sequence tokens, changes test PR-AUC by at most 0.0014. The joint loss is
+  satisfied by the easiest, tabular branch, and the GNN and Transformer branches are left under-used. A known failure mode of late fusion, sometimes called \emph{modality laziness}, is that one branch dominates.
+  This is consistent with the standalone Firm GNN, which must rely on its graph and outperforms CartelNet on test.
+\item \textbf{Integrated gradients, attention and embeddings.} The integrated-gradient attributions, the Transformer's attention pooling and the t-SNE of the penultimate layer
+  (Figures~\ref{fig:F31_integrated_gradients}–\ref{fig:F34_tsne_embeddings}) are reported for completeness. In the t-SNE, later-sanctioned firms concentrate in one region but
+  overlap heavily with large active bidders, which is the exposure confound again.
+\end{itemize}
+Remedies for the next iteration: branch dropout or auxiliary per-branch losses during fusion training, and pre-training of the sequence branch (extension E5).}
+
+\newcommand{\TakeawayText}{%
+\begin{enumerate}
+\item \textbf{The task is learnable.} With only past procurement records, a model's top 1\% contains 5–8\(\times\) more future-sanctioned firms than
+  random selection. That is a useful shortlist for an authority that cannot investigate 40,000 suppliers.
+\item \textbf{For tabular screens, tuned gradient-boosted trees win} and are more robust to drift. Deep learning must be justified
+  against them, not only against logistic regression.
+\item \textbf{The graph is where deep learning earns its place.} Relational message passing over co-bidding and identity links significantly improves
+  the same network and gives the best recall at broader budgets.
+\item \textbf{Locking the test origin mattered.} The validation winner did not win the test. Without the lock, the 2022 validation result would have overstated
+  the fused model.
+\item \textbf{Real-world use:} risk scores are leads, not findings. The web app turns them into an investigator's tool, with an audit-budget simulator,
+  a network explorer with today's (2026) scores, and case replays, while firm identities stay protected.
+\end{enumerate}}
+
+\newcommand{\ExtFiveRow}{Masked-bid pre-training (372k sequences) lifts the sequence-only model by \(+0.007\) [\(+0.003\), \(+0.013\)] and matches full-label performance with 10\% of positives (validation); inside CartelNet \(+0.005\) with dev models, \(-0.001\) after refit}
+\newcommand{\ExtFiveCost}{T4, \$1.7}

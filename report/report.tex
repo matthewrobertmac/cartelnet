@@ -1,0 +1,349 @@
+\documentclass[11pt]{article}
+% ---------- page and type ----------
+\usepackage[a4paper,top=1.05in,bottom=1.05in,left=1.12in,right=1.12in,headheight=14pt,headsep=22pt,footskip=30pt]{geometry}
+\usepackage{amsmath}
+\usepackage[math-style=TeX]{unicode-math}
+\setmainfont{STIX Two Text}
+\setmathfont{STIX Two Math}
+\setsansfont{Helvetica Neue}[BoldFont={Helvetica Neue Bold}]
+\usepackage[protrusion=true,expansion=false]{microtype}
+\linespread{1.07}
+\usepackage{graphicx,booktabs,tabularx,array,xcolor,caption,subcaption,enumitem,float,longtable,etoolbox,titlesec,fancyhdr,tikz}
+\usetikzlibrary{positioning,calc}
+\usepackage[numbers,sort&compress]{natbib}
+% ---------- palette (matches the figures and the web app) ----------
+\definecolor{ink}{HTML}{0F1726}
+\definecolor{ink2}{HTML}{47546A}
+\definecolor{muted}{HTML}{7A869A}
+\definecolor{cnblue}{HTML}{2A78D6}
+\definecolor{navy}{HTML}{0B1220}
+\definecolor{panel}{HTML}{EEF3FA}
+\definecolor{rule}{HTML}{C9D3E1}
+\definecolor{orange}{HTML}{EB6834}
+\usepackage[colorlinks=true,linkcolor={cnblue!80!black},citecolor={cnblue!80!black},urlcolor={cnblue!80!black},pdftitle={CartelNet: Deep Learning to Flag Future Bid-Rigging Cartels},pdfauthor={Matthew MacFarlane}]{hyperref}
+\color{ink}
+% ---------- headings: sans, numbers in the accent colour, a hairline under sections ----------
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\color{cnblue}\thesection}{0.75em}{}[\vspace{3pt}{\color{rule}\titlerule[0.7pt]}]
+\titleformat{\subsection}{\sffamily\large\bfseries\color{ink}}{\color{cnblue}\thesubsection}{0.7em}{}
+\titleformat{\subsubsection}{\sffamily\normalsize\bfseries\color{ink2}}{\thesubsubsection}{0.6em}{}
+\titleformat{\paragraph}[runin]{\sffamily\normalsize\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{2.2ex plus .5ex}{1.3ex}
+\titlespacing*{\subsection}{0pt}{1.8ex plus .4ex}{.8ex}
+% ---------- running header and footer ----------
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\sffamily\footnotesize\color{cnblue}\textbf{CartelNet}\color{muted}\enspace·\enspace Flagging future bid-rigging cartels in Ukraine}
+\fancyhead[R]{\sffamily\footnotesize\color{muted}\nouppercase{\leftmark}}
+\fancyfoot[C]{\sffamily\footnotesize\color{muted}\thepage}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\enspace #1}{}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\sffamily\footnotesize\color{muted}\thepage}}
+% ---------- captions, tables, lists ----------
+\captionsetup{font={small,sf},labelfont={bf,color=cnblue},labelsep=period,justification=raggedright,singlelinecheck=false,skip=6pt}
+\captionsetup[table]{position=top}
+\AtBeginEnvironment{tabular}{\sffamily}
+\AtBeginEnvironment{tabularx}{\sffamily}
+\AtBeginEnvironment{longtable}{\sffamily}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.12}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.4em}
+\setlist[itemize]{label={\color{cnblue}\textbullet}}
+\setlength{\parskip}{0pt}
+\setlength{\abovecaptionskip}{6pt}
+\setcounter{tocdepth}{2}
+% keep headings with their text: break before a heading if less than this space is left on the page
+\newcommand{\condbreak}[1]{\par\vspace{0pt plus #1}\penalty-200\vspace{0pt plus -#1}}
+\newif\ifcnjustsec
+\let\cnoldsection\section\renewcommand{\section}{\condbreak{.26\textheight}\global\cnjustsectrue\cnoldsection}
+\let\cnoldsubsection\subsection\renewcommand{\subsection}{\ifcnjustsec\global\cnjustsecfalse\else\condbreak{.14\textheight}\fi\cnoldsubsection}
+\AtBeginEnvironment{itemize}{\global\cnjustsecfalse}\AtBeginEnvironment{figure}{\global\cnjustsecfalse}
+\graphicspath{{../outputs/figures/}}
+\input{numbers.tex}
+\input{keyfacts.tex}
+\input{narrative.tex}
+% figures float to the best place instead of leaving half-empty pages
+\newcommand{\fig}[3][0.95]{\begin{figure}[!htbp]\centering\IfFileExists{../outputs/figures/#2.pdf}{\includegraphics[width=#1\linewidth]{#2}}{\fbox{\parbox{0.6\linewidth}{\centering figure \detokenize{#2} pending}}}\caption{#3}\label{fig:#2}\end{figure}}
+\renewcommand{\topfraction}{.85}\renewcommand{\bottomfraction}{.7}\renewcommand{\textfraction}{.12}\renewcommand{\floatpagefraction}{.75}
+\setcounter{topnumber}{3}\setcounter{totalnumber}{4}
+% a tinted panel for key messages
+\newcommand{\keybox}[2]{\par\medskip\noindent\begin{tikzpicture}
+  \node[fill=panel,inner xsep=14pt,inner ysep=11pt,text width=\linewidth-28pt,rounded corners=2pt,font=\small] (b) {{\sffamily\bfseries\color{cnblue}\MakeUppercase{#1}}\par\smallskip\color{ink}#2};
+  \fill[cnblue] (b.north west) rectangle ([xshift=3pt]b.south west);
+\end{tikzpicture}\par\medskip}
+
+\begin{document}
+% =================================================================== cover
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[navy] (current page.north west) rectangle ([yshift=-0.52\paperheight]current page.north east);
+  % a faint co-bidding network in the corner of the cover
+  \begin{scope}[shift={([xshift=-5.6cm,yshift=-10.6cm]current page.north east)},opacity=.6,scale=1.15]
+    \coordinate (n1) at (0,0); \coordinate (n2) at (1.4,1.1); \coordinate (n3) at (2.6,0.2); \coordinate (n4) at (1.2,-1.2);
+    \coordinate (n5) at (3.6,1.4); \coordinate (n6) at (3.9,-0.9); \coordinate (n7) at (2.4,2.3); \coordinate (n8) at (0.2,1.9);
+    \foreach \u/\v in {n1/n2,n2/n3,n1/n4,n3/n4,n2/n7,n3/n5,n3/n6,n5/n7,n8/n2,n8/n1,n5/n6}{\draw[white!55!navy,line width=.7pt] (\u)--(\v);}
+    \draw[orange,line width=1.4pt] (n2)--(n3); \draw[orange,line width=1.4pt] (n3)--(n5);
+    \foreach \n/\r/\c in {n1/.13/white,n2/.2/orange,n3/.24/orange,n4/.11/white,n5/.17/orange,n6/.1/white,n7/.12/white,n8/.09/white}{\fill[\c] (\n) circle (\r);}
+  \end{scope}
+  \node[anchor=north west,text width=0.70\paperwidth,align=left] at ([xshift=1.12in,yshift=-2.05in]current page.north west) {%
+    {\sffamily\footnotesize\bfseries\color{cnblue!70!white}\addfontfeature{LetterSpace=12}GRADUATE DEEP LEARNING · CAPSTONE PROJECT}\par\vspace{18pt}
+    {\sffamily\fontsize{34}{38}\selectfont\bfseries\color{white}CartelNet}\par\vspace{10pt}
+    {\fontsize{19}{25}\selectfont\color{white!88!navy}Deep learning to flag future bid-rigging cartels in Ukraine's public procurement}\par\vspace{26pt}
+    {\sffamily\small\color{white!70!navy}Matthew MacFarlane\enspace·\enspace November 2026}};
+  \node[anchor=north west,inner sep=0pt] at ([xshift=1.12in,yshift=-0.52\paperheight-0.55in]current page.north west) {%
+\begin{tabular*}{\dimexpr\paperwidth-2.24in\relax}{@{}l@{\extracolsep{\fill}}l@{\extracolsep{\fill}}l@{\extracolsep{\fill}}l@{}}
+{\sffamily\fontsize{24}{26}\selectfont\bfseries\color{ink}\NBidsM M} & {\sffamily\fontsize{24}{26}\selectfont\bfseries\color{ink}\TestN} & {\sffamily\fontsize{24}{26}\selectfont\bfseries\color{ink}\KBestLift×} & {\sffamily\fontsize{24}{26}\selectfont\bfseries\color{orange}\KTopHits\,/\,\KTopAudits}\\[2pt]
+{\sffamily\scriptsize\color{ink2}\parbox[t]{3.3cm}{competitive bids parsed\\from raw Prozorro records}} & {\sffamily\scriptsize\color{ink2}\parbox[t]{3.3cm}{suppliers ranked on a\\locked 2024 test}} & {\sffamily\scriptsize\color{ink2}\parbox[t]{3.3cm}{\KBestModel{} ranking quality\\over random screening}} & {\sffamily\scriptsize\color{ink2}\parbox[t]{3.6cm}{later-sanctioned firms in the\\top 1\%, vs \KTopRandom{} by chance}}
+\end{tabular*}};
+  \node[anchor=north west,text width=\dimexpr\paperwidth-2.24in\relax,inner sep=0pt] at ([xshift=1.12in,yshift=-0.52\paperheight-1.75in]current page.north west) {%
+    {\color{rule}\rule{\linewidth}{0.6pt}}\par\vspace{14pt}
+    {\fontsize{14}{20}\selectfont\itshape\color{ink2}Can a deep network read a supplier's procurement record and predict that Ukraine's antimonopoly regulator will sanction it for bid rigging, before the regulator acts?}};
+\end{tikzpicture}
+
+\vfill
+{\sffamily\scriptsize\color{muted}\noindent Data: Prozorro OCDS (2016–2026), AMCU bid-rigging register (data.gov.ua), Unified State Register (EDR).\\
+Interactive companion: \href{https://cartelnet.org}{\color{cnblue}cartelnet.org}\enspace·\enspace Risk scores are statistical leads for investigation, not findings of wrongdoing.}
+\end{titlepage}
+
+% =================================================================== abstract + key findings
+\thispagestyle{plain}
+\begin{center}{\sffamily\small\bfseries\color{cnblue}\addfontfeature{LetterSpace=10}ABSTRACT}\end{center}
+\vspace{-4pt}
+{\small
+\noindent Bid rigging inflates public procurement prices, and antitrust authorities find only a fraction of cartels.
+We ask whether a deep network can read a firm's procurement record and predict that Ukraine's Antimonopoly Committee (AMCU)
+will sanction it for bid rigging in the future. We build the dataset ourselves from the raw records of
+\NBidsM{} million competitive bids on Prozorro (2016–2026, extracted from 28.8 million raw OCDS tender documents in Snowflake), and
+merge every weekly snapshot of AMCU's bid-rigging register from data.gov.ua as an external, dated label. Each firm is seen three ways: a vector of
+\NFeatures{} screens, the sequence of its last 128 bids, and its position in a graph of co-bidding and shared-identity links. We train an
+MLP, a Transformer over bid sequences, a relational graph neural network and \textbf{CartelNet}, which fuses all three end-to-end. We compare them with
+logistic regression, naive Bayes, a red-flag index, a random forest and LightGBM under a strict temporal split. Model selection uses a 2022 validation origin, and a locked 2024 test origin
+(\TestN{} firms, \TestPos{} later sanctioned, base rate \TestBase) is evaluated once.
+\AbstractResult\par}
+\keybox{Key findings}{%
+\begin{itemize}[leftmargin=1.2em,itemsep=3pt,topsep=2pt]
+\item \textbf{The task is learnable.} Every model beats random screening on the locked 2024 test; \KBestModel{} ranks best (PR-AUC \KBestAP, \KBestLift$\times$ the base rate) and its top 1\% holds \KTopHits{} future-sanctioned firms against \KTopRandom{} expected by chance.
+\item \textbf{The graph is where deep learning earns its place.} The relational Firm GNN (\KGnnAP) beats the same network without the graph by \KGnnDelta{} PR-AUC (Holm $p=\KGnnP$).
+\item \textbf{Complexity is only partly justified.} The pre-registered comparison, fused CartelNet (\KCnAP) against logistic regression (\KLrAP), is a tie ({\KCnDelta}).
+\item \textbf{It is not just size.} \KSizeShare{} of top-1\% flags are among the largest firms, yet ranking within same-size groups still finds cases at \KWithinSize$\times$ random; geography adds almost nothing, and links between firms predict sanctions best.
+\end{itemize}}
+{\sffamily\small\renewcommand{\contentsname}{\color{ink}Contents}\tableofcontents}
+
+\newpage
+
+%=====================================================================
+\section{Problem and motivation}
+Public procurement is about 12\% of GDP in OECD economies, and cartels typically overcharge by 15–25\%. In Ukraine, every
+competitive public tender has run through the Prozorro e-procurement system since 2016. Its data are public at the bid level, which makes it one of the
+richest procurement datasets in the world. The competition authority (AMCU) issues hundreds of bid-rigging decisions a year, but it
+investigates reactively, after complaints or tips. The real-world problem is \emph{prioritisation}: with a fixed number of
+investigators, which of the \(\sim\)\,\TestN{} active suppliers should be examined first?
+
+We frame this as \textbf{supervised binary classification at the firm level}. Using only information available at an origin date \(T\),
+we predict whether the firm will be named in an AMCU bid-rigging decision dated after \(T\). We judge the output as a ranking, because an agency
+acts on the top of the list. The headline metric is therefore PR-AUC (average precision), with precision@k and recall at a
+fixed audit budget. Accuracy and ROC-AUC are misleading at a 1–2\% base rate \citep{saito2015}.
+
+\paragraph{Why deep learning?} Classic cartel screens are hand-crafted summary statistics of bid distributions \citep{imhof2018,huber2019}.
+Collusion is also \emph{relational}: cartel members bid together, rotate wins, and sometimes share e-mails, phones or even
+byte-identical bid documents. It is \emph{sequential} too: patterns of losing by a hair, then winning, unfold over time. Graph neural networks
+and Transformers are built to learn from exactly these structures without hand-crafting each statistic.
+
+%=====================================================================
+\section{Data and prediction problem setup}
+\subsection{Data acquisition (built from raw sources, not downloaded)}
+\begin{itemize}
+\item \textbf{Prozorro bids.} 28.8 million raw OCDS JSON tender records in Snowflake, flattened server-side with read-only SQL into
+  \NLotsM{} million lots and \NBidsM{} million bids in 16 competitive procedure types. Bid-level fields include prices (\texttt{lotValues}),
+  award decisions (won / disqualified), procedure, CPV product class and buyer region.
+\item \textbf{Identity evidence.} Bidders' e-mail, phone, contact person and street address were normalised and SHA-256-hashed
+  \emph{inside} Snowflake with a secret salt. No personal data left the warehouse, and only hash equality is used. MD5 hashes of the uploaded bid documents give
+  \emph{identical-file} links, both across tenders and inside the same tender. Files the buyer itself published (templates) are removed.
+\item \textbf{Labels.} All 264 weekly snapshots of AMCU's register of bid-rigging decisions (data.gov.ua, 2021–2026). Each covers a
+  rolling three-year window, so their union reaches back to 2018. Decision numbers were normalised, 46 spellings of the issuing body were mapped to 9 offices,
+  and date typos were resolved, giving \NDecisions{} decisions naming \NSanctionedFirms{} distinct firms.
+\end{itemize}
+\fig{F01_data_volume}{Data volume. Bids per year by procedure type. The 2022 dip is the full-scale invasion.}
+\fig{F02_label_timeline}{Ground truth. Firms named in AMCU bid-rigging decisions by year, with the label windows of the temporal split.}
+
+\subsection{Prediction problem and temporal split}
+For an origin date \(T\), a firm enters the \emph{screened population} if it placed at least 3 bids in the three years up to \(T\)
+and had \emph{not} already been sanctioned by \(T\). Firms already known to the regulator are not new information. Its label is
+\(y=1\) if its first AMCU decision falls in \((T, T_{\text{end}}]\). All inputs use only data dated \(\le T\). A bid is dated by its tender's
+deadline, when the bids become public, and an identity link by the later of the two firms' first use of the identifier.
+
+The rubric asks for a train/validation/test split (no cross-validation). Because the task is forecasting, the split is \emph{temporal} (Figure~\ref{fig:F03_split_design}):
+\begin{itemize}
+\item \textbf{Train:} origins 2018, 2019, 2020 (labels within two years; \TrainN{} firm-years, \TrainPos{} positives).
+\item \textbf{Validation:} origin 2022-12-31, labels 2023–2024 (\ValN{} firms, \ValPos{} positives). Used for early stopping, all
+      hyper-parameter search, the ensemble weight and calibration.
+\item \textbf{Final fit:} the selected settings are refit on origins 2018–2022 (\FinalN{} firm-years).
+\item \textbf{Locked test:} origin 2024-12-31, labels January 2025 to September 2026 (\TestN{} firms, \TestPos{} positives in \TestCases{}
+      cases). This origin was \emph{never evaluated} in any earlier version of this research. The test score files were SHA-256-hashed before
+      the labels were read, and the evaluation protocol (\texttt{PROTOCOL.md}) was hashed before any model was trained.
+\end{itemize}
+Every label window used for selection closes on or before the validation origin, and every label window used for fitting closes on or
+before the test origin. Both conditions are asserted in code, so there is no label leakage across the split.
+\fig{F03_split_design}{The temporal split. Grey: the three-year window each model sees. Colour: the window in which a first sanction makes the firm positive.}
+
+\subsection{Preprocessing}
+\begin{itemize}
+\item \textbf{Cleaning.} Re-submissions are de-duplicated (the last bid per firm and lot is kept). Implausible prices (\(<5\%\) or \(>300\%\) of
+  the estimate) are set to missing. Identifiers that are not 8-digit company or 10-digit sole-trader codes are dropped.
+\item \textbf{Boilerplate filter.} An identifier or file used by more than 25 firms is an intermediary (e-procurement broker,
+  accountant) or a template, not evidence of a shared owner.
+\item \textbf{Tabular features (\NFeatures{}).} Five families: activity/size (20), Imhof–Huber price screens (15), award-outcome screens (8),
+  identity links (9), and hand-crafted graph statistics (16). They are transformed by signed \(\log(1+|x|)\), median imputation \emph{plus a missing-indicator column}
+  (missingness is structural, Figure~\ref{fig:F09_missingness}), standardisation and clipping at \(\pm 6\). All of these are fitted on the training panel only.
+\item \textbf{Sequences.} The firm's last 128 bids (median \SeqMedian{}; only \SeqTrunc{} of firms are truncated). Each bid is a token with 24
+  numeric features (relative price, rank, outcome, lot-level screens, identity flags, recency) and three categorical ids
+  (procedure, CPV division, buyer region) that are \emph{embedded}.
+\item \textbf{Graphs.} Five typed, weighted relations per origin: co-bidding (\(\ge 2\) shared lots) weighted by the number of shared lots;
+  co-bidding weighted by the share the \emph{neighbour} won (rotation and cover bidding); shared contact; reused file; and identical file in
+  the same tender. Each relation becomes a row-normalised sparse adjacency matrix.
+\item \textbf{Imbalance.} Positives are 0.7–2.2\% of firms. We do not resample, because that would distort ranking calibration. Instead the loss is tuned:
+  plain BCE, BCE with \(\sqrt{\text{neg}/\text{pos}}\) positive weight, or focal loss \citep{lin2017}.
+\end{itemize}
+
+\paragraph{Data-quality corrections relative to the earlier research pipeline.} Rebuilding everything surfaced issues that we fixed
+(Table~\ref{tab:fixes}). The most consequential: the \emph{timing screens} (bids placed within minutes of a rival) are an artefact. Before 2023 the bid
+timestamp is a last-modified time (Figure~\ref{fig:F05_timing_artefact}), so they were removed.
+\fig[0.75]{F05_timing_artefact}{Why timing screens were dropped: the share of bids within 10 minutes of a rival collapses when the timestamp's meaning changes.}
+
+\input{tab_fixes.tex}
+
+\subsection{Exploratory data analysis}
+\fig[0.8]{F04_class_imbalance}{Class imbalance: the target is rare at every origin.}
+\fig{F07_feature_distributions}{Later-sanctioned firms differ in size, connectivity and losing patterns (training panel).}
+\fig[0.85]{F06_univariate_auc}{Univariate signal: network position (co-bid PageRank, recurring partners) and activity separate best on their own (AUC $\approx$ 0.66–0.70); identity counts are weaker alone because most firms share some file or contact.}
+\fig[0.8]{F10_identity_prevalence}{Identity evidence is far more common among future cartelists.}
+\fig[0.75]{F13_lot_cv_screen}{The classic Imhof coefficient-of-variation screen separates only mildly at lot level.}
+\fig{F11_graph_and_sequence_stats}{Heavy-tailed co-bidding and identity graphs, and the sequence-length distribution.}
+\fig[0.8]{F12_cartel_ego_network}{An anonymised later-sanctioned case and its neighbourhood at the validation origin.}
+\fig[0.62]{F14_case_sizes}{Most AMCU cases name two firms.}
+\fig[0.85]{F08_feature_correlation}{Spearman correlations of the tabular features.}
+\fig[0.7]{F09_missingness}{Structural missingness, handled with indicator columns.}
+\EDAtext
+
+%=====================================================================
+\section{Literature review}
+\input{litreview.tex}
+
+%=====================================================================
+\section{Benchmark models}
+Following the rubric, traditional models set the performance floor. All follow the same protocol as the deep models: fit on train, select on
+validation, refit on 2018–2022, and score the test once.
+\begin{itemize}
+\item \textbf{B0 Activity-only logistic regression} (20 size/activity features). Large, frequent bidders are more exposed to scrutiny. Any model that
+  merely learns ``big firms get investigated'' should not beat this.
+\item \textbf{B1 Logistic regression} on all \NFeatures{} features, L2-penalised with class-balanced weights and \(C\) tuned on validation. This is \emph{the}
+  required traditional benchmark and the pre-registered comparator.
+\item \textbf{B2 Gaussian naive Bayes} and \textbf{B3 a red-flag index}: the mean percentile of 32 screens, with each screen's direction set on
+  training data. This is what an agency can do with no model at all.
+\item \textbf{B4 Random forest} (400 trees) and \textbf{B5 LightGBM}, a 16-point grid with long-patience early stopping on validation, refit with 5 seeds.
+  Gradient-boosted trees are the state of the art for tabular data \citep{grinsztajn2022}, so they are the bar a deep model must clear to justify itself.
+\end{itemize}
+\BenchmarkText
+
+%=====================================================================
+\section{Deep learning model development}
+\subsection{Architectures and justification}
+\fig{F15_architecture}{CartelNet: three encoders, one per view of the firm, fused late and trained end-to-end.}
+\begin{description}
+\item[D1 MLP.] Two blocks of Linear–LayerNorm–GELU–Dropout over the tabular vector. This is the deep counterpart of logistic regression, following the
+  well-tuned-MLP baseline of \citet{gorishniy2021}.
+\item[D2 BidSeq Transformer.] Each of the last 128 bids is a token: a linear projection of 24 numeric features plus learned embeddings of procedure,
+  CPV division, buyer region and recency position. A pre-LayerNorm Transformer encoder \citep{vaswani2017} lets every bid attend to every other.
+  For example, it can relate a narrow loss in one tender to a win by the same rival later. Attention pooling with a learned query gives a firm vector, and
+  its weights show which bids mattered. This follows Transformers over sequences of tabular rows used in fraud detection \citep{padhi2021}.
+  It sees \emph{only raw bids}, with no hand-crafted screens.
+\item[D3 Firm GNN.] A relational graph convolutional network \citep{schlichtkrull2018,kipf2017}. Node inputs are the MLP encoding of the tabular
+  vector, and each layer is \(h \leftarrow \mathrm{LN}\bigl(h + \mathrm{Dropout}(\mathrm{GELU}(W_0h + \sum_r W_r \hat{A}_r h))\bigr)\) with a separate weight
+  matrix for each of the five relations. Relation-specific weights matter because sharing a phone number and co-bidding in 40 lots are different kinds of evidence
+  \citep{dou2020}. The model is inductive: it is trained on the 2018–2020 graphs and applied to new graphs of 2022 and 2024 \citep{hamilton2017}.
+\item[D4 CartelNet.] The tabular encoder, the relational GNN and the BidSeq Transformer, concatenated and passed to an MLP head. All parts are trained
+  jointly with one loss.
+\end{description}
+\paragraph{Design decision: R-GCN instead of graph attention.} The first implementation used edge-attributed GATv2 layers \citep{brody2022}.
+On Apple-silicon and in profiling, one GATv2 forward–backward pass over a 60k-node, 1.4M-edge origin graph took 3.7\,s, against 0.03\,s for a sparse
+relational convolution, and full-graph propagation is needed at every step. Encoding edge attributes as relation \emph{weights} (shared lots,
+partner win share, kind of identity link) keeps the edge information at 1/100 of the cost.
+
+\subsection{Training procedure}
+\begin{itemize}
+\item \textbf{Loss:} binary cross-entropy, BCE with a \(\sqrt{\text{neg}/\text{pos}}\) positive weight, or focal loss (\(\gamma=2\)), chosen by tuning.
+\item \textbf{Metric for selection:} validation PR-AUC, evaluated every epoch. Validation ROC-AUC and loss are logged.
+\item \textbf{Optimiser:} AdamW \citep{loshchilov2019} with linear warm-up for half an epoch, cosine decay to 5\% of peak, and gradient clipping at 1.0.
+\item \textbf{Batching:} mini-batches of target firms from one origin graph at a time. Graph models run full-graph message passing at every step
+  and read out the batch rows (batch 2,048–4,096). The Transformer uses \emph{length-bucketed} batches, which cut padding and made epochs \(3.8\times\) faster.
+\item \textbf{Regularisation:} dropout (0.1–0.4) in every block and attention, weight decay (\(10^{-5}\)–\(10^{-2}\)), LayerNorm, and early stopping
+  (patience 4 epochs, maximum 25) with the best-validation state restored.
+\item \textbf{Hyper-parameter tuning:} random search on validation PR-AUC. Trial 0 is a hand-set default, and the space covers width, depth,
+  heads, dropout, learning rate (log-uniform \(2\cdot10^{-4}\)–\(3\cdot10^{-3}\)), weight decay, batch size and loss. Trials: \TuneTrials.
+\item \textbf{Seeds:} each selected model is trained with 3 development seeds (train \(\to\) validation) and refit with 5 seeds on 2018–2022 for the
+  number of epochs selected on validation. The reported model averages the seeds' logits.
+\item \textbf{Compute:} tuning and training ran on an NVIDIA L4 GPU (Google Cloud); data building, baselines and evaluation ran locally.
+\end{itemize}
+\fig{F17_tuning}{Hyper-parameter search: every trial's best validation PR-AUC, and sensitivity to the learning rate.}
+\fig{F16_training_curves}{Training curves of the selected configurations (3 development seeds each).}
+\input{tab_hparams.tex}
+\TrainingText
+
+\subsection{Results: benchmark vs.\ deep learning}
+\input{tab_results.tex}
+\fig[0.9]{F18_leaderboard_test}{Locked-test leaderboard with 95\% cartel-clustered bootstrap intervals.}
+\fig{F19_pr_roc_curves}{Precision–recall and ROC curves on the locked test.}
+\fig[0.85]{F20_precision_at_k}{Precision of the top-\(k\) list.}
+\fig[0.75]{F21_cumulative_gains}{Cumulative gains: share of future-sanctioned firms reached by screening the riskiest \(x\%\).}
+\fig[0.9]{F22_paired_differences}{Paired cluster-bootstrap differences in test PR-AUC (Holm-adjusted \(p\)).}
+\ResultsText
+
+\subsection{Is the added complexity justified?}
+\ComplexityText
+
+%=====================================================================
+\section{Error analysis and interpretation}
+\fig{F25_audit_budget}{Audit-budget view: later-sanctioned firms found per number of inspections.}
+\fig[0.6]{F28_confusion_matrix}{Confusion matrix at a 5\% audit budget (CartelNet).}
+\fig{F27_subgroups}{Where the models work and where they are blind: by firm size, prior identity links, case size and AMCU office.}
+\fig{F26_calibration}{Calibration on the test origin (development models, Platt-scaled on validation).}
+\fig[0.8]{F23_val_vs_test}{Validation vs.\ test lift: does the model ranking generalise to a new period?}
+\fig{F24_seed_spread}{Seed-to-seed variability of the deep models.}
+\fig[0.8]{F36_refit_effect}{Refitting on recent data.}
+\ErrorText
+
+\subsection{What the models learned}
+\fig{F29_shap_lightgbm}{LightGBM SHAP: global importance and direction of effects.}
+\fig[0.8]{F30_cartelnet_importance}{CartelNet: drop in test PR-AUC when each kind of evidence is destroyed.}
+\fig[0.8]{F31_integrated_gradients}{CartelNet integrated-gradient attributions over the 3,000 highest-risk test firms \citep{sundararajan2017}.}
+\fig[0.8]{F32_attention}{Transformer attention: which bids in a firm's history receive weight.}
+\fig[0.9]{F33_attention_examples}{Attention over the bid histories of three top-ranked, later-sanctioned firms (anonymised).}
+\fig{F34_tsne_embeddings}{t-SNE of CartelNet's penultimate representation.}
+\fig[0.8]{F35_lr_odds_ratios}{Benchmark logistic regression: odds ratios per standard deviation.}
+\InterpretText
+
+%=====================================================================
+\input{drivers.tex}
+\input{extensions.tex}
+
+\section{Limitations and future work}
+\LimitationsText
+
+\section{Key takeaways and real-world relevance}
+\TakeawayText
+
+\section*{Reproducibility, ethics and AI-assistance statement}
+All stages run from one command (\texttt{python -m capstone build eda baselines tune final evaluate explain figures}). Every constant is in
+\texttt{config.yaml}, and every figure has its source CSV in \texttt{outputs/tables}. The run manifest records input and output hashes, and the evaluation
+protocol and test-lock hashes are in \texttt{outputs/logs}. Risk scores are \emph{leads for investigation, not findings of wrongdoing}. No firm is named
+in this report, and firm-level lists are not published. Code was developed with the assistance of an AI coding assistant (Claude); all design choices,
+results and interpretations were reviewed by the author.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\appendix
+\section{Validation-origin results}
+\input{tab_results_val.tex}
+\section{Full test metrics}
+\input{tab_results_full.tex}
+\end{document}

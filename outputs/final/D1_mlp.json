@@ -1,0 +1,31 @@
+{
+ "arch": "mlp",
+ "cfg": {
+  "hidden": 128,
+  "d_seq": 64,
+  "seq_layers": 2,
+  "heads": 4,
+  "gnn_layers": 2,
+  "conv": "rgcn",
+  "dropout": 0.3,
+  "lr": 0.0004099028504674289,
+  "weight_decay": 0.01,
+  "batch_size": 1024,
+  "loss": "bce"
+ },
+ "use_ident": true,
+ "n_features": 68,
+ "dev_best_epochs": [
+  7,
+  8,
+  7
+ ],
+ "final_epochs": 7,
+ "dev_val_ap_per_seed": [
+  0.0542908607678942,
+  0.053382837710470823,
+  0.05326317173969004
+ ],
+ "minutes": 2.7,
+ "params": 45569
+}

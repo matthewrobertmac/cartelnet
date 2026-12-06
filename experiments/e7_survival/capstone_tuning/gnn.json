@@ -1,0 +1,20 @@
+{
+ "best_cfg": {
+  "hidden": 256,
+  "d_seq": 64,
+  "seq_layers": 2,
+  "heads": 4,
+  "gnn_layers": 2,
+  "conv": "rgcn",
+  "dropout": 0.1,
+  "lr": 0.0003336436857414,
+  "weight_decay": 0.001,
+  "batch_size": 2048,
+  "loss": "bce_pw"
+ },
+ "best_val_ap": 0.0541838770417579,
+ "best_trial": 4,
+ "best_epoch": 2,
+ "trials": 6,
+ "note": "capped at 6 trials (time budget)"
+}

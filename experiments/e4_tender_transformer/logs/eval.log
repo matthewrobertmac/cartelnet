@@ -1,0 +1,13 @@
+val {'settx': 0.1802, 'settx_nobias': 0.1467, 'settx_bidonly': 0.0062, 'lgbm_full': 0.0693, 'lgbm_screens': 0.0038, 'logreg_full': 0.0183, 'logreg_screens': 0.0035}
+test {'settx': 0.0371, 'settx_nobias': 0.0448, 'settx_bidonly': 0.0127, 'lgbm_full': 0.044, 'lgbm_screens': 0.0118, 'logreg_full': 0.0131, 'logreg_screens': 0.0189}
+boot 0
+boot 100
+boot 200
+boot 300
+boot 400
+boot 500
+boot 600
+boot 700
+boot 800
+boot 900
+eval done

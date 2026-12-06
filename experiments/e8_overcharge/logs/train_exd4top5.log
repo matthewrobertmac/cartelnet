@@ -1,0 +1,174 @@
+[    1.4s] excluding lots won by 1991 firms from fitting: 243766 lots
+[    4.5s] cpv2 levels 47
+[    6.1s] category levels 4
+[    7.7s] buyer_kind levels 8
+[    9.3s] size_band levels 20
+[   11.2s] buyer_region levels 133
+[   12.4s] cpv3 levels 283
+[   14.1s] year levels 9
+[   15.3s] cpv5 levels 1896
+[   16.6s] nbid_cat levels 8
+[   18.2s] month levels 12
+[   19.4s] cpv4 levels 928
+[   20.6s] method levels 6
+[   20.8s] rows {'tag': 'exd4top5', 'n_dev': 1927320, 'n_hold2024': 381295, 'n_full': 2264557, 'n_oos': 628841, 'device': 'cuda', 'models': {}}
+[   25.8s]   seed 100 ep 1 {'epoch': 1, 'train_mse': 0.05002577464003218, 'val_mse': 0.04596328362822533}
+[   28.2s]   seed 100 ep 2 {'epoch': 2, 'train_mse': 0.04570567715666653, 'val_mse': 0.045493002980947495}
+[   30.6s]   seed 100 ep 3 {'epoch': 3, 'train_mse': 0.04483494516347274, 'val_mse': 0.046070463955402374}
+[   33.1s]   seed 100 ep 4 {'epoch': 4, 'train_mse': 0.04418761930878711, 'val_mse': 0.045580536127090454}
+[   35.5s]   seed 100 ep 5 {'epoch': 5, 'train_mse': 0.04367914970973394, 'val_mse': 0.046054717153310776}
+[   38.0s]   seed 100 ep 6 {'epoch': 6, 'train_mse': 0.043139328103805316, 'val_mse': 0.046125251799821854}
+[   40.4s]   seed 100 ep 7 {'epoch': 7, 'train_mse': 0.042662954921026126, 'val_mse': 0.045807190239429474}
+[   42.9s]   seed 100 ep 8 {'epoch': 8, 'train_mse': 0.04215550200239641, 'val_mse': 0.0455130860209465}
+[   45.3s]   seed 100 ep 9 {'epoch': 9, 'train_mse': 0.041689316163845136, 'val_mse': 0.04578346759080887}
+[   47.7s]   seed 100 ep 10 {'epoch': 10, 'train_mse': 0.04119041184164013, 'val_mse': 0.045899879187345505}
+[   50.2s]   seed 100 ep 11 {'epoch': 11, 'train_mse': 0.04082663770754783, 'val_mse': 0.04599076509475708}
+[   52.6s]   seed 100 ep 12 {'epoch': 12, 'train_mse': 0.04058156838470902, 'val_mse': 0.04621879756450653}
+[   55.3s]   seed 101 ep 1 {'epoch': 1, 'train_mse': 0.051518210939783274, 'val_mse': 0.04700164124369621}
+[   57.8s]   seed 101 ep 2 {'epoch': 2, 'train_mse': 0.045808197157509466, 'val_mse': 0.046568579971790314}
+[   60.2s]   seed 101 ep 3 {'epoch': 3, 'train_mse': 0.044970567141041286, 'val_mse': 0.04736671596765518}
+[   62.7s]   seed 101 ep 4 {'epoch': 4, 'train_mse': 0.04439142035471978, 'val_mse': 0.04635143652558327}
+[   65.1s]   seed 101 ep 5 {'epoch': 5, 'train_mse': 0.043831583627028034, 'val_mse': 0.04611077532172203}
+[   67.6s]   seed 101 ep 6 {'epoch': 6, 'train_mse': 0.04332756405367334, 'val_mse': 0.04577125608921051}
+[   70.0s]   seed 101 ep 7 {'epoch': 7, 'train_mse': 0.04287396414030351, 'val_mse': 0.04621708020567894}
+[   72.4s]   seed 101 ep 8 {'epoch': 8, 'train_mse': 0.04236749438946829, 'val_mse': 0.04560079425573349}
+[   74.9s]   seed 101 ep 9 {'epoch': 9, 'train_mse': 0.041874973879519724, 'val_mse': 0.04601656645536423}
+[   77.3s]   seed 101 ep 10 {'epoch': 10, 'train_mse': 0.041451031906234566, 'val_mse': 0.04589818790555}
+[   79.7s]   seed 101 ep 11 {'epoch': 11, 'train_mse': 0.04105450846767427, 'val_mse': 0.0461249053478241}
+[   82.2s]   seed 101 ep 12 {'epoch': 12, 'train_mse': 0.04079132149968199, 'val_mse': 0.04610947147011757}
+[   85.0s]   seed 102 ep 1 {'epoch': 1, 'train_mse': 0.05052681659836885, 'val_mse': 0.046124167740345}
+[   87.5s]   seed 102 ep 2 {'epoch': 2, 'train_mse': 0.045868287172826525, 'val_mse': 0.04621778428554535}
+[   90.0s]   seed 102 ep 3 {'epoch': 3, 'train_mse': 0.04498288766580429, 'val_mse': 0.04600682854652405}
+[   92.5s]   seed 102 ep 4 {'epoch': 4, 'train_mse': 0.0443212780588168, 'val_mse': 0.045672763139009476}
+[   94.9s]   seed 102 ep 5 {'epoch': 5, 'train_mse': 0.04378999324148097, 'val_mse': 0.04592377692461014}
+[   97.4s]   seed 102 ep 6 {'epoch': 6, 'train_mse': 0.04327422013710831, 'val_mse': 0.045709364116191864}
+[   99.9s]   seed 102 ep 7 {'epoch': 7, 'train_mse': 0.042770805239780725, 'val_mse': 0.04578655958175659}
+[  102.4s]   seed 102 ep 8 {'epoch': 8, 'train_mse': 0.042329042907610574, 'val_mse': 0.04535382613539696}
+[  104.9s]   seed 102 ep 9 {'epoch': 9, 'train_mse': 0.04182524120729034, 'val_mse': 0.04566022381186485}
+[  107.5s]   seed 102 ep 10 {'epoch': 10, 'train_mse': 0.0413843460557001, 'val_mse': 0.04569043591618538}
+[  110.0s]   seed 102 ep 11 {'epoch': 11, 'train_mse': 0.04102408755193737, 'val_mse': 0.04598138481378555}
+[  112.5s]   seed 102 ep 12 {'epoch': 12, 'train_mse': 0.04078304203174936, 'val_mse': 0.04591398686170578}
+[  112.5s] nocomp MLP best epoch on 2024 holdout 8 val mse 0.045489235470692314
+[  115.5s]   seed 200 ep 1 {'epoch': 1, 'train_mse': 0.05011193683982165}
+[  117.9s]   seed 200 ep 2 {'epoch': 2, 'train_mse': 0.04568837588073528}
+[  120.3s]   seed 200 ep 3 {'epoch': 3, 'train_mse': 0.04484561248745355}
+[  122.7s]   seed 200 ep 4 {'epoch': 4, 'train_mse': 0.044178655774896235}
+[  125.1s]   seed 200 ep 5 {'epoch': 5, 'train_mse': 0.043518985780154874}
+[  127.5s]   seed 200 ep 6 {'epoch': 6, 'train_mse': 0.04298685961858824}
+[  129.9s]   seed 200 ep 7 {'epoch': 7, 'train_mse': 0.04240256321356478}
+[  132.3s]   seed 200 ep 8 {'epoch': 8, 'train_mse': 0.042023788162947835}
+[  135.4s]   seed 300 ep 1 {'epoch': 1, 'train_mse': 0.050767615241148895}
+[  138.2s]   seed 300 ep 2 {'epoch': 2, 'train_mse': 0.045727729182598105}
+[  141.0s]   seed 300 ep 3 {'epoch': 3, 'train_mse': 0.04489677698678972}
+[  143.8s]   seed 300 ep 4 {'epoch': 4, 'train_mse': 0.044282320634377606}
+[  146.7s]   seed 300 ep 5 {'epoch': 5, 'train_mse': 0.043683889331137926}
+[  149.5s]   seed 300 ep 6 {'epoch': 6, 'train_mse': 0.04311652528638672}
+[  152.3s]   seed 300 ep 7 {'epoch': 7, 'train_mse': 0.04259444873928331}
+[  155.1s]   seed 300 ep 8 {'epoch': 8, 'train_mse': 0.04217645307718047}
+[  158.4s]   seed 201 ep 1 {'epoch': 1, 'train_mse': 0.05054122301889884}
+[  160.8s]   seed 201 ep 2 {'epoch': 2, 'train_mse': 0.04579914560430911}
+[  163.2s]   seed 201 ep 3 {'epoch': 3, 'train_mse': 0.04492489041757201}
+[  165.6s]   seed 201 ep 4 {'epoch': 4, 'train_mse': 0.04422747641037957}
+[  168.0s]   seed 201 ep 5 {'epoch': 5, 'train_mse': 0.04362851011147981}
+[  170.4s]   seed 201 ep 6 {'epoch': 6, 'train_mse': 0.04305785332777589}
+[  172.8s]   seed 201 ep 7 {'epoch': 7, 'train_mse': 0.04250124421510263}
+[  175.2s]   seed 201 ep 8 {'epoch': 8, 'train_mse': 0.042097423922794655}
+[  178.3s]   seed 301 ep 1 {'epoch': 1, 'train_mse': 0.05009546875188401}
+[  181.1s]   seed 301 ep 2 {'epoch': 2, 'train_mse': 0.045652802276201686}
+[  183.9s]   seed 301 ep 3 {'epoch': 3, 'train_mse': 0.044813847081999904}
+[  186.7s]   seed 301 ep 4 {'epoch': 4, 'train_mse': 0.044171719900631824}
+[  189.6s]   seed 301 ep 5 {'epoch': 5, 'train_mse': 0.04354901602278856}
+[  192.4s]   seed 301 ep 6 {'epoch': 6, 'train_mse': 0.0429794322537461}
+[  195.2s]   seed 301 ep 7 {'epoch': 7, 'train_mse': 0.04243142335434005}
+[  198.0s]   seed 301 ep 8 {'epoch': 8, 'train_mse': 0.04205535343192214}
+[  201.3s]   seed 202 ep 1 {'epoch': 1, 'train_mse': 0.05210894137667934}
+[  203.7s]   seed 202 ep 2 {'epoch': 2, 'train_mse': 0.04578276971776488}
+[  206.1s]   seed 202 ep 3 {'epoch': 3, 'train_mse': 0.044882285411130436}
+[  208.6s]   seed 202 ep 4 {'epoch': 4, 'train_mse': 0.04421339073922304}
+[  211.0s]   seed 202 ep 5 {'epoch': 5, 'train_mse': 0.043648329458139117}
+[  213.4s]   seed 202 ep 6 {'epoch': 6, 'train_mse': 0.04308948090355128}
+[  215.8s]   seed 202 ep 7 {'epoch': 7, 'train_mse': 0.04252243431816683}
+[  218.3s]   seed 202 ep 8 {'epoch': 8, 'train_mse': 0.042124094502573636}
+[  221.4s]   seed 302 ep 1 {'epoch': 1, 'train_mse': 0.049604251232368266}
+[  224.2s]   seed 302 ep 2 {'epoch': 2, 'train_mse': 0.04565949804783424}
+[  227.1s]   seed 302 ep 3 {'epoch': 3, 'train_mse': 0.0448332216119962}
+[  229.9s]   seed 302 ep 4 {'epoch': 4, 'train_mse': 0.04416989813936564}
+[  232.7s]   seed 302 ep 5 {'epoch': 5, 'train_mse': 0.043577187635787}
+[  235.6s]   seed 302 ep 6 {'epoch': 6, 'train_mse': 0.04300473447265607}
+[  238.4s]   seed 302 ep 7 {'epoch': 7, 'train_mse': 0.042459112467506506}
+[  241.2s]   seed 302 ep 8 {'epoch': 8, 'train_mse': 0.04206566212540298}
+[  241.7s] nocomp MLP 0.17350172996520996
+[200]	hold's l2: 0.0453271
+[  355.7s] nocomp LGB 0.1637955301385433
+[  359.2s]   seed 100 ep 1 {'epoch': 1, 'train_mse': 0.03724441378364679, 'val_mse': 0.03430018946528435}
+[  361.8s]   seed 100 ep 2 {'epoch': 2, 'train_mse': 0.03313240921491098, 'val_mse': 0.03388218581676483}
+[  364.3s]   seed 100 ep 3 {'epoch': 3, 'train_mse': 0.03245857057113481, 'val_mse': 0.03437450900673866}
+[  366.9s]   seed 100 ep 4 {'epoch': 4, 'train_mse': 0.03193434942119782, 'val_mse': 0.03388289362192154}
+[  369.4s]   seed 100 ep 5 {'epoch': 5, 'train_mse': 0.031493284795039364, 'val_mse': 0.03355482965707779}
+[  371.9s]   seed 100 ep 6 {'epoch': 6, 'train_mse': 0.031044290491241577, 'val_mse': 0.034254349768161774}
+[  374.5s]   seed 100 ep 7 {'epoch': 7, 'train_mse': 0.030680160474947503, 'val_mse': 0.033578190952539444}
+[  377.0s]   seed 100 ep 8 {'epoch': 8, 'train_mse': 0.03023321225930252, 'val_mse': 0.033538591116666794}
+[  379.6s]   seed 100 ep 9 {'epoch': 9, 'train_mse': 0.029896849727592205, 'val_mse': 0.03371411934494972}
+[  382.1s]   seed 100 ep 10 {'epoch': 10, 'train_mse': 0.02949631781241389, 'val_mse': 0.033500973135232925}
+[  384.7s]   seed 100 ep 11 {'epoch': 11, 'train_mse': 0.02923219862160136, 'val_mse': 0.03366987407207489}
+[  387.3s]   seed 100 ep 12 {'epoch': 12, 'train_mse': 0.029019872830549836, 'val_mse': 0.033629339188337326}
+[  390.1s]   seed 101 ep 1 {'epoch': 1, 'train_mse': 0.03786671329262228, 'val_mse': 0.03492743521928787}
+[  392.7s]   seed 101 ep 2 {'epoch': 2, 'train_mse': 0.033167182084203814, 'val_mse': 0.03498489782214165}
+[  395.3s]   seed 101 ep 3 {'epoch': 3, 'train_mse': 0.03244657648062656, 'val_mse': 0.03566533327102661}
+[  397.9s]   seed 101 ep 4 {'epoch': 4, 'train_mse': 0.03194064046773388, 'val_mse': 0.034023698419332504}
+[  400.5s]   seed 101 ep 5 {'epoch': 5, 'train_mse': 0.031500781743976636, 'val_mse': 0.03389152139425278}
+[  403.1s]   seed 101 ep 6 {'epoch': 6, 'train_mse': 0.03111814792433955, 'val_mse': 0.03443377837538719}
+[  405.6s]   seed 101 ep 7 {'epoch': 7, 'train_mse': 0.030726783942230423, 'val_mse': 0.034784819930791855}
+[  408.2s]   seed 101 ep 8 {'epoch': 8, 'train_mse': 0.030412482267893053, 'val_mse': 0.033565595746040344}
+[  410.8s]   seed 101 ep 9 {'epoch': 9, 'train_mse': 0.030009145248635922, 'val_mse': 0.03401850163936615}
+[  413.3s]   seed 101 ep 10 {'epoch': 10, 'train_mse': 0.02966445818435347, 'val_mse': 0.03392947465181351}
+[  415.9s]   seed 101 ep 11 {'epoch': 11, 'train_mse': 0.029371451991787957, 'val_mse': 0.03409058228135109}
+[  418.4s]   seed 101 ep 12 {'epoch': 12, 'train_mse': 0.029171630227626134, 'val_mse': 0.03406589850783348}
+[  421.3s]   seed 102 ep 1 {'epoch': 1, 'train_mse': 0.038644254447026107, 'val_mse': 0.03400778770446777}
+[  423.8s]   seed 102 ep 2 {'epoch': 2, 'train_mse': 0.03323914687129183, 'val_mse': 0.033777497708797455}
+[  426.4s]   seed 102 ep 3 {'epoch': 3, 'train_mse': 0.03252986926734113, 'val_mse': 0.03434804081916809}
+[  429.0s]   seed 102 ep 4 {'epoch': 4, 'train_mse': 0.03194723087109254, 'val_mse': 0.03328095003962517}
+[  431.6s]   seed 102 ep 5 {'epoch': 5, 'train_mse': 0.03149164675607966, 'val_mse': 0.033255696296691895}
+[  434.2s]   seed 102 ep 6 {'epoch': 6, 'train_mse': 0.031136923187529243, 'val_mse': 0.0342552587389946}
+[  436.8s]   seed 102 ep 7 {'epoch': 7, 'train_mse': 0.030745251843379076, 'val_mse': 0.03365764766931534}
+[  439.4s]   seed 102 ep 8 {'epoch': 8, 'train_mse': 0.030337758816683873, 'val_mse': 0.033646244555711746}
+[  441.9s]   seed 102 ep 9 {'epoch': 9, 'train_mse': 0.029969243431436816, 'val_mse': 0.03348787501454353}
+[  444.5s]   seed 102 ep 10 {'epoch': 10, 'train_mse': 0.02958972025456615, 'val_mse': 0.03363412246108055}
+[  447.1s]   seed 102 ep 11 {'epoch': 11, 'train_mse': 0.02931250729932591, 'val_mse': 0.03354214131832123}
+[  449.7s]   seed 102 ep 12 {'epoch': 12, 'train_mse': 0.029102875427641874, 'val_mse': 0.033670708537101746}
+[  449.7s] comp MLP best epoch on 2024 holdout 5 val mse 0.033567349116007485
+[  452.9s]   seed 200 ep 1 {'epoch': 1, 'train_mse': 0.03970980368678451}
+[  455.4s]   seed 200 ep 2 {'epoch': 2, 'train_mse': 0.03321763641495667}
+[  457.9s]   seed 200 ep 3 {'epoch': 3, 'train_mse': 0.032405053342650245}
+[  460.4s]   seed 200 ep 4 {'epoch': 4, 'train_mse': 0.03178708436996208}
+[  462.9s]   seed 200 ep 5 {'epoch': 5, 'train_mse': 0.03125984234546681}
+[  466.2s]   seed 300 ep 1 {'epoch': 1, 'train_mse': 0.03739968835181692}
+[  469.2s]   seed 300 ep 2 {'epoch': 2, 'train_mse': 0.0331540614630146}
+[  472.2s]   seed 300 ep 3 {'epoch': 3, 'train_mse': 0.032370485270567295}
+[  475.2s]   seed 300 ep 4 {'epoch': 4, 'train_mse': 0.031737371663179734}
+[  478.1s]   seed 300 ep 5 {'epoch': 5, 'train_mse': 0.03125004819832824}
+[  481.6s]   seed 201 ep 1 {'epoch': 1, 'train_mse': 0.03850158937494212}
+[  484.1s]   seed 201 ep 2 {'epoch': 2, 'train_mse': 0.03311746042181812}
+[  486.7s]   seed 201 ep 3 {'epoch': 3, 'train_mse': 0.03232380182068684}
+[  489.2s]   seed 201 ep 4 {'epoch': 4, 'train_mse': 0.031713431383320806}
+[  491.7s]   seed 201 ep 5 {'epoch': 5, 'train_mse': 0.031212024223920325}
+[  495.0s]   seed 301 ep 1 {'epoch': 1, 'train_mse': 0.03673311932158568}
+[  498.0s]   seed 301 ep 2 {'epoch': 2, 'train_mse': 0.033008557951623704}
+[  501.0s]   seed 301 ep 3 {'epoch': 3, 'train_mse': 0.03229782329639851}
+[  504.0s]   seed 301 ep 4 {'epoch': 4, 'train_mse': 0.031697950531100944}
+[  507.0s]   seed 301 ep 5 {'epoch': 5, 'train_mse': 0.03115948184081011}
+[  510.5s]   seed 202 ep 1 {'epoch': 1, 'train_mse': 0.03976068849432645}
+[  513.1s]   seed 202 ep 2 {'epoch': 2, 'train_mse': 0.03326343056052249}
+[  515.7s]   seed 202 ep 3 {'epoch': 3, 'train_mse': 0.032447073675955417}
+[  518.3s]   seed 202 ep 4 {'epoch': 4, 'train_mse': 0.03183487994865072}
+[  520.8s]   seed 202 ep 5 {'epoch': 5, 'train_mse': 0.03134327826782691}
+[  524.0s]   seed 302 ep 1 {'epoch': 1, 'train_mse': 0.03708605907438877}
+[  527.0s]   seed 302 ep 2 {'epoch': 2, 'train_mse': 0.033115000985595326}
+[  529.9s]   seed 302 ep 3 {'epoch': 3, 'train_mse': 0.03242981216691178}
+[  532.9s]   seed 302 ep 4 {'epoch': 4, 'train_mse': 0.03179844422361896}
+[  535.8s]   seed 302 ep 5 {'epoch': 5, 'train_mse': 0.031274013890105694}
+[  536.3s] comp MLP 0.3861169219017029
+[200]	hold's l2: 0.0332554
+[400]	hold's l2: 0.0332147
+[  770.8s] comp LGB 0.38746704168153256
+[  771.6s] done

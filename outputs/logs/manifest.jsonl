@@ -1,0 +1,21 @@
+{"stage": "tune", "time": "2026-11-19T16:15:06", "python": "3.12.3", "event": "done", "args": ["cartelnet"], "seconds": 997.3}
+{"stage": "final", "time": "2026-11-19T16:29:26", "python": "3.12.3", "event": "done", "args": ["cartelnet_noident", "tabseq"], "seconds": 854.6}
+{"stage": "final", "time": "2026-11-19T16:37:36", "python": "3.12.3", "event": "done", "args": ["cartelnet"], "seconds": 1344.1}
+{"stage": "final", "time": "2026-11-19T16:42:24", "python": "3.12.3", "event": "done", "args": ["gnn"], "seconds": 739.6}
+{"stage": "final", "time": "2026-11-19T16:42:31", "python": "3.12.3", "event": "done", "args": ["seq"], "seconds": 755.0}
+{"stage": "evaluate", "time": "2026-11-19T12:31:05", "python": "3.12.14", "event": "done", "args": null, "seconds": 985.6}
+{"stage": "explorer", "time": "2026-11-19T12:49:10", "python": "3.12.14", "event": "done", "args": null, "seconds": 28.6}
+{"stage": "export", "time": "2026-11-19T12:49:19", "python": "3.12.14", "event": "done", "args": null, "seconds": 0.1}
+{"stage": "explorer", "time": "2026-11-19T12:51:49", "python": "3.12.14", "event": "done", "args": null, "seconds": 52.9}
+{"stage": "export", "time": "2026-11-19T12:51:49", "python": "3.12.14", "event": "done", "args": null, "seconds": 0.1}
+{"stage": "explain", "time": "2026-11-19T12:57:11", "python": "3.12.14", "event": "done", "args": ["dl", "D4_cartelnet", "D2_bidseq_transformer"], "seconds": 47.3}
+{"stage": "export", "time": "2026-11-19T12:57:26", "python": "3.12.14", "event": "done", "args": null, "seconds": 2.4}
+{"stage": "explorer", "time": "2026-11-19T12:59:48", "python": "3.12.14", "event": "done", "args": null, "seconds": 35.4}
+{"stage": "export", "time": "2026-11-19T13:41:39", "python": "3.12.14", "event": "done", "args": null, "seconds": 2.3}
+{"stage": "export", "time": "2026-11-19T13:49:38", "python": "3.12.14", "event": "done", "args": null, "seconds": 2.2}
+{"stage": "edr", "time": "2026-11-19T15:43:33", "python": "3.12.14", "event": "done", "args": null, "seconds": 70.3}
+{"stage": "lab", "time": "2026-11-19T15:45:58", "python": "3.12.14", "event": "done", "args": null, "seconds": 113.9}
+{"stage": "lab", "time": "2026-11-19T15:49:38", "python": "3.12.14", "event": "done", "args": null, "seconds": 118.5}
+{"stage": "lab", "time": "2026-11-19T15:51:03", "python": "3.12.14", "event": "done", "args": null, "seconds": 65.0}
+{"stage": "lab", "time": "2026-11-19T15:55:56", "python": "3.12.14", "event": "done", "args": null, "seconds": 59.8}
+{"stage": "lab", "time": "2026-11-19T15:57:28", "python": "3.12.14", "event": "done", "args": null, "seconds": 55.1}

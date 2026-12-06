@@ -1,0 +1,49 @@
+data/edr/
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+.env*
+!.env.example
+
+# environments / build
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+.ipynb_checkpoints/
+
+# raw + intermediate data (multi-GB, rebuilt from sources)
+data/
+*.parquet
+*.npy
+*.npz
+*.pt
+*.pth
+*.ckpt
+*.pkl
+*.joblib
+outputs/scores/
+outputs/models/
+experiments/*/scores/
+experiments/*/runs/
+experiments/*/results_vm/
+experiments/*/data/
+
+# local-only files with firm registry codes (never publish)
+webapp/*named*
+webapp/lab_pseudo.json
+webapp/make_named.py
+
+# LaTeX build artefacts (keep report.pdf)
+report/*.aux
+report/*.bbl
+report/*.blg
+report/*.fdb_latexmk
+report/*.fls
+report/*.log
+report/*.out
+report/*.toc
+report/*.xdv

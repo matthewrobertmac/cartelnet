@@ -1,0 +1,22 @@
+/home/taras/e6/src/capstone/dl.py:41: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/Context.cpp:848.)
+  A = torch.sparse_coo_tensor(torch.from_numpy(np.stack([dst, src])).long(), torch.from_numpy(vals.astype(np.float32)),
+[16:50:02] cartelnet dev on cuda: train base rate 0.01190; cfg {"hidden": 128, "d_seq": 64, "seq_layers": 2, "heads": 4, "gnn_layers": 2, "conv": "rgcn", "dropout": 0.2, "lr": 0.001, "weight_decay": 0.0001, "batch_size": 2048, "loss": "bce_pw"}
+[16:51:36]   cartelnet bce        seed 0: val AP 0.0553 ep 1/5 (1.56 min, nn-active 0.00)
+[16:53:46]   cartelnet bce        seed 1: val AP 0.0557 ep 3/7 (2.18 min, nn-active 0.00)
+[16:55:20]   cartelnet bce        seed 2: val AP 0.0524 ep 1/5 (1.56 min, nn-active 0.00)
+[16:57:31]   cartelnet nnpu:0.5   seed 0: val AP 0.0451 ep 3/7 (2.18 min, nn-active 0.02)
+[17:00:37]   cartelnet nnpu:0.5   seed 1: val AP 0.0441 ep 6/10 (3.1 min, nn-active 0.05)
+[17:04:02]   cartelnet nnpu:0.5   seed 2: val AP 0.0510 ep 7/11 (3.41 min, nn-active 0.05)
+[17:05:35]   cartelnet nnpu:0.25  seed 0: val AP 0.0493 ep 1/5 (1.56 min, nn-active 0.02)
+[17:08:42]   cartelnet nnpu:0.25  seed 1: val AP 0.0456 ep 6/10 (3.1 min, nn-active 0.09)
+[17:10:16]   cartelnet nnpu:0.25  seed 2: val AP 0.0408 ep 1/5 (1.56 min, nn-active 0.03)
+[17:12:57]   cartelnet nnpu:0.1   seed 0: val AP 0.0488 ep 3/7 (2.7 min, nn-active 0.15)
+[17:18:36]   cartelnet nnpu:0.1   seed 1: val AP 0.0457 ep 5/9 (5.64 min, nn-active 0.18)
+[17:20:28]   cartelnet nnpu:0.1   seed 2: val AP 0.0428 ep 2/6 (1.87 min, nn-active 0.13)
+[17:23:35]   cartelnet nnpu:1.0   seed 0: val AP 0.0439 ep 3/7 (3.13 min, nn-active 0.00)
+[17:30:25]   cartelnet nnpu:1.0   seed 1: val AP 0.0458 ep 6/10 (6.82 min, nn-active 0.01)
+[17:34:32]   cartelnet nnpu:1.0   seed 2: val AP 0.0413 ep 2/6 (4.11 min, nn-active 0.00)
+[17:41:20]   cartelnet upu:0.5    seed 0: val AP 0.0461 ep 6/10 (6.81 min, nn-active 0.00)
+[17:47:10]   cartelnet upu:0.5    seed 1: val AP 0.0438 ep 5/9 (5.83 min, nn-active 0.00)
+[17:56:31]   cartelnet upu:0.5    seed 2: val AP 0.0526 ep 10/14 (9.36 min, nn-active 0.00)
+killed during upu:0.25 (time budget); restarted with upu:0.1

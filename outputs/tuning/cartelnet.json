@@ -1,0 +1,19 @@
+{
+ "best_cfg": {
+  "hidden": 128,
+  "d_seq": 64,
+  "seq_layers": 2,
+  "heads": 4,
+  "gnn_layers": 2,
+  "conv": "rgcn",
+  "dropout": 0.2,
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "batch_size": 2048,
+  "loss": "bce_pw"
+ },
+ "best_val_ap": 0.055588064041397454,
+ "best_trial": 0,
+ "best_epoch": 4,
+ "trials": 12
+}

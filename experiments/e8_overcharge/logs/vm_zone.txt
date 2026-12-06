@@ -1,0 +1,1 @@
+asia-southeast1-b g2-standard-8 nvidia-l4

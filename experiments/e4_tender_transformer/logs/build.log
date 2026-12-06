@@ -1,0 +1,10 @@
+[    1.5s] bids (8169569,)
+[    3.4s] lots in scope (1734669,)
+[    3.7s] positive lots (19193,)
+[    7.3s] firm history done
+[    9.4s] pairs (10193155,)
+[   12.1s] identity kinds ['address', 'email', 'file', 'file_tender', 'person', 'phone']
+[   16.4s] in-scope pairs (8781817,)
+[   17.8s] tokens (5418215,)
+[   31.5s] pulled: lots 1734669 tok 5418215 pairs 8781817; positives 19193
+[   41.3s] done

@@ -1,0 +1,39 @@
+[100]	valid_0's average_precision: 0.0187011
+[200]	valid_0's average_precision: 0.022841
+[300]	valid_0's average_precision: 0.0256202
+[400]	valid_0's average_precision: 0.027187
+[500]	valid_0's average_precision: 0.0291278
+[600]	valid_0's average_precision: 0.0312991
+[700]	valid_0's average_precision: 0.0318859
+[800]	valid_0's average_precision: 0.0337796
+[900]	valid_0's average_precision: 0.0347136
+[1000]	valid_0's average_precision: 0.0349209
+[1100]	valid_0's average_precision: 0.0358001
+[1200]	valid_0's average_precision: 0.037471
+[17:31:05 +   102s] lgbm_full nl=15 mcs=200 it=1199 val AP=0.0375
+[100]	valid_0's average_precision: 0.0286448
+[200]	valid_0's average_precision: 0.0370865
+[300]	valid_0's average_precision: 0.0390928
+[400]	valid_0's average_precision: 0.0416819
+[500]	valid_0's average_precision: 0.0441027
+[600]	valid_0's average_precision: 0.0450771
+[700]	valid_0's average_precision: 0.0473455
+[800]	valid_0's average_precision: 0.0485557
+[900]	valid_0's average_precision: 0.0501308
+[1000]	valid_0's average_precision: 0.0516697
+[1100]	valid_0's average_precision: 0.0526042
+[1200]	valid_0's average_precision: 0.0531291
+[17:33:55 +   272s] lgbm_full nl=63 mcs=400 it=1199 val AP=0.0533
+[100]	valid_0's average_precision: 0.00365794
+[17:35:00 +   337s] lgbm_screens nl=15 mcs=200 it=16 val AP=0.0037
+[100]	valid_0's average_precision: 0.0036612
+[200]	valid_0's average_precision: 0.00373294
+[300]	valid_0's average_precision: 0.00375203
+[17:35:15 +   352s] lgbm_screens nl=63 mcs=400 it=253 val AP=0.0038
+[17:35:37 +   374s] logreg_full C=0.01 val AP=0.0183
+[17:35:49 +   386s] logreg_full C=0.1 val AP=0.0173
+[17:36:02 +   399s] logreg_full C=1.0 val AP=0.0174
+[17:36:04 +   401s] logreg_screens C=0.01 val AP=0.0035
+[17:36:05 +   402s] logreg_screens C=0.1 val AP=0.0035
+[17:36:06 +   403s] logreg_screens C=1.0 val AP=0.0035
+[17:36:07 +   404s] baselines done {'lgbm_full': {'val_pr_auc': 0.05334211797396594, 'params': {'num_leaves': 63, 'min_child_samples': 400, 'iters': 1199}, 'n_features': 144}, 'lgbm_screens': {'val_pr_auc': 0.0038193948598849925, 'params': {'num_leaves': 63, 'min_child_samples': 400, 'iters': 253}, 'n_features': 11}, 'logreg_full': {'val_pr_auc': 0.01833985324652728, 'params': {'C': 0.01}, 'n_features': 151}, 'logreg_screens': {'val_pr_auc': 0.0035157149871153136, 'params': {'C': 0.01}, 'n_features': 11}}

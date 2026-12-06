@@ -1,0 +1,13 @@
+[16:15:11] === stage final ['cartelnet'] ===
+[16:15:14] D4_cartelnet: arch=cartelnet ident=True cfg={"hidden": 128, "d_seq": 64, "seq_layers": 2, "heads": 4, "gnn_layers": 2, "conv": "rgcn", "dropout": 0.2, "lr": 0.001, "weight_decay": 0.0001, "batch_size": 2048, "loss": "bce_pw"}
+[W1119 16:17:39.560363348 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1031798784 bytes (free: 183369728, total: 23659151360).
+[16:17:39]   dev seed 0: val AP 0.0550 (best epoch 1)
+[16:21:21]   dev seed 1: val AP 0.0539 (best epoch 4)
+[16:24:58]   dev seed 2: val AP 0.0540 (best epoch 4)
+[16:28:17]   final seed 0 done (4 epochs)
+[16:30:06]   final seed 1 done (4 epochs)
+[16:32:29]   final seed 2 done (4 epochs)
+[16:35:03]   final seed 3 done (4 epochs)
+[16:37:35]   final seed 4 done (4 epochs)
+[16:37:36] D4_cartelnet done in 22.4 min
+[16:37:36] === final done in 1344s ===

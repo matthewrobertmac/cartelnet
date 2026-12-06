@@ -1,0 +1,11 @@
+[16:53:14] tune lh_tabseq on cuda
+[16:53:54]   lh_tabseq trial 0: C-td 0.7637 IBS 0.00686 ep 1/5 (0.6 min) {"hidden": 128, "d_seq": 64, "seq_layers": 2, "heads": 4, "gnn_layers": 2, "conv": "rgcn", "dropout": 0.2, "lr": 0.001, "weight_decay": 0.0001, "batch_size": 2048, "loss": "nll"}
+[16:54:34]   lh_tabseq trial 1: C-td 0.7660 IBS 0.00685 ep 2/6 (0.7 min) {"hidden": 128, "d_seq": 64, "seq_layers": 2, "heads": 4, "gnn_layers": 2, "conv": "rgcn", "dropout": 0.3, "lr": 0.0005, "weight_decay": 0.0001, "batch_size": 2048, "loss": "nll"}
+[16:55:16]   lh_tabseq trial 2: C-td 0.7592 IBS 0.00688 ep 2/6 (0.7 min) {"hidden": 128, "d_seq": 64, "seq_layers": 2, "heads": 4, "gnn_layers": 2, "conv": "rgcn", "dropout": 0.2, "lr": 0.002, "weight_decay": 0.0001, "batch_size": 2048, "loss": "nll"}
+[16:55:21] final lh_tabseq
+[16:56:16]   dev seed 0: val C-td 0.7597 ep 2
+[16:57:32]   dev seed 1: val C-td 0.7603 ep 2
+[16:58:18]   final seed 0 done (2 epochs)
+[16:58:57]   final seed 1 done (2 epochs)
+[16:58:57] final lh_tabseq done in 3.6 min
+STAGE2_DONE

@@ -1,0 +1,7 @@
+[11:51:18]   PU-bagging ratio  1 leaves  7: val AP 0.0536 (median rounds 240)
+[11:54:51]   PU-bagging ratio  1 leaves 31: val AP 0.0565 (median rounds 174)
+[11:57:44]   PU-bagging ratio  3 leaves  7: val AP 0.0520 (median rounds 186)
+[12:00:30]   PU-bagging ratio  3 leaves 31: val AP 0.0538 (median rounds 126)
+[12:02:03]   PU-bagging ratio 10 leaves  7: val AP 0.0520 (median rounds 192)
+[12:05:19]   PU-bagging ratio 10 leaves 31: val AP 0.0524 (median rounds 123)
+[12:08:19] PU-bagging done: best {'ratio': 1, 'num_leaves': 31, 'rounds_median': 174, 'val_ap': 0.056461343733174255} -> val AP at fixed rounds 0.0549

@@ -1,0 +1,27 @@
+{
+ "lh_mlp": {
+  "cfg": {
+   "hidden": 256,
+   "d_seq": 64,
+   "seq_layers": 2,
+   "heads": 4,
+   "gnn_layers": 2,
+   "conv": "rgcn",
+   "dropout": 0.4,
+   "lr": 0.000615472230618643,
+   "weight_decay": 0.03,
+   "batch_size": 512,
+   "loss": "nll"
+  },
+  "dev_best_epochs": [
+   4,
+   5,
+   2
+  ],
+  "final_epochs": 4,
+  "n_dev": 3,
+  "n_final": 3,
+  "params": 158472,
+  "minutes": 1.1
+ }
+}

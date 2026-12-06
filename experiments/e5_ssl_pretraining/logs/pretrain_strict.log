@@ -1,0 +1,37 @@
+[17:20:49] pretrain strict: corpus ['2018-12-31', '2019-12-31', '2020-12-31', '2021-12-31', '2022-12-31'] encoder {'d_seq': 64, 'seq_layers': 2, 'heads': 4} on cuda
+[17:20:49]   corpus 2018-12-31: 50393 sequences, 1220730 tokens
+[17:20:50]   corpus 2019-12-31: 55107 sequences, 1349745 tokens
+[17:20:50]   corpus 2020-12-31: 59500 sequences, 1414882 tokens
+[17:20:51]   corpus 2021-12-31: 65612 sequences, 1587840 tokens
+[17:20:51]   corpus 2022-12-31: 60850 sequences, 1430999 tokens
+[17:20:58]   291462 sequences (285633 train / 5829 val), 558 steps/epoch, ~29s/epoch -> 35 epochs
+[17:20:58]   ep 0 val {'total': 12.233897804887444, 'num_mse': 1.3314990191863638, 'method_ce': 1.9284042242652013, 'cpv_ce': 4.055710055395316, 'region_ce': 4.918284410118645}
+/home/taras/work/experiments/e5_ssl_pretraining/e5.py:186: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  run += np.array([float(l)] + [float(p) for p in parts]); nb += 1
+[17:21:38]   ep 1/35 val total 4.1800 num 0.9340 met 0.4908 cpv 0.9108 reg 1.8445 (40s)
+[17:22:28]   ep 2/35 val total 3.9388 num 0.9050 met 0.4758 cpv 0.8365 reg 1.7216 (90s)
+[17:23:18]   ep 3/35 val total 3.8497 num 0.8870 met 0.4704 cpv 0.8136 reg 1.6787 (139s)
+[17:24:08]   ep 4/35 val total 3.7954 num 0.8758 met 0.4637 cpv 0.8028 reg 1.6532 (190s)
+[17:24:58]   ep 5/35 val total 3.7553 num 0.8682 met 0.4605 cpv 0.7907 reg 1.6359 (239s)
+[17:25:45]   ep 6/35 val total 3.7291 num 0.8605 met 0.4578 cpv 0.7848 reg 1.6261 (287s)
+[17:26:40]   ep 7/35 val total 3.6959 num 0.8549 met 0.4533 cpv 0.7784 reg 1.6093 (342s)
+[17:27:35]   ep 8/35 val total 3.6672 num 0.8486 met 0.4519 cpv 0.7704 reg 1.5964 (396s)
+[17:28:29]   ep 9/35 val total 3.6404 num 0.8426 met 0.4492 cpv 0.7652 reg 1.5835 (451s)
+[17:29:23]   ep 10/35 val total 3.6262 num 0.8383 met 0.4468 cpv 0.7631 reg 1.5780 (505s)
+[17:30:18]   ep 11/35 val total 3.6108 num 0.8334 met 0.4450 cpv 0.7581 reg 1.5743 (560s)
+[17:31:12]   ep 12/35 val total 3.5860 num 0.8253 met 0.4425 cpv 0.7549 reg 1.5633 (614s)
+[17:32:06]   ep 13/35 val total 3.5675 num 0.8163 met 0.4421 cpv 0.7527 reg 1.5563 (668s)
+[17:33:00]   ep 14/35 val total 3.5600 num 0.8120 met 0.4410 cpv 0.7487 reg 1.5584 (722s)
+[17:33:55]   ep 15/35 val total 3.5417 num 0.8084 met 0.4391 cpv 0.7476 reg 1.5466 (776s)
+[17:34:48]   ep 16/35 val total 3.5372 num 0.8057 met 0.4386 cpv 0.7451 reg 1.5478 (830s)
+[17:35:43]   ep 17/35 val total 3.5273 num 0.8038 met 0.4393 cpv 0.7426 reg 1.5416 (884s)
+[17:36:38]   ep 18/35 val total 3.5209 num 0.8026 met 0.4371 cpv 0.7408 reg 1.5403 (939s)
+[17:37:32]   ep 19/35 val total 3.5159 num 0.8011 met 0.4355 cpv 0.7418 reg 1.5375 (994s)
+[17:38:27]   ep 20/35 val total 3.5066 num 0.8000 met 0.4362 cpv 0.7389 reg 1.5314 (1049s)
+[17:39:22]   ep 21/35 val total 3.5024 num 0.7992 met 0.4357 cpv 0.7369 reg 1.5307 (1104s)
+[17:40:16]   ep 22/35 val total 3.4956 num 0.7977 met 0.4351 cpv 0.7347 reg 1.5282 (1158s)
+[17:41:11]   ep 23/35 val total 3.4917 num 0.7967 met 0.4342 cpv 0.7357 reg 1.5251 (1213s)
+[17:42:06]   ep 24/35 val total 3.4859 num 0.7967 met 0.4326 cpv 0.7320 reg 1.5246 (1268s)
+[17:42:06]   time budget reached
+[17:42:06] pretrain strict done in 21.1 min
